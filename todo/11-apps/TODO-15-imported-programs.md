@@ -80,7 +80,7 @@ Impossible SDK is developed in its own repository and proved on Windows. This se
 
 **Design:** n/a -- imports code, it designs nothing
 
-Impossible SDK is developed in its own repository and proved on Windows. They arrive with §1. This section builds and tests here its formats, network and web readers, each a part without system calls where it can be.
+Impossible SDK is developed in its own repository and proved on Windows. They arrive with §1. This section builds and tests here its formats, network and web readers, each a part without system calls where it can be. Programs use these parts; the OS's own vendored cJSON and miniz stay for the OS's own code, and TLS has one pin for both, Mbed TLS 3.6.2 (`todo/answers.md` Q182).
 
 - [ ] Build each part with the flags of this kernel and of user programs, and run its tests
 - [ ] Show that no import of a built program is outside `abi/tiers.json`, and that this OS provides each function of the tiers its programs use
