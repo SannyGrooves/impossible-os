@@ -414,6 +414,11 @@ if [ "$#" -eq 0 ]; then
             # THEY WERE at the time; renumbering-drift rules are for live
             # references, not history.
             docs/overnight/run-log.md) continue ;;
+            # Vendored and imported code (src/libs/, as every other check here
+            # excludes it): a reference there names a section of the roadmap of
+            # the repository it came from (Impossible SDK's own plan),
+            # which renumbering here cannot break.
+            src/libs/*) continue ;;
         esac
         # A git-ignored file never lands in a commit (a replay's *.last.json quotes the judge, 2026-12-04).
         if git -C "$REPO_ROOT" check-ignore -q -- "$relpath" 2>/dev/null; then
