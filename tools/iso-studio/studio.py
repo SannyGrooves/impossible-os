@@ -204,6 +204,9 @@ class Studio:
         threading.Thread(target=run, daemon=True).start()
 
 
+LOCAL_HOSTS = frozenset({"127.0.0.1", "localhost"})
+
+
 def make_handler(studio: Studio):
     class Handler(BaseHTTPRequestHandler):
         server_version = "ISOStudio/1"
@@ -235,13 +238,25 @@ def make_handler(studio: Studio):
                 raise ValueError("request too large")
             return json.loads(self.rfile.read(n) or b"{}")
 
+        def _local_host(self) -> bool:
+            # DNS rebinding: a page on another site whose name resolves to
+            # 127.0.0.1 sends its own name in Host (and a matching Origin), so
+            # the Origin check alone passes. Only loopback names are served.
+            host = self.headers.get("Host", "")
+            name = urllib.parse.urlsplit("//" + host).hostname or ""
+            return name in LOCAL_HOSTS
+
         def _same_origin(self) -> bool:
             # A page on another site must not drive this server.
+            if not self._local_host():
+                return False
             origin = self.headers.get("Origin")
             host = self.headers.get("Host", "")
             return origin is None or urllib.parse.urlparse(origin).netloc == host
 
         def do_GET(self):
+            if not self._local_host():
+                return self._json({"error": "only http://127.0.0.1 or http://localhost is served"}, 403)
             u = urllib.parse.urlparse(self.path)
             q = urllib.parse.parse_qs(u.query)
             try:

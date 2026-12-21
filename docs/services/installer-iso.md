@@ -1,4 +1,4 @@
-<!-- docs: covers=todo/10-platform-services/TODO-11-installer-iso.md sources=scripts/make-iso.sh,scripts/iso-studio.sh,scripts/test-iso-profile.sh,tools/iso-studio/iso_profile.py,tools/iso-studio/studio.py,tools/iso-studio/static/index.html,user/setup.c,scripts/test-iso-boot.sh,tools/hybrid-iso/hybrid_iso.py,scripts/release/build-image.sh,scripts/release/build-iso.sh,scripts/release/boot-test-iso.sh,scripts/release/verify-esp.sh,include/kernel/fs/gpt.h,src/kernel/fs/gpt.c,include/kernel/fs/fat32.h,include/kernel/fs/ixfs.h,include/kernel/drivers/blkdev.h,include/kernel/uefi_runtime.h,src/installer reviewed=2026-12-21 order=11 -->
+<!-- docs: covers=todo/10-platform-services/TODO-11-installer-iso.md sources=scripts/make-iso.sh,scripts/iso-studio.sh,scripts/test-iso-profile.sh,tools/iso-studio/iso_profile.py,tools/iso-studio/studio.py,tools/iso-studio/test_studio_server.py,tools/iso-studio/static/index.html,user/setup.c,scripts/test-iso-boot.sh,tools/hybrid-iso/hybrid_iso.py,scripts/release/build-image.sh,scripts/release/build-iso.sh,scripts/release/boot-test-iso.sh,scripts/release/verify-esp.sh,include/kernel/fs/gpt.h,src/kernel/fs/gpt.c,include/kernel/fs/fat32.h,include/kernel/fs/ixfs.h,include/kernel/drivers/blkdev.h,include/kernel/uefi_runtime.h,src/installer reviewed=2026-12-21T19:00 order=11 -->
 # Installer and ISO Build
 
 ## What is it?
@@ -73,7 +73,7 @@ The disk image carries the whole system in its populated IXFS partition. The ISO
 
 ## ISO Studio: apps and settings baked into the ISO
 
-`bash scripts/iso-studio.sh` starts a local web page at http://127.0.0.1:8642/ (`--port`, `--profile DIR`; the default profile is `iso-profiles/default/`, which git ignores). It edits a profile, a `profile.json` plus a `payload/` folder, and its Build tab runs `make-iso.sh --profile` to write `build/impossible-os-custom.iso`. From a shell: `bash scripts/make-iso.sh --profile iso-profiles/default [--boot-test]`.
+`bash scripts/iso-studio.sh` starts a local web page at http://127.0.0.1:8642/ (`--port`, `--profile DIR`; the default profile is `iso-profiles/default/`, which git ignores). It listens on 127.0.0.1 only and answers only requests whose `Host` is `127.0.0.1` or `localhost`, so a web page whose name was rebound to the loopback address cannot read or change the profile; a write must also come from the same origin (`tools/iso-studio/test_studio_server.py`). It edits a profile, a `profile.json` plus a `payload/` folder, and its Build tab runs `make-iso.sh --profile` to write `build/impossible-os-custom.iso`. From a shell: `bash scripts/make-iso.sh --profile iso-profiles/default [--boot-test]`.
 
 | Tab | What it sets |
 | --- | --- |
