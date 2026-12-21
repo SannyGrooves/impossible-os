@@ -13,7 +13,7 @@ Roadmap references use the plan's address form: `D02 T33 s7` is domain 02, file 
 
 | Phase | State | Notes |
 | --- | --- | --- |
-| 0 | Partly done | Done: LF checkout (`core.autocrlf=false`), `.md` link fixes, report and this plan committed, host checks run in WSL (`todo-plan.py --check` and `site/build.py --check` pass). **Blocked:** the toolchain (`clang-19`, `lld`, `nasm`, `make`) needs `sudo` in WSL, so `bash scripts/setup.sh` must be run by you; until then no build, unit suite, smoke matrix or ABI check can run, and there is no baseline. GitHub Actions on the fork must be turned on in the repository settings. |
+| 0 | Partly done | Done: LF checkout (`core.autocrlf=false`), `.md` link fixes, report and this plan committed, `CHANGELOG.md` regenerated, host checks run in WSL (`todo-plan.py --check` and `site/build.py --check` pass). **Blocked:** the toolchain (`clang-19`, `lld`, `nasm`, `make`) needs `sudo` in WSL, so `bash scripts/setup.sh` must be run by you; until then no build, unit suite, smoke matrix or ABI check can run, and there is no baseline. GitHub Actions on the fork must be turned on in the repository settings. |
 | 1 | Partly done | Done: ISO Studio DNS-rebinding fix with tests. **Waiting on Phase 0:** the registry allowlist restriction and the `cmd.exe` first-boot skip change kernel and user C code that cannot be compiled or boot-tested yet, so they are not written; they come next once the toolchain is in. |
 | 2 to 11 | Not started | Each needs a working build and the standard gate. |
 
