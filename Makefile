@@ -422,7 +422,10 @@ else
 ACPICA ?= off
 endif
 
-C_SRCS   := $(shell find $(KERNEL_DIR) $(LIBC_DIR) $(LIBS_DIR) $(DESKTOP_DIR) -name '*.c' ! -path '*/libs/lz4/*' ! -path '*/libs/miniz/*' ! -path '*/libs/mbedtls/*' ! -path '*/acpica/*' 2>/dev/null)
+# Impossible SDK (11-apps/TODO-15 section 1) is not kernel code: it is the kit Windows programs are built
+# with, plus its samples and tests, all targeting Windows. Its portable parts get their own rules when
+# 11-apps/TODO-15 section 2 builds them here with this kernel's and user programs' flags.
+C_SRCS   := $(shell find $(KERNEL_DIR) $(LIBC_DIR) $(LIBS_DIR) $(DESKTOP_DIR) -name '*.c' ! -path '*/libs/lz4/*' ! -path '*/libs/miniz/*' ! -path '*/libs/mbedtls/*' ! -path '*/libs/impossible-sdk/*' ! -path '*/acpica/*' 2>/dev/null)
 ifneq ($(ACPICA),on)
 # The OS Services Layer includes ACPICA headers, so it cannot compile without
 # the vendored tree. Pruned rather than #ifdef'd: an empty TU is not the point,
