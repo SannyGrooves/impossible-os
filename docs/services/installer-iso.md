@@ -1,11 +1,20 @@
-<!-- docs: covers=todo/10-platform-services/TODO-11-installer-iso.md sources=scripts/release/build-image.sh,scripts/release/build-iso.sh,scripts/release/boot-test-iso.sh,scripts/release/verify-esp.sh,include/kernel/fs/gpt.h,src/kernel/fs/gpt.c,include/kernel/fs/fat32.h,include/kernel/fs/ixfs.h,include/kernel/drivers/blkdev.h,include/kernel/uefi_runtime.h,src/installer reviewed=2026-09-29 order=11 -->
+<!-- docs: covers=todo/10-platform-services/TODO-11-installer-iso.md sources=scripts/make-iso.sh,scripts/test-iso-boot.sh,tools/hybrid-iso/hybrid_iso.py,scripts/release/build-image.sh,scripts/release/build-iso.sh,scripts/release/boot-test-iso.sh,scripts/release/verify-esp.sh,include/kernel/fs/gpt.h,src/kernel/fs/gpt.c,include/kernel/fs/fat32.h,include/kernel/fs/ixfs.h,include/kernel/drivers/blkdev.h,include/kernel/uefi_runtime.h,src/installer reviewed=2026-12-21 order=11 -->
 # Installer and ISO Build
 
 ## What is it?
 
-This roadmap turns Impossible OS from a QEMU disk image into something a user can install: a bootable ISO, an installer that starts from it in a special mode of the same kernel, a graphical wizard, and the steps that partition a disk, format it, copy the system, register the boot entry and hand off to first-boot setup. None of its ten sections has shipped, and `src/installer/` is an empty placeholder. A release-side disk image and hybrid ISO can already be built, and the kernel has most of the disk primitives the installer will call.
+This roadmap turns Impossible OS from a QEMU disk image into something a user can install: a bootable ISO, an installer that starts from it in a special mode of the same kernel, a graphical wizard, and the steps that partition a disk, format it, copy the system, register the boot entry and hand off to first-boot setup. The ISO builder (`make iso`) has shipped; the installer itself has not, and `src/installer/` is an empty placeholder. A release-side disk image and ISO can also be built, and the kernel has most of the disk primitives the installer will call.
 
 ## How does it work?
+
+**Today: the hybrid ISO (`make iso`).** [`make-iso.sh`](../../scripts/make-iso.sh) turns the build's own `build/system-disk.img` into `build/impossible-os.iso` (and a `.sha256`). The output is one file that is two things at once:
+
+- **The unchanged GPT system disk.** Written to a USB stick with `dd` (or attached to a VM as a hard disk), it is byte for byte the system disk: protective MBR, both GPTs, ESP, BlackBox, ABMeta, both IXFS slots and Recovery. It boots the whole system to `C:\>`.
+- **A UEFI-bootable ISO 9660 disc.** Attached as a CD or DVD, the firmware reads the El Torito catalog, whose UEFI no-emulation entry points at the ESP partition, and starts `BOOTX64.EFI` from it.
+
+It works because a GPT disk leaves bytes 17 KiB to 1 MiB unused before its first partition, and ISO 9660 ignores its first 32 KiB and starts its descriptors at byte 32768. [`hybrid_iso.py`](../../tools/hybrid-iso/hybrid_iso.py) writes the whole ISO 9660 view (volume descriptors, the El Torito boot catalog, path tables, a root with `README.TXT` and `EFI/ESP.IMG`, about 18 KiB) into that gap, and every ISO file points at bytes the disk already holds. Nothing the GPT owns moves, so the disc and the disk cannot drift apart. The tool validates both GPT CRCs, refuses an image whose gap is not zero or too small, never modifies its input, publishes by rename, and takes its timestamps from `SOURCE_DATE_EPOCH` (by default the commit time of `HEAD`), so one build gives one set of bytes. This is the inverse of the isohybrid images Linux distributions ship (an ISO that also carries a partition table): here the installed layout is primary.
+
+[`test-iso-boot.sh`](../../scripts/test-iso-boot.sh) boots the result under QEMU and OVMF twice: as an AHCI CD-ROM it must reach `Boot complete in`; as an AHCI hard disk, the way a written USB stick is seen, it must also mount an A/B slot as `C:` and show `C:\>`. On a CD the kernel boots but finds no `C:` yet, because it has no optical root filesystem ([Optical Media](../../todo/05-storage-filesystems/TODO-11-optical-media.md) owns that).
 
 **Today: release images.** Two host scripts, owned by the [Boot Media, Image Pipeline and Installer Handoff](../boot/boot-media-image-pipeline.md) roadmap, produce the media:
 
@@ -37,10 +46,20 @@ Both are reproducible: timestamps come from `SOURCE_DATE_EPOCH=0` and GUIDs from
 | `build-image.sh`, `build-iso.sh`, `boot-test-iso.sh`, `verify-esp.sh` | Shipped (release side) |
 | `gpt_parse()`, `gpt_sync_backup()`, `guid_generate()`, `fat32_format()`, `ixfs_format()` | Shipped |
 | `uefi_get_variable()`, `uefi_set_variable()` | Shipped |
-| `scripts/make-iso.sh`, `make iso` | Planned |
+| `scripts/make-iso.sh`, `bash scripts/build.sh iso`, `make iso`, `tools/hybrid-iso/hybrid_iso.py`, `scripts/test-iso-boot.sh` | Shipped |
 | `InstallerMode`, `installer.exe`, GPT creation, file copy engine, install manifest | Planned |
 
 ## How do I use it?
+
+```bash
+bash scripts/build.sh iso                 # build + build/impossible-os.iso (+ .sha256)
+bash scripts/test-iso-boot.sh             # boot it as a CD and as a disk in QEMU
+sudo dd if=build/impossible-os.iso of=/dev/sdX bs=4M conv=fsync   # write a USB stick
+```
+
+`bash scripts/make-iso.sh --no-build --in <disk.img> --out <file.iso>` makes a hybrid from any make-system-disk image, and `--boot-test` runs the boot test after it. `python3 tools/bootimg/bootimg.py inspect build/impossible-os.iso` lists both views (GPT partitions and the El Torito entry).
+
+The release images:
 
 ```bash
 bash scripts/build.sh
@@ -53,7 +72,7 @@ The disk image carries the whole system in its populated IXFS partition. The ISO
 
 ## What is not implemented yet?
 
-- [ISO Build Script](../../todo/10-platform-services/TODO-11-installer-iso.md#1-iso-build-script); Joliet, Rock Ridge and versioned file names are owned by the [release artifacts roadmap](../../todo/15-installer-release/TODO-01-release-artifacts.md)
+- A full system from a CD: the hybrid ISO boots the kernel from optical media but mounts no `C:` until the kernel reads its root from a CD ([Optical Media](../../todo/05-storage-filesystems/TODO-11-optical-media.md)); Joliet, Rock Ridge and versioned file names are owned by the [release artifacts roadmap](../../todo/15-installer-release/TODO-01-release-artifacts.md)
 - [Installer Init Process](../../todo/10-platform-services/TODO-11-installer-iso.md#2-installer-init-process) and the [GUI Wizard](../../todo/10-platform-services/TODO-11-installer-iso.md#3-installer-gui-wizard)
 - [GPT Partition Write](../../todo/10-platform-services/TODO-11-installer-iso.md#4-gpt-partition-write), [Partition Format](../../todo/10-platform-services/TODO-11-installer-iso.md#5-partition-format-esp-fat32--ixfs-system) and the [File Copy Engine](../../todo/10-platform-services/TODO-11-installer-iso.md#6-file-copy-engine)
 - [UEFI Bootloader Install](../../todo/10-platform-services/TODO-11-installer-iso.md#7-uefi-bootloader-install--nvram-boot-entry) and the [first-boot trigger](../../todo/10-platform-services/TODO-11-installer-iso.md#8-post-install-first-boot--oobe-trigger)

@@ -1,4 +1,4 @@
-<!-- docs: covers=todo/00-infrastructure/TODO-01-developer-tooling-stack.md sources=scripts/setup.sh,scripts/build.sh,scripts/test.sh,scripts/lint.sh,scripts/tooling-doctor.sh,scripts/install-hooks.sh,scripts/run-with-boot-conf.sh,scripts/patch-boot-conf.sh,scripts/run-qemu.sh,scripts/lib/boot-conf-lock.sh,scripts/with-boot-conf-lock.sh,scripts/test-swtpm.sh,Makefile,scripts/lint/check_make_duplicates.sh reviewed=2026-11-13T17:20 order=2 -->
+<!-- docs: covers=todo/00-infrastructure/TODO-01-developer-tooling-stack.md sources=scripts/setup.sh,scripts/build.sh,scripts/test.sh,scripts/lint.sh,scripts/tooling-doctor.sh,scripts/install-hooks.sh,scripts/run-with-boot-conf.sh,scripts/patch-boot-conf.sh,scripts/run-qemu.sh,scripts/lib/boot-conf-lock.sh,scripts/with-boot-conf-lock.sh,scripts/test-swtpm.sh,Makefile,scripts/lint/check_make_duplicates.sh reviewed=2026-12-21 order=2 -->
 # Developer Tooling Stack
 
 ## What is it?
@@ -32,7 +32,7 @@ flowchart LR
 | Command | Purpose |
 | ------- | ------- |
 | `bash scripts/setup.sh [--verify\|--versions\|--check-versions]` | Install dependencies; verify presence and version floors |
-| `bash scripts/build.sh [clean\|run]` | Incremental or clean build, or build and boot in QEMU |
+| `bash scripts/build.sh [clean\|run\|iso]` | Incremental or clean build, build and boot in QEMU, or build and write the hybrid ISO `build/impossible-os.iso` ([Installer and ISO Build](../services/installer-iso.md)) |
 | `bash scripts/test.sh [SUITE=<cat>] [QUIET=1]` | Kernel and user-mode tests, optionally one category |
 | `bash scripts/test-smoke.sh` / `bash scripts/test-smoke-matrix.sh` | Boot to the command prompt on one QEMU configuration, or on four engine/CPU legs plus the boot-store, UKI-direct fixture and kept-disk legs, which boot one machine three times. The matrix builds once and restores an untouched copy of the image for each leg |
 | `bash scripts/lint.sh` | Repository lint, the same checks the pre-commit hook runs |

@@ -2160,7 +2160,7 @@ Disks need the driver model of Phase 4, and everything from the registry hives t
 | [ ]  | `D05 T11 §3`  | Rock Ridge Extensions                                                   | none  |     8 |
 | [ ]  | `D05 T11 §4`  | Joliet                                                                  | none  |     7 |
 | [ ]  | `D05 T11 §5`  | UDF                                                                     | none  |    12 |
-| [ ]  | `D05 T11 §6`  | Auto-Probe Priority                                                     | none  |     4 |
+| [ ]  | `D05 T11 §6`  | Auto-Probe Priority                                                     | none  |     5 |
 | [ ]  | `D05 T11 §7`  | Disc Label + Metadata                                                   | none  |     7 |
 | [ ]  | `D05 T11 §8`  | Audio CD Raw Reads                                                      | none  |     6 |
 | [ ]  | `D05 T12 §1`  | APFS Container Superblock + Fletcher-64                                 | none  |     7 |
@@ -2712,7 +2712,7 @@ Audio, updates and packages, restore, accessibility, the Win32 PE loader and API
 | [ ]  | `D10 T10 §9`  | Shell ELF Integration + `[Linux]` Process Tag                                                                          | none  |     5 |
 | [ ]  | `D10 T10 §10` | Test: Static Hello + Busybox                                                                                           | none  |    11 |
 | [ ]  | `D10 T10 §11` | Future: Dynamic ELF (Stretch)                                                                                          | none  |     0 |
-| [ ]  | `D10 T11 §1`  | ISO Build Script                                                                                                       | none  |     7 |
+| [ ]  | `D10 T11 §1`  | ISO Build Script                                                                                                       | none  |    11 |
 | [ ]  | `D10 T11 §2`  | Installer Init Process                                                                                                 | none  |     6 |
 | [ ]  | `D09 T13 §5`  | Boot-time explorer default                                                                                             | none  |     2 |
 | [ ]  | `D10 T11 §3`  | Installer GUI Wizard                                                                                                   | none  |    24 |

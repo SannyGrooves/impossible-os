@@ -77,26 +77,26 @@ title: "TODO-11 -- OS Installer & ISO Build"
 
 ## 1. ISO Build Script
 
-Create `scripts/make-iso.sh` to produce a hybrid El Torito + EFI-bootable ISO from the existing build output. Does not require GRUB -- uses `BOOTX64.EFI` directly.
+Create `scripts/make-iso.sh` and `make iso` to produce a UEFI-bootable hybrid ISO from the existing build output. Does not require GRUB -- boots `BOOTX64.EFI` directly.
 
-- [ ] ISO directory structure assembled at `build/iso-root/`:
-  - `EFI/BOOT/BOOTX64.EFI` -- copy from `build/bootx64.efi`
-  - `boot/kernel.exe` -- copy from `build/kernel.elf`
-  - `boot/fonts/`, `boot/icons/`, `boot/wallpaper/` -- from `resources/`
-  - `Impossible/System32/` -- system DLLs and apps (from `build/user/`)
-  - `Impossible/Fonts/` -- TTF fonts from `resources/fonts/`
-  - `installer.exe` -- installer PE (from `build/user/installer.exe`)
-  - `EFI/BOOT/startup.nsh` -- optional UEFI shell script: `\EFI\BOOT\BOOTX64.EFI`
-- [ ] `xorriso -as mkisofs` command:
-  - `-R -J -joliet-long` (Rock Ridge + Joliet for long filenames)
-  - `-e EFI/BOOT/BOOTX64.EFI -no-emul-boot` (EFI El Torito boot entry)
-  - `-efi-boot-part --efi-boot-image` (create EFI system partition image)
-  - Output: `build/os-build.iso`
-- [ ] `sha256sum build/os-build.iso > build/os-build.iso.sha256`
-- [ ] Add `make iso` target to `Makefile` / `scripts/build.sh`: `bash scripts/make-iso.sh`
-- [ ] Verify: `bash scripts/build.sh && make iso` → `build/os-build.iso` exists, size > 10 MiB
-- [ ] Test: `qemu-system-x86_64 -cdrom build/os-build.iso -bios /usr/share/ovmf/OVMF.fd -boot d` → kernel loads from ISO
-- [ ] Commit: `"release: ISO build script (xorriso, EFI El Torito)"`
+> **Design (2026-12-21, `todo/answers.md` Q179):** the ISO is the GPT system disk itself with an ISO 9660 + El Torito view grafted into the unused GPT gap (bytes 32 KiB to 1 MiB), instead of an xorriso staging tree. One file boots as a UEFI CD and, written to USB, as the full system disk; the two views share every byte and cannot drift. Output is `build/impossible-os.iso` (the old `build/os-build.iso` name is a retired path that `scripts/test-tooling.sh` refuses in operator docs). The staging-tree items this section used to list (`installer.exe`, `Impossible/System32/` on the ISO filesystem) belong to the installer payload: sections 2 and 6.
+
+- [x] `tools/hybrid-iso/hybrid_iso.py` (stdlib only) grafts the ISO 9660 + El Torito view into the GPT gap; never modifies its input
+  - Validates the primary GPT (header + array CRC) and finds the single ESP
+  - Refuses a non-2048-aligned ESP, a GPT reaching byte 32768, a non-zero gap (`--force` overrides), a gap too small, and `--in` == `--out`
+  - Writes PVD, El Torito boot record, terminator, boot catalog (validation platform 0xEF, no-emulation entry at the ESP), L/M path tables, root (`EFI/`, `README.TXT`), `EFI/ESP.IMG`
+  - Copies to a temp file and publishes by rename
+- [x] Reproducible: every ISO timestamp from `SOURCE_DATE_EPOCH` (`make-iso.sh` defaults it to the commit time of `HEAD`)
+- [x] `scripts/make-iso.sh [--in IMG] [--out ISO] [--no-build] [--boot-test]`: builds (unless `--no-build`), holds `.boot-conf.lock` while reading the image, runs the tool, writes `build/impossible-os.iso.sha256`, prints the xorriso El Torito report
+- [x] `bash scripts/build.sh iso` and `make iso` run it after a green build
+- [x] `scripts/test-iso-boot.sh`: QEMU + OVMF, cd leg (AHCI CD-ROM, expects "Boot complete in") and disk leg (AHCI hard disk on a snapshot, expects "Boot complete in", "A/B: mounted slot" and `C:\>`)
+- [x] Host tests: `python3 -I tools/hybrid-iso/test_hybrid_iso.py` (11 tests: disk bytes outside the gap unchanged, GPT still valid, descriptors, El Torito entry, xorriso reads it, reproducible, four refusals, no leftovers, CLI exit code)
+- [x] `tools/bootimg/bootimg.py inspect` lists a hybrid's GPT partitions and its El Torito entry
+  - Fixed its El Torito parse: it read the platform from the default entry's media-type byte (every no-emulation UEFI image showed as `x86`) and gave a count below 2 a zero size
+- [/] Full system from a CD: on optical media the kernel boots but mounts no `C:` (it has no optical root). Owner: `05-storage-filesystems/TODO-11-optical-media.md` section 6 (item: "Disk-primary hybrid root from a CD")
+- [x] Verify: `bash scripts/build.sh iso` -> `build/impossible-os.iso`, 805,306,368 bytes, 6 GPT partitions kept, ISO metadata 18,432 bytes in the gap
+- [x] Test: `bash scripts/test-iso-boot.sh` -> `ISO_BOOT_CD=PASS time_s=7`, `ISO_BOOT_DISK=PASS time_s=10` (TCG, no KVM, 2026-12-21)
+- [ ] Review: the pinned Astra passes (plan, round, performance, completion) have not run on this section; it carries no stamp until they do
 
 ---
 

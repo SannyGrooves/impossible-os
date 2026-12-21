@@ -157,6 +157,10 @@ In `vfs_probe()`, for optical drives call the three probes in order: UDF > Jolie
 - [ ] `optical_probe_and_mount(atapi_idx, letter)`: try UDF → Joliet → ISO 9660; log `[optical] %c: format=%s` with the winner; on all-fail: log `[optical] %c: no data filesystem (audio disc?)` and set audio-only flag
 - [ ] `optical_umount(letter)`: teardown whichever driver was mounted; free cached volume struct
 - [ ] Add `optical_probe_and_mount()` call in `vfs_probe()` at step 7 for ATAPI devices (detect via `ahci_atapi_count()` and `ahci_atapi_capacity()`)
+- [ ] Disk-primary hybrid root from a CD: mount the `make iso` hybrid's A/B system slot read-only as `C:` from an ATAPI device
+  - Before the UDF/Joliet/ISO 9660 probes, read byte 512 of the device; a valid GPT there (512-byte LBAs on 2048-byte media) is exposed with LBA x512 translation
+  - XREF: `10-platform-services/TODO-11-installer-iso.md` section 1 (item: "Full system from a CD"): the hybrid ISO boots the kernel from a CD today and reaches "Boot complete in", but `C:` is not mounted (seen 2026-12-21: `blk: cdrom0: 768 MiB (393216 sectors, 2048 B/sec)`, then `registry: C: is not mounted`)
+  - Read-only root: the registry, NLS and BlackBox already degrade without a writable `C:`/`X:`; a RAM overlay for writes belongs to the installer's live mode, not here
 - [ ] Commit: `"fs/optical: auto-probe chain UDF > Joliet > ISO9660, vfs_probe integration, audio-disc fallback"`
 
 ## 7. Disc Label + Metadata

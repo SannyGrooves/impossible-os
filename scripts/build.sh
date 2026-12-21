@@ -40,6 +40,7 @@ fi
 # ── Parse arguments ─────────────────────────────────────────────────────────
 DO_CLEAN=false
 DO_RUN=false
+DO_ISO=false
 DO_RUN_USB=false
 DO_RUN_USB_CI=false
 DO_RUN_NVME=false
@@ -55,6 +56,7 @@ Usage:
   bash scripts/build.sh clean           Full clean build (rm build/ + rebuild)
   bash scripts/build.sh run             Incremental build + launch QEMU
   bash scripts/build.sh clean run       Clean build + launch QEMU
+  bash scripts/build.sh iso             Build + hybrid ISO (build/impossible-os.iso)
   bash scripts/build.sh run-usb         Build + launch QEMU with xHCI USB disk
   bash scripts/build.sh run-usb-ci      Headless USB test (20s timeout)
   bash scripts/build.sh run-nvme        Build + launch QEMU with NVMe storage
@@ -114,6 +116,7 @@ else
             -h|--help) print_help; exit 0 ;;
             clean) DO_CLEAN=true ;;
             run)     DO_RUN=true ;;
+            iso)     DO_ISO=true ;;
             run-usb) DO_RUN_USB=true ;;
             run-usb-ci) DO_RUN_USB_CI=true ;;
             run-nvme) DO_RUN_NVME=true ;;
@@ -616,6 +619,16 @@ run_make() {
         printf ' %b✗ make %s failed%b\n' "$RED" "$target" "$RESET" >&2
     fi
 }
+
+if $DO_ISO && [ "$RUN_STATUS" = 0 ]; then
+    divider
+    printf ' %b▶ Building hybrid ISO%b\n' "${CYAN}${BOLD}" "$RESET"
+    divider
+    if ! bash "$(dirname "${BASH_SOURCE[0]}")/make-iso.sh" --no-build; then
+        RUN_STATUS=1
+        printf ' %b✗ make-iso failed%b\n' "$RED" "$RESET" >&2
+    fi
+fi
 
 if $DO_RUN; then
     divider
