@@ -403,6 +403,131 @@ static void register_partition(const struct blkdev *parent,
     __atomic_store_n(&part_count, part_count + 1, __ATOMIC_RELEASE);
 }
 
+/* ---- 512-byte view over a larger-sector read-only device ---- */
+
+int partition_gpt512_in_sector0(const uint8_t *sector0, uint32_t sector_size, int writable)
+{
+    static const char sig[8] = { 'E', 'F', 'I', ' ', 'P', 'A', 'R', 'T' };
+    int i;
+
+    if (!sector0 || writable || sector_size <= 512u || (sector_size % 512u) != 0)
+        return 0;
+    /* A protective MBR in the first 512 bytes: boot signature and a 0xEE entry. */
+    if (sector0[510] != 0x55 || sector0[511] != 0xAA)
+        return 0;
+    {
+        int ee = 0;
+        for (i = 0; i < 4; i++)
+            if (sector0[446 + i * 16 + 4] == 0xEE)
+                ee = 1;
+        if (!ee)
+            return 0;
+    }
+    for (i = 0; i < 8; i++)
+        if (sector0[512 + i] != (uint8_t)sig[i])
+            return 0;
+    return 1;
+}
+
+int partition_view512_read(const struct partition_view512 *v, uint64_t lba,
+                           uint32_t count, void *buf)
+{
+    uint8_t *out = (uint8_t *)buf;
+    uint8_t *bounce = NULL;
+    uint32_t ratio, ss;
+    uint64_t total;
+    int rc = 0;
+
+    if (!v || !v->parent || !buf)
+        return -1;
+    ratio = v->ratio;
+    ss = v->parent->sector_size;
+    if (ratio < 2 || ss != ratio * 512u)
+        return -1;
+    if (v->parent->sector_count > ~(uint64_t)0 / ratio)
+        return -1;
+    total = v->parent->sector_count * ratio;
+    if (lba > total || count > total - lba)
+        return -1;
+
+    while (count) {
+        uint64_t plba = lba / ratio;
+        uint32_t off = (uint32_t)(lba % ratio);
+        uint32_t n;
+
+        if (off == 0 && count >= ratio) {
+            uint32_t whole = count / ratio;
+
+            if (blkdev_read(v->parent, plba, whole, out) != 0) {
+                rc = -1;
+                break;
+            }
+            n = whole * ratio;
+        } else {
+            uint32_t b;
+
+            if (!bounce) {
+                bounce = (uint8_t *)kmalloc(ss);
+                if (!bounce) {
+                    rc = -1;
+                    break;
+                }
+            }
+            if (blkdev_read(v->parent, plba, 1, bounce) != 0) {
+                rc = -1;
+                break;
+            }
+            n = ratio - off;
+            if (n > count)
+                n = count;
+            for (b = 0; b < n * 512u; b++)
+                out[b] = bounce[off * 512u + b];
+        }
+        out += (uint64_t)n * 512u;
+        lba += n;
+        count -= n;
+    }
+    if (bounce)
+        kfree(bounce);
+    return rc;
+}
+
+static int view512_blk_read(uint64_t lba, uint32_t count, void *buf, void *drv_data)
+{
+    return partition_view512_read((const struct partition_view512 *)drv_data, lba, count, buf);
+}
+
+/* Register "<dev>v", a read-only 512-byte view of `dev`. Returns it, or NULL. */
+static const struct blkdev *register_view512(const struct blkdev *dev)
+{
+    struct partition_view512 *v;
+    struct blkdev vb = {0};
+    int n;
+
+    v = (struct partition_view512 *)kmalloc(sizeof(*v));
+    if (!v)
+        return NULL;
+    v->parent = dev;
+    v->ratio  = dev->sector_size / 512u;
+
+    n = part_strlen(dev->name);
+    if (n > (int)sizeof(vb.name) - 2)
+        n = (int)sizeof(vb.name) - 2;
+    part_strcpy(vb.name, dev->name, n + 1);
+    vb.name[n] = 'v';
+    vb.name[n + 1] = '\0';
+    vb.sector_size  = 512;
+    vb.sector_count = dev->sector_count * v->ratio;
+    vb.read         = view512_blk_read;   /* no write, flush or discard */
+    vb.driver_data  = (void *)v;
+    vb.active       = 1;
+    if (blkdev_register(&vb) != 0) {
+        kfree(v);
+        return NULL;
+    }
+    return blkdev_get(vb.name);
+}
+
 /* ---- Main scanner ---- */
 
 /* Set when a block device could not be scanned (sector size, memory or a
@@ -462,6 +587,20 @@ static void scan_device_in(const struct blkdev *dev, int disk_idx, uint8_t *sect
 
     /* Check for GPT (protective MBR with type 0xEE) */
     if (mtbl.has_gpt) {
+        /* A 512-byte-sector GPT on a read-only disc with larger sectors (the
+         * hybrid ISO on a CD drive): read its partitions through a 512-byte
+         * view, so the system slot mounts from the disc, read-only. */
+        if (partition_gpt512_in_sector0(sect, dev->sector_size, blkdev_writable(dev))) {
+            const struct blkdev *view = register_view512(dev);
+
+            if (view) {
+                klog(LOG_INFO, "blk", "%s: 512-byte GPT on %u-byte sectors, read through %s (read-only)",
+                     dev->name, (uint64_t)dev->sector_size, view->name);
+                scan_device_in(view, disk_idx, sect);
+                return;
+            }
+            klog(LOG_WARN, "blk", "%s: 512-byte GPT found, no memory for its view", dev->name);
+        }
         struct gpt_table gtbl = gpt_parse(dev, sect);
         if (gtbl.valid && gtbl.count > 0) {
             int gi;

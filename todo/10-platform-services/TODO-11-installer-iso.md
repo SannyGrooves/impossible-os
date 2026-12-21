@@ -93,9 +93,9 @@ Create `scripts/make-iso.sh` and `make iso` to produce a UEFI-bootable hybrid IS
 - [x] Host tests: `python3 -I tools/hybrid-iso/test_hybrid_iso.py` (11 tests: disk bytes outside the gap unchanged, GPT still valid, descriptors, El Torito entry, xorriso reads it, reproducible, four refusals, no leftovers, CLI exit code)
 - [x] `tools/bootimg/bootimg.py inspect` lists a hybrid's GPT partitions and its El Torito entry
   - Fixed its El Torito parse: it read the platform from the default entry's media-type byte (every no-emulation UEFI image showed as `x86`) and gave a count below 2 a zero size
-- [/] Full system from a CD: on optical media the kernel boots but mounts no `C:` (it has no optical root). Owner: `05-storage-filesystems/TODO-11-optical-media.md` section 6 (item: "Disk-primary hybrid root from a CD")
+- [x] Full system from a CD: on optical media the kernel reads the hybrid's 512-byte GPT through a read-only view of the 2048-byte drive and mounts the A/B slot as a read-only `C:` (`partition_gpt512_in_sector0`, `partition_view512_read` in `src/kernel/fs/partition.c`); the CD leg now requires "A/B: mounted slot" and `C:\>`. Writes on a CD root (a RAM overlay) belong to the installer's live mode
 - [x] Verify: `bash scripts/build.sh iso` -> `build/impossible-os.iso`, 805,306,368 bytes, 6 GPT partitions kept, ISO metadata 18,432 bytes in the gap
-- [x] Test: `bash scripts/test-iso-boot.sh` -> `ISO_BOOT_CD=PASS time_s=7`, `ISO_BOOT_DISK=PASS time_s=10` (TCG, no KVM, 2026-12-21)
+- [x] Test: `bash scripts/test-iso-boot.sh` -> `ISO_BOOT_CD=PASS time_s=7`, `ISO_BOOT_DISK=PASS time_s=10` (TCG, no KVM, 2026-12-21); with the CD root, `ISO_BOOT_CD=PASS time_s=9` to `C:\>` (TCG, 2026-12-21)
 - [ ] Review: the pinned Astra passes (plan, round, performance, completion) have not run on this section; it carries no stamp until they do
 
 ---

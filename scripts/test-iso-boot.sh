@@ -6,8 +6,8 @@
 #
 #   cd leg:   the ISO on an AHCI CD-ROM (2048-byte sectors). The firmware
 #             must take the El Torito UEFI entry and the kernel must reach
-#             "Boot complete in". C:\ is not expected: the kernel has no
-#             optical root yet (05-storage-filesystems/TODO-11).
+#             "Boot complete in", mount the A/B slot read-only from the
+#             disc (its 512-byte GPT read through a view) and reach C:\>.
 #   disk leg: the same file on an AHCI hard disk (512-byte sectors), as a
 #             written USB stick is seen. The GPT must be intact: "Boot
 #             complete in" AND the C:\> shell prompt, A/B slot mounted.
@@ -24,6 +24,7 @@
 #
 # Usage: bash scripts/test-iso-boot.sh [ISO] [--leg cd|disk|both|firstboot]
 #   ISO_BOOT_TIMEOUT (default 120 s per leg; TCG without KVM is slow)
+#   ISO_BOOT_KEEP=1 keeps the serial logs under build/iso-boot.run.*
 # Exit: 0 every leg passed, 1 a leg failed, 2 usage / missing tool.
 
 set -euo pipefail
@@ -70,7 +71,11 @@ cleanup() {
         kill "$QEMU_PID" 2>/dev/null || true
         wait "$QEMU_PID" 2>/dev/null || true
     fi
-    rm -rf "$RUN_DIR"
+    if [ -n "${ISO_BOOT_KEEP:-}" ]; then
+        note "logs kept in $RUN_DIR"
+    else
+        rm -rf "$RUN_DIR"
+    fi
     exit "$ec"
 }
 trap cleanup EXIT INT TERM
@@ -156,7 +161,7 @@ boot_leg() {
 
 rc=0
 if [ "$LEGS" = cd ] || [ "$LEGS" = both ]; then
-    PASS=("Boot complete in")
+    PASS=("Boot complete in" "A/B: mounted slot" 'C:\>')
     boot_leg cd -drive "id=cd0,file=$ISO,format=raw,if=none,media=cdrom,readonly=on" \
         -device ide-cd,drive=cd0,bus=ahci0.0 || rc=1
 fi

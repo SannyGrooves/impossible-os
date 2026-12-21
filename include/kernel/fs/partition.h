@@ -55,6 +55,31 @@ struct partition_info {
 int partition_extent_inside(uint64_t disk_sectors, uint64_t start_lba, uint64_t sector_count);
 int partition_extents_overlap(uint64_t a_start, uint64_t a_count, uint64_t b_start, uint64_t b_count);
 
+/* A disc image whose GPT was written for 512-byte sectors (the `make iso`
+ * hybrid) puts its GPT header at byte 512, inside the first 2048-byte
+ * sector of an optical drive, where a native-LBA GPT parser never looks.
+ * partition_gpt512_in_sector0: 1 when `sector0` (one whole sector of
+ * `sector_size` bytes) holds a protective-MBR-fronted "EFI PART" header at
+ * byte 512, the sector is larger than 512 bytes, and the device has no
+ * write path (`writable` 0). Only read-only media are translated: a write
+ * smaller than a device sector would need a read-modify-write the view does
+ * not do. The scan then registers a 512-byte view over the device and reads
+ * the partitions through it, read-only. */
+int partition_gpt512_in_sector0(const uint8_t *sector0, uint32_t sector_size, int writable);
+
+/* The 512-byte view: logical sector `lba` of the view is bytes
+ * [lba * 512, lba * 512 + 512) of `parent`, whose sector is `ratio` * 512
+ * bytes. partition_view512_read reads `count` such sectors into `buf`:
+ * whole parent sectors straight into it, a partial head or tail through
+ * one bounce sector. Returns 0, or -1 on a bad view, a range past the end
+ * of the parent, a failed parent read or no memory for the bounce. */
+struct partition_view512 {
+    const struct blkdev *parent;
+    uint32_t             ratio;
+};
+int partition_view512_read(const struct partition_view512 *v, uint64_t lba,
+                           uint32_t count, void *buf);
+
 /* Scan all registered block devices for partitions.
  * Creates sub-blkdevs named "disk0p1", "disk0p2", etc.
  * Call once at boot after all disk drivers and IDT/PIC are initialized. */
