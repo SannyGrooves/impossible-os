@@ -2,7 +2,7 @@
 
 The order to build every roadmap section in, from today to the release. Every numbered section of every TODO file appears in exactly one row.
 
-> **Progress:** **1128 of 3041 sections complete (37%).** 124 more are shipped or in progress and still owed work or review. Derived by `python3 scripts/todo-plan.py --sync`, never edited by hand.
+> **Progress:** **1128 of 3042 sections complete (37%).** 124 more are shipped or in progress and still owed work or review. Derived by `python3 scripts/todo-plan.py --sync`, never edited by hand.
 
 **How to use this.** Ask for the next rows instead of reading this file, which is long: `python3 scripts/todo-plan.py --next 5` prints the first rows that can be built now (open, every dependency done, not parked), in plan order. A row is a complete instruction. Copy it and paste it:
 
@@ -3082,49 +3082,50 @@ Tools that run on the developer's machine: the host tools build, filesystem moun
 
 The installer, the release pipeline, hosting and the status page run when there is a complete system to install and ship.
 
-| Done | Section      | Deliverable                                    | Needs | Items |
-| :--: | ------------ | ---------------------------------------------- | ----- | ----: |
-| [ ]  | `D15 T01 §1` | Versioning Scheme                              | none  |     7 |
-| [ ]  | `D15 T01 §2` | GPT Disk Image Release                         | none  |     5 |
-| [ ]  | `D15 T01 §3` | USB-Bootable Image                             | none  |     3 |
-| [ ]  | `D15 T01 §4` | Bootable ISO (Joliet + Rock Ridge)             | none  |     5 |
-| [ ]  | `D15 T01 §5` | Code Signing                                   | none  |     5 |
-| [ ]  | `D15 T01 §7` | VM Image Variants                              | none  |     4 |
-| [ ]  | `D15 T01 §9` | Third-Party Attribution Shipped With Artifacts | none  |     8 |
-| [ ]  | `D15 T02 §1` | Answer File Format + INI Parser                | none  |     4 |
-| [ ]  | `D15 T02 §2` | Unattended Install Mode                        | none  |     4 |
-| [ ]  | `D15 T02 §3` | `sysprep.exe` (Generalize + OOBE Seal)         | none  |     6 |
-| [ ]  | `D15 T02 §4` | OEM Customization                              | none  |     3 |
-| [ ]  | `D15 T02 §5` | WIM / Image Capture (`imagex.exe`)             | none  |     5 |
-| [ ]  | `D15 T02 §6` | Network Boot (PXE + TFTP Server)               | none  |     6 |
-| [ ]  | `D15 T02 §7` | VM Provisioning Templates                      | none  |     4 |
-| [ ]  | `D15 T02 §8` | Enterprise Deployment Guide                    | none  |     3 |
-| [ ]  | `D15 T03 §1` | Version Manifest API                           | none  |     7 |
-| [ ]  | `D15 T03 §4` | IPKG Package Repository                        | none  |     4 |
-| [ ]  | `D15 T03 §5` | Package Submission                             | none  |     4 |
-| [ ]  | `D15 T03 §6` | Update Delta Packages                          | none  |     3 |
-| [ ]  | `D15 T03 §7` | Telemetry Pipeline                             | none  |     3 |
-| [ ]  | `D15 T04 §1` | Automated Regression Test Suite                | none  |     4 |
-| [ ]  | `D15 T04 §2` | QEMU Validation                                | none  |     3 |
-| [ ]  | `D15 T04 §3` | Hyper-V Certification                          | none  |     5 |
-| [ ]  | `D15 T04 §4` | VirtualBox Certification                       | none  |     5 |
-| [ ]  | `D15 T04 §6` | Performance Benchmarks                         | none  |     4 |
-| [ ]  | `D15 T04 §8` | Crash Analytics Review                         | none  |     4 |
-| [ ]  | `D15 T04 §5` | Real Hardware Test Checklist                   | none  |     4 |
-| [ ]  | `D15 T04 §7` | Release Readiness Checklist                    | none  |     2 |
-| [ ]  | `D15 T01 §6` | Artifact Manifest                              | none  |     4 |
-| [ ]  | `D15 T01 §8` | Reproducible Builds                            | none  |     6 |
-| [ ]  | `D15 T03 §2` | CDN & Hosting                                  | none  |     3 |
-| [ ]  | `D15 T05 §1` | GitHub Release Workflow                        | none  |     6 |
-| [ ]  | `D15 T03 §3` | Release Promotion Pipeline                     | none  |     5 |
-| [ ]  | `D15 T05 §2` | Changelog Discipline                           | none  |     4 |
-| [ ]  | `D15 T03 §8` | Status Page                                    | none  |     2 |
-| [ ]  | `D15 T05 §3` | Contribution Guide Overhaul                    | none  |     2 |
-| [ ]  | `D15 T05 §4` | Issue & PR Templates                           | none  |     4 |
-| [ ]  | `D15 T05 §5` | README Overhaul                                | none  |     6 |
-| [ ]  | `D15 T05 §6` | Project Website                                | none  |     6 |
-| [ ]  | `D15 T05 §7` | Community Channels                             | none  |     5 |
-| [ ]  | `D15 T05 §8` | Roadmap Publication + GitHub Milestones Sync   | none  |     4 |
+| Done | Section      | Deliverable                                                | Needs | Items |
+| :--: | ------------ | ---------------------------------------------------------- | ----- | ----: |
+| [ ]  | `D15 T01 §1` | Versioning Scheme                                          | none  |     7 |
+| [ ]  | `D15 T01 §2` | GPT Disk Image Release                                     | none  |     5 |
+| [ ]  | `D15 T01 §3` | USB-Bootable Image                                         | none  |     3 |
+| [ ]  | `D15 T01 §4` | Bootable ISO (Joliet + Rock Ridge)                         | none  |     5 |
+| [ ]  | `D15 T01 §5` | Code Signing                                               | none  |     5 |
+| [ ]  | `D15 T01 §7` | VM Image Variants                                          | none  |     4 |
+| [ ]  | `D15 T01 §9` | Third-Party Attribution Shipped With Artifacts             | none  |     8 |
+| [ ]  | `D15 T02 §1` | Answer File Format + INI Parser                            | none  |     4 |
+| [ ]  | `D15 T02 §2` | Unattended Install Mode                                    | none  |     4 |
+| [ ]  | `D15 T02 §3` | `sysprep.exe` (Generalize + OOBE Seal)                     | none  |     6 |
+| [ ]  | `D15 T02 §4` | OEM Customization                                          | none  |     3 |
+| [ ]  | `D15 T02 §5` | WIM / Image Capture (`imagex.exe`)                         | none  |     5 |
+| [ ]  | `D15 T02 §6` | Network Boot (PXE + TFTP Server)                           | none  |     6 |
+| [ ]  | `D15 T02 §7` | VM Provisioning Templates                                  | none  |     4 |
+| [ ]  | `D15 T02 §8` | Enterprise Deployment Guide                                | none  |     3 |
+| [ ]  | `D15 T02 §9` | Build-Time Install Profile (ISO Studio) + First-Boot Setup | none  |     9 |
+| [ ]  | `D15 T03 §1` | Version Manifest API                                       | none  |     7 |
+| [ ]  | `D15 T03 §4` | IPKG Package Repository                                    | none  |     4 |
+| [ ]  | `D15 T03 §5` | Package Submission                                         | none  |     4 |
+| [ ]  | `D15 T03 §6` | Update Delta Packages                                      | none  |     3 |
+| [ ]  | `D15 T03 §7` | Telemetry Pipeline                                         | none  |     3 |
+| [ ]  | `D15 T04 §1` | Automated Regression Test Suite                            | none  |     4 |
+| [ ]  | `D15 T04 §2` | QEMU Validation                                            | none  |     3 |
+| [ ]  | `D15 T04 §3` | Hyper-V Certification                                      | none  |     5 |
+| [ ]  | `D15 T04 §4` | VirtualBox Certification                                   | none  |     5 |
+| [ ]  | `D15 T04 §6` | Performance Benchmarks                                     | none  |     4 |
+| [ ]  | `D15 T04 §8` | Crash Analytics Review                                     | none  |     4 |
+| [ ]  | `D15 T04 §5` | Real Hardware Test Checklist                               | none  |     4 |
+| [ ]  | `D15 T04 §7` | Release Readiness Checklist                                | none  |     2 |
+| [ ]  | `D15 T01 §6` | Artifact Manifest                                          | none  |     4 |
+| [ ]  | `D15 T01 §8` | Reproducible Builds                                        | none  |     6 |
+| [ ]  | `D15 T03 §2` | CDN & Hosting                                              | none  |     3 |
+| [ ]  | `D15 T05 §1` | GitHub Release Workflow                                    | none  |     6 |
+| [ ]  | `D15 T03 §3` | Release Promotion Pipeline                                 | none  |     5 |
+| [ ]  | `D15 T05 §2` | Changelog Discipline                                       | none  |     4 |
+| [ ]  | `D15 T03 §8` | Status Page                                                | none  |     2 |
+| [ ]  | `D15 T05 §3` | Contribution Guide Overhaul                                | none  |     2 |
+| [ ]  | `D15 T05 §4` | Issue & PR Templates                                       | none  |     4 |
+| [ ]  | `D15 T05 §5` | README Overhaul                                            | none  |     6 |
+| [ ]  | `D15 T05 §6` | Project Website                                            | none  |     6 |
+| [ ]  | `D15 T05 §7` | Community Channels                                         | none  |     5 |
+| [ ]  | `D15 T05 §8` | Roadmap Publication + GitHub Milestones Sync               | none  |     4 |
 
 ### Phase 16 -- Architecture ports
 

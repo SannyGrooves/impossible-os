@@ -2186,6 +2186,10 @@ SSDT_USER_ALLOWLIST = frozenset({
     'SSDT_NtSetInformationFile',         # test_fileio: a name in every script renamed from ring 3
     'SSDT_NtPledge',                     # test_fileio: a DELETE-only open under a pledge and an unveil
     'SSDT_NtUnveil',
+    'SSDT_NtCreateKey',                  # setup.exe: first-boot settings from an ISO profile
+    'SSDT_NtOpenKey',
+    'SSDT_NtSetValueKey',
+    'SSDT_NtFlushKey',
 })
 
 # Similarly: ntstatus.h is hundreds of codes; we export the subset a

@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ISO Studio - Impossible OS</title>
+<style>
+  :root {
+    --bg: #202020; --pane: #2b2b2b; --card: #323232; --line: #3d3d3d;
+    --text: #ffffff; --muted: #c5c5c5; --faint: #9a9a9a;
+    --accent: #60cdff; --on-accent: #000000; --ok: #6ccb5f; --warn: #fce100; --bad: #ff99a4;
+    --radius: 8px;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.45 "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+         background: var(--bg); color: var(--text); display: grid; grid-template-columns: 240px 1fr;
+         min-height: 100vh; }
+  nav { background: var(--pane); padding: 16px 8px; border-right: 1px solid var(--line); }
+  nav h1 { font-size: 16px; margin: 4px 12px 16px; }
+  nav h1 small { display: block; color: var(--faint); font-weight: 400; font-size: 12px; }
+  nav button { display: block; width: 100%; text-align: left; background: none; border: 0;
+               color: var(--muted); padding: 9px 12px; border-radius: 6px; font: inherit; cursor: pointer;
+               position: relative; }
+  nav button:hover { background: #ffffff0f; color: var(--text); }
+  nav button.on { background: #ffffff15; color: var(--text); }
+  nav button.on::before { content: ""; position: absolute; left: 0; top: 10px; bottom: 10px; width: 3px;
+                          border-radius: 2px; background: var(--accent); }
+  main { padding: 28px 36px 80px; max-width: 1100px; }
+  h2 { font-size: 24px; font-weight: 600; margin: 0 0 4px; }
+  .lead { color: var(--muted); margin: 0 0 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+          padding: 16px 18px; margin: 0 0 12px; }
+  .row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .grow { flex: 1; min-width: 180px; }
+  label.f { display: block; color: var(--muted); font-size: 12px; margin: 10px 0 4px; }
+  input[type=text], input[type=number], select, textarea {
+    background: #1e1e1e; color: var(--text); border: 1px solid var(--line); border-bottom-color: #8a8a8a;
+    border-radius: 4px; padding: 7px 10px; font: inherit; width: 100%; }
+  input:focus, select:focus, textarea:focus { outline: none; border-bottom: 2px solid var(--accent); }
+  input[type=color] { width: 44px; height: 34px; border: 1px solid var(--line); border-radius: 4px;
+                      background: none; padding: 2px; }
+  button.b { background: #ffffff0f; color: var(--text); border: 1px solid var(--line); border-radius: 4px;
+             padding: 7px 14px; font: inherit; cursor: pointer; }
+  button.b:hover { background: #ffffff18; }
+  button.p { background: var(--accent); color: var(--on-accent); border-color: transparent; font-weight: 600; }
+  button.p:hover { filter: brightness(1.08); }
+  button.x { background: none; border: 0; color: var(--faint); cursor: pointer; font-size: 16px; padding: 4px 8px; }
+  button.x:hover { color: var(--bad); }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  th { color: var(--faint); font-weight: 500; font-size: 12px; }
+  .tag { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 12px; background: #ffffff12; }
+  .tag.run { color: var(--ok); } .tag.defer { color: var(--warn); } .tag.import { color: var(--accent); }
+  .muted { color: var(--faint); font-size: 12px; }
+  .drop { border: 2px dashed var(--line); border-radius: var(--radius); padding: 26px; text-align: center;
+          color: var(--muted); cursor: pointer; }
+  .drop.over { border-color: var(--accent); color: var(--text); }
+  .search { position: relative; }
+  .search input { padding-left: 34px; font-size: 15px; height: 40px; }
+  .search::before { content: ""; position: absolute; left: 12px; top: 12px; width: 11px; height: 11px;
+                    border: 2px solid var(--faint); border-radius: 50%; }
+  .search::after { content: ""; position: absolute; left: 24px; top: 25px; width: 6px; height: 2px;
+                   background: var(--faint); transform: rotate(45deg); }
+  .repo { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .repo:last-child { border: 0; }
+  .repo b { color: var(--accent); }
+  .icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 10px; }
+  .icon { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 6px;
+          text-align: center; font-size: 11px; color: var(--muted); cursor: pointer; overflow: hidden; }
+  .icon:hover { border-color: var(--accent); }
+  .icon img { width: 48px; height: 48px; display: block; margin: 0 auto 8px; image-rendering: auto; }
+  .icon.changed { border-color: var(--accent); }
+  .preview { height: 220px; border-radius: var(--radius); background: #111 center/cover no-repeat;
+             position: relative; overflow: hidden; border: 1px solid var(--line); }
+  .preview .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 40px; display: flex;
+                  align-items: center; justify-content: center; gap: 8px; backdrop-filter: blur(20px); }
+  .preview .bar i { width: 26px; height: 26px; border-radius: 5px; background: #ffffff30; }
+  .preview .bar i.a { background: var(--pv-accent, var(--accent)); }
+  .preview .win { position: absolute; left: 24px; top: 24px; width: 260px; height: 130px; border-radius: 8px;
+                  box-shadow: 0 8px 24px #0007; padding: 12px; font-size: 12px; }
+  .preview .win u { display: inline-block; margin-top: 50px; padding: 5px 12px; border-radius: 4px;
+                    text-decoration: none; background: var(--pv-accent, var(--accent)); }
+  .note { border-left: 3px solid var(--warn); padding: 8px 12px; background: #fce10010; border-radius: 4px;
+          margin: 8px 0; color: var(--muted); }
+  .err { border-left-color: var(--bad); background: #ff99a414; }
+  .okn { border-left-color: var(--ok); background: #6ccb5f12; }
+  pre.log { background: #141414; border: 1px solid var(--line); border-radius: var(--radius); padding: 12px;
+            max-height: 420px; overflow: auto; font: 12px/1.45 Consolas, "Cascadia Mono", monospace; white-space: pre-wrap; }
+  .savebar { position: fixed; right: 24px; bottom: 20px; display: flex; gap: 10px; align-items: center;
+             background: var(--pane); border: 1px solid var(--line); border-radius: var(--radius);
+             padding: 10px 14px; box-shadow: 0 8px 24px #0006; }
+  .hidden { display: none !important; }
+  .switch { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+</style>
+</head>
+<body>
+<nav>
+  <h1>ISO Studio<small id="profname">Impossible OS</small></h1>
+  <div id="tabs"></div>
+</nav>
+<main id="main"></main>
+<div class="savebar"><span id="status" class="muted">Loading...</span>
+  <button class="b p" onclick="save()">Save</button></div>
+
+<script>
+"use strict";
+const TABS = [
+  ["apps", "Apps to install"], ["github", "GitHub apps"], ["theme", "Theme editor"],
+  ["icons", "System icons"], ["defaults", "Default apps"], ["power", "Power"],
+  ["audio", "Audio"], ["packages", "Package manager"], ["registry", "Registry & variables"],
+  ["build", "Build ISO"]];
+let P = null, INFO = [], COVERAGE = [], ICONS = [], tab = "apps", dirty = false;
+
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+async function api(path, opt = {}) {
+  const r = await fetch(path, opt);
+  const j = await r.json().catch(() => ({error: r.statusText}));
+  if (!r.ok) throw new Error(j.error || r.statusText);
+  return j;
+}
+function setStatus(t, cls = "muted") { const s = $("#status"); s.textContent = t; s.className = cls; }
+function touch() { dirty = true; setStatus("Unsaved changes"); }
+
+async function load() {
+  const j = await api("/api/profile");
+  P = j.profile; INFO = j.app_info; COVERAGE = j.coverage; ICONS = j.icons;
+  $("#profname").textContent = j.dir;
+  dirty = false; setStatus("Saved");
+  render();
+}
+async function save() {
+  try {
+    const j = await api("/api/profile", {method: "PUT", headers: {"Content-Type": "application/json"},
+                                          body: JSON.stringify({profile: P})});
+    dirty = false;
+    if (j.ok) setStatus(`Saved - ${j.report.settings} settings, ${j.report.apps.length} apps`, "muted");
+    else setStatus("Saved, but: " + j.error, "muted");
+    const fresh = await api("/api/profile"); INFO = fresh.app_info;
+    if (tab === "apps") render();
+  } catch (e) { setStatus("Save failed: " + e.message); }
+}
+window.addEventListener("beforeunload", e => { if (dirty) e.preventDefault(); });
+
+function render() {
+  $("#tabs").innerHTML = TABS.map(([k, t]) =>
+    `<button class="${k === tab ? "on" : ""}" onclick="go('${k}')">${t}</button>`).join("");
+  $("#main").innerHTML = VIEWS[tab]();
+  if (AFTER[tab]) AFTER[tab]();
+}
+function go(k) { tab = k; render(); }
+function bind(path, value) {           // set P.a.b.c = value
+  const ks = path.split("."); let o = P;
+  while (ks.length > 1) o = o[ks.shift()];
+  o[ks[0]] = value; touch();
+}
+const inp = (path, val, type = "text", extra = "") =>
+  `<input type="${type}" value="${esc(val)}" ${extra}
+     oninput="bind('${path}', this.type==='number' ? Number(this.value) : this.value)">`;
+const sel = (path, val, opts) =>
+  `<select onchange="bind('${path}', this.value)">${opts.map(([v, t]) =>
+     `<option value="${v}" ${v === val ? "selected" : ""}>${t}</option>`).join("")}</select>`;
+function cov(name) {
+  const c = COVERAGE.find(x => x[0].startsWith(name));
+  if (!c) return "";
+  const cls = c[1] === "stored" ? "note" : "note okn";
+  return `<div class="${cls}"><b>${c[1] === "stored" ? "Stored for later" : "Takes effect: " + c[1]}.</b> ${esc(c[2])}</div>`;
+}
+
+async function upload(kind, file) {
+  setStatus(`Uploading ${file.name}...`);
+  const j = await api(`/api/upload?kind=${kind}&name=${encodeURIComponent(file.name)}`,
+                      {method: "POST", body: file});
+  setStatus(`Uploaded ${file.name}`);
+  return j;
+}
+function dropzone(id, kind, onfile, accept = "") {
+  return `<div class="drop" id="${id}">Drop files here or <u>browse</u>
+    <input type="file" multiple ${accept} class="hidden"></div>`;
+}
+function wireDrop(id, kind, onfile) {
+  const z = $("#" + id); if (!z) return;
+  const fi = $("input", z);
+  z.onclick = () => fi.click();
+  fi.onchange = async () => { for (const f of fi.files) await onfile(await upload(kind, f), f); };
+  z.ondragover = e => { e.preventDefault(); z.classList.add("over"); };
+  z.ondragleave = () => z.classList.remove("over");
+  z.ondrop = async e => { e.preventDefault(); z.classList.remove("over");
+    for (const f of e.dataTransfer.files) await onfile(await upload(kind, f), f); };
+}
+
+/* ---------------- views ---------------- */
+const VIEWS = {
+apps() {
+  const rows = P.apps.map((a, i) => {
+    const inf = INFO[i] || {};
+    const act = inf.missing ? "missing" : inf.action;
+    return `<tr><td><input type="text" value="${esc(a.label)}" oninput="P.apps[${i}].label=this.value;touch()">
+        <div class="muted">${esc(a.file)}${a.repo ? " - from " + esc(a.repo) : ""}</div></td>
+      <td>${esc(inf.kind || "")}<div class="muted">${inf.size ? (inf.size / 1048576).toFixed(1) + " MiB" : ""}</div></td>
+      <td><span class="tag ${act}">${act === "run" ? "install silently" : act === "import" ? "import settings" : act}</span>
+        ${inf.reason ? `<div class="muted">${esc(inf.reason)}</div>` : ""}</td>
+      <td><input type="text" placeholder="${esc(inf.silent_args || "no arguments")}" value="${esc(a.args ?? "")}"
+        oninput="P.apps[${i}].args=this.value===''?null:this.value;touch()"></td>
+      <td><button class="x" title="Remove" onclick="P.apps.splice(${i},1);INFO.splice(${i},1);touch();render()">&#x2715;</button></td></tr>`;
+  }).join("");
+  return `<h2>Apps to install</h2>
+  <p class="lead">Import installers. They are copied into the image and installed silently on the first boot
+    after the ISO is installed, before the desktop is used. Silent switches are detected (NSIS, Inno Setup,
+    InstallShield, WiX); type your own to override.</p>
+  ${dropzone("appdrop", "apps")}
+  <p class="muted">Accepted: .exe, .msi, .ps1, .bat/.cmd, .reg, .msix/.appx, ELF and EIF programs, .deb/.rpm/.AppImage, archives.</p>
+  <div class="card"><table><tr><th>App</th><th>Type</th><th>On first boot</th><th>Silent arguments</th><th></th></tr>
+  ${rows || `<tr><td colspan="5" class="muted">No apps yet.</td></tr>`}</table></div>
+  ${cov("Apps to install")}
+  <div class="note">What runs today: native programs (ELF, EIF and PE images the loader accepts, up to 512 KiB) and
+    .reg files. Windows installers are started and their result is recorded; an MSI, PowerShell script, batch file
+    or Linux package is kept on the disk and recorded as deferred under HKLM\\SOFTWARE\\Impossible\\Setup until
+    its host exists.</div>`;
+},
+github() {
+  return `<h2>GitHub apps</h2>
+  <p class="lead">Search GitHub repositories, pick a release and an asset. The asset is downloaded now and installed
+    on first boot like an imported app.</p>
+  <div class="search"><input type="text" id="ghq" placeholder="Search repositories (e.g. notepad, language:c stars:>500)"
+     onkeydown="if(event.key==='Enter')ghSearch()"></div>
+  <p class="muted">GitHub search syntax works: <code>topic:</code>, <code>language:</code>, <code>stars:&gt;100</code>, <code>user:</code>.
+     Set GITHUB_TOKEN before starting the studio to raise the rate limit.</p>
+  <div class="card" id="ghres"><span class="muted">Results appear here.</span></div>
+  <div class="card hidden" id="ghrel"></div>`;
+},
+theme() {
+  const t = P.theme;
+  return `<h2>Theme editor</h2>
+  <p class="lead">Colour mode, accent, transparency and wallpaper of the installed system.</p>
+  <div class="row" style="align-items:flex-start">
+  <div class="card grow">
+    <label class="f">Mode</label>${sel("theme.mode", t.mode, [["dark", "Dark"], ["light", "Light"]])}
+    <label class="f">Accent colour</label>
+    <div class="row"><input type="color" value="${esc(t.accent || "#60CDFF")}" oninput="bind('theme.accent', this.value.toUpperCase());pv()">
+      <input type="text" class="grow" value="${esc(t.accent)}" placeholder="default (#60CDFF dark / #005FB8 light)"
+        oninput="bind('theme.accent', this.value);pv()"></div>
+    <div class="row" style="margin-top:8px">${["#60CDFF","#0078D4","#E81123","#FF8C00","#107C10","#8764B8","#00B7C3","#C239B3"]
+      .map(c => `<button class="b" style="background:${c};width:28px;height:28px;padding:0" title="${c}"
+        onclick="bind('theme.accent','${c}');render()"></button>`).join("")}</div>
+    <label class="f">Transparency effects</label>
+    <label class="switch"><input type="checkbox" ${t.transparency ? "checked" : ""}
+      onchange="bind('theme.transparency', this.checked)"> Acrylic and Mica</label>
+    <label class="f">Wallpaper</label>
+    ${t.wallpaper ? `<div class="row"><span class="grow muted">${esc(t.wallpaper)}</span>
+      <button class="b" onclick="bind('theme.wallpaper','');render()">Use default</button></div>` : ""}
+    ${dropzone("wpdrop", "theme", null, 'accept=".jpg,.jpeg,.png,.bmp"')}
+    <label class="f">Fit</label>${sel("theme.wallpaper_mode", t.wallpaper_mode,
+      [["fill", "Fill"], ["fit", "Fit"], ["stretch", "Stretch"], ["center", "Center"], ["tile", "Tile"]])}
+  </div>
+  <div class="grow" style="min-width:340px"><div class="preview" id="pv">
+    <div class="win"><b>Preview</b><br><span class="muted">Window and taskbar</span><br><u>Button</u></div>
+    <div class="bar"><i class="a"></i><i></i><i></i><i></i></div></div>
+    ${cov("Theme: mode")}${cov("Theme: wallpaper")}</div></div>`;
+},
+icons() {
+  const changed = new Set(P.icons.map(i => i.name));
+  return `<h2>System icons</h2>
+  <p class="lead">Click an icon to replace it with your own PNG (square, 256 px or larger works best; it is
+    scaled to every size). Replaced icons are packed into the system icon pack.</p>
+  <div class="row" style="margin-bottom:12px"><span class="muted grow">${changed.size} of ${ICONS.length} replaced</span>
+    ${changed.size ? `<button class="b" onclick="P.icons=[];touch();render()">Restore all</button>` : ""}</div>
+  <div class="icons">${ICONS.map(n => `<div class="icon ${changed.has(n) ? "changed" : ""}" onclick="pickIcon('${n}')">
+      <img src="/api/icon?name=${n}&size=48&v=${changed.has(n) ? Date.now() : 0}" alt="">${esc(n)}
+      ${changed.has(n) ? `<br><a href="#" onclick="event.stopPropagation();P.icons=P.icons.filter(i=>i.name!=='${n}');touch();render();return false">restore</a>` : ""}</div>`).join("")}</div>
+  <input type="file" id="iconfile" accept=".png" class="hidden">
+  ${cov("System icons")}`;
+},
+defaults() {
+  const d = P.defaults;
+  const rows = d.file_types.map((f, i) => `<tr>
+    <td><input type="text" value="${esc(f.ext)}" placeholder=".txt" oninput="P.defaults.file_types[${i}].ext=this.value;touch()"></td>
+    <td><input type="text" value="${esc(f.progid || "")}" placeholder="auto" oninput="P.defaults.file_types[${i}].progid=this.value;touch()"></td>
+    <td><input type="text" value="${esc(f.command || "")}" placeholder="C:\\Program\\app.exe %1" oninput="P.defaults.file_types[${i}].command=this.value;touch()"></td>
+    <td><button class="x" onclick="P.defaults.file_types.splice(${i},1);touch();render()">&#x2715;</button></td></tr>`).join("");
+  const presets = [[".txt", "C:\\notepad.exe %1"], [".log", "C:\\notepad.exe %1"], [".jpg", ""], [".png", ""],
+                   [".pdf", ""], [".mp3", ""], [".mp4", ""], [".zip", ""], [".html", ""], [".json", "C:\\notepad.exe %1"]];
+  return `<h2>Default apps</h2>
+  <p class="lead">The default browser and which program opens each file type.</p>
+  <div class="card"><b>Default browser</b>
+    <div class="row"><div class="grow"><label class="f">Name</label>${inp("defaults.browser.name", d.browser.name)}</div>
+    <div class="grow"><label class="f">Command (%1 is the address)</label>${inp("defaults.browser.command", d.browser.command, "text", 'placeholder="C:\\Apps\\Browser\\browser.exe %1"')}</div></div>
+    <p class="muted">Sets http, https, .htm and .html. Pick a browser you added under Apps or GitHub apps.</p></div>
+  <div class="card"><b>File associations</b>
+    <table><tr><th>Extension</th><th>ProgID</th><th>Open command</th><th></th></tr>${rows ||
+      `<tr><td colspan="4" class="muted">None yet.</td></tr>`}</table>
+    <div class="row" style="margin-top:10px"><button class="b" onclick="P.defaults.file_types.push({ext:'',progid:'',command:''});touch();render()">Add extension</button>
+      <span class="muted">Quick add:</span>${presets.map(([e, c]) =>
+      `<button class="b" onclick="addExt('${e}','${c.replace(/\\/g, "\\\\")}')">${e}</button>`).join("")}</div></div>
+  ${cov("Default browser")}`;
+},
+power() {
+  const p = P.power, acts = [["shutdown", "Shut down"], ["sleep", "Sleep"], ["hibernate", "Hibernate"], ["nothing", "Do nothing"]];
+  return `<h2>Power</h2><p class="lead">Buttons, power plan and timeouts.</p>
+  <div class="card"><div class="row">
+    <div class="grow"><label class="f">Power button</label>${sel("power.power_button", p.power_button, acts)}</div>
+    <div class="grow"><label class="f">Sleep button</label>${sel("power.sleep_button", p.sleep_button, acts)}</div></div>
+    ${cov("Power and sleep")}</div>
+  <div class="card"><div class="row">
+    <div class="grow"><label class="f">Power plan</label>${sel("power.plan", p.plan, [["balanced", "Balanced"], ["performance", "Best performance"], ["saver", "Power saver"]])}</div>
+    <div class="grow"><label class="f">Turn off display after (minutes, 0 = never)</label>${inp("power.display_off_minutes", p.display_off_minutes, "number", 'min="0" max="1440"')}</div>
+    <div class="grow"><label class="f">Sleep after (minutes, 0 = never)</label>${inp("power.sleep_minutes", p.sleep_minutes, "number", 'min="0" max="1440"')}</div></div>
+    ${cov("Power plan")}</div>`;
+},
+audio() {
+  const a = P.audio;
+  return `<h2>Audio</h2><p class="lead">Default volume, output device and audio driver.</p>
+  <div class="card">
+    <label class="f">Default volume: <b id="volv">${a.volume}</b>%</label>
+    <input type="range" min="0" max="100" value="${a.volume}" style="width:100%"
+      oninput="bind('audio.volume', Number(this.value));$('#volv').textContent=this.value">
+    <label class="switch" style="margin-top:8px"><input type="checkbox" ${a.muted ? "checked" : ""}
+      onchange="bind('audio.muted', this.checked)"> Start muted</label>
+    <label class="f">Default output device</label>${inp("audio.default_output", a.default_output, "text", 'placeholder="first device found"')}
+    <label class="f">Audio driver</label>${sel("audio.driver", a.driver, [["auto", "Automatic"], ["hda", "Intel High Definition Audio"],
+      ["ac97", "AC'97"], ["virtio-snd", "VirtIO sound"], ["usb-audio", "USB Audio Class"], ["none", "No audio"]])}
+  </div>${cov("Audio")}`;
+},
+packages() {
+  const pm = P.package_manager;
+  return `<h2>Package manager</h2><p class="lead">The default package manager and its sources.</p>
+  <div class="card"><label class="f">Default</label>${sel("package_manager.default", pm.default,
+    [["none", "None"], ["impkg", "impkg (Impossible OS)"], ["winget", "winget"], ["chocolatey", "Chocolatey"], ["scoop", "Scoop"]])}
+    <label class="f">Sources (one URL per line)</label>
+    <textarea rows="4" oninput="P.package_manager.sources=this.value.split('\\n').map(s=>s.trim()).filter(Boolean);touch()">${esc(pm.sources.join("\n"))}</textarea>
+  </div>${cov("Package manager")}`;
+},
+registry() {
+  const env = P.environment.map((e, i) => `<tr>
+    <td><input type="text" value="${esc(e.name)}" oninput="P.environment[${i}].name=this.value;touch()"></td>
+    <td><input type="text" value="${esc(e.value)}" oninput="P.environment[${i}].value=this.value;touch()"></td>
+    <td><select onchange="P.environment[${i}].scope=this.value;touch()">${["system", "user"].map(s =>
+      `<option ${s === (e.scope || "system") ? "selected" : ""}>${s}</option>`).join("")}</select></td>
+    <td><button class="x" onclick="P.environment.splice(${i},1);touch();render()">&#x2715;</button></td></tr>`).join("");
+  const reg = P.registry.map((r, i) => `<tr>
+    <td><select onchange="P.registry[${i}].root=this.value;touch()">${["HKLM", "HKCU", "HKCR", "HKU"].map(s =>
+      `<option ${s === r.root ? "selected" : ""}>${s}</option>`).join("")}</select></td>
+    <td><input type="text" value="${esc(r.key)}" placeholder="SOFTWARE\\Vendor\\App" oninput="P.registry[${i}].key=this.value;touch()"></td>
+    <td><input type="text" value="${esc(r.name)}" placeholder="(Default)" oninput="P.registry[${i}].name=this.value;touch()"></td>
+    <td><select onchange="P.registry[${i}].type=this.value;touch()">${["sz", "expand_sz", "dword", "qword"].map(s =>
+      `<option ${s === r.type ? "selected" : ""}>${s}</option>`).join("")}</select></td>
+    <td><input type="text" value="${esc(r.data)}" oninput="P.registry[${i}].data=this.value;touch()"></td>
+    <td><button class="x" onclick="P.registry.splice(${i},1);touch();render()">&#x2715;</button></td></tr>`).join("");
+  return `<h2>Registry &amp; variables</h2><p class="lead">Environment variables and any registry value.
+    To bring a whole .reg file, add it under Apps to install.</p>
+  <div class="card"><b>Environment variables</b>
+    <table><tr><th>Name</th><th>Value</th><th>Scope</th><th></th></tr>${env || `<tr><td colspan="4" class="muted">None yet.</td></tr>`}</table>
+    <button class="b" style="margin-top:10px" onclick="P.environment.push({name:'',value:'',scope:'system'});touch();render()">Add variable</button>
+    ${cov("System environment")}</div>
+  <div class="card"><b>Registry values</b>
+    <table><tr><th>Root</th><th>Key</th><th>Name</th><th>Type</th><th>Data</th><th></th></tr>${reg || `<tr><td colspan="6" class="muted">None yet.</td></tr>`}</table>
+    <button class="b" style="margin-top:10px" onclick="P.registry.push({root:'HKLM',key:'',name:'',type:'sz',data:''});touch();render()">Add value</button>
+    ${cov("Registry values")}</div>
+  <div class="card"><label class="switch"><input type="checkbox" ${P.first_boot.reboot ? "checked" : ""}
+    onchange="bind('first_boot.reboot', this.checked)"> Restart once after first-boot setup, so settings read at boot take effect</label></div>`;
+},
+build() {
+  return `<h2>Build ISO</h2><p class="lead">Saves the profile, builds the OS if needed, bakes the profile into the
+    image and writes <code>build/impossible-os-custom.iso</code>. Write it to USB (dd, or Rufus in DD mode) or attach it as a disc.</p>
+  <div class="card" id="check"><span class="muted">Checking profile...</span></div>
+  <div class="card"><div class="row"><button class="b p" onclick="build(false)">Build ISO</button>
+    <button class="b" onclick="build(true)">Build and boot-test in QEMU</button><span id="bstate" class="muted"></span></div></div>
+  <pre class="log" id="blog"></pre>
+  <div class="card"><b>What takes effect where</b><table>${COVERAGE.map(c =>
+    `<tr><td>${esc(c[0])}</td><td><span class="tag ${c[1] === "stored" ? "defer" : "run"}">${esc(c[1])}</span></td><td class="muted">${esc(c[2])}</td></tr>`).join("")}</table></div>`;
+},
+};
+
+const AFTER = {
+  apps() { wireDrop("appdrop", "apps", async j => {
+    P.apps.push({file: j.file, label: j.file.split("/").pop(), args: null, source: "import"});
+    INFO.push(j.info); touch(); render(); }); },
+  theme() { pv(); wireDrop("wpdrop", "theme", async j => { bind("theme.wallpaper", j.file); render(); }); },
+  icons() { const fi = $("#iconfile"); fi.onchange = async () => {
+    const f = fi.files[0]; if (!f) return;
+    const j = await upload("icons", f);
+    P.icons = P.icons.filter(i => i.name !== fi.dataset.name).concat([{name: fi.dataset.name, file: j.file}]);
+    touch(); await save(); render(); }; },
+  build() { save().then(async () => {
+    const c = await api("/api/check");
+    $("#check").innerHTML = c.ok
+      ? `<div class="note okn">Profile is valid: ${c.report.settings} settings, ${c.report.apps.length} apps, ${c.report.icons} icons.</div>` +
+        c.report.warnings.map(w => `<div class="note">${esc(w)}</div>`).join("")
+      : `<div class="note err">${esc(c.error)}</div>`;
+    poll(); }); },
+};
+
+function pv() {
+  const el = $("#pv"); if (!el) return;
+  const t = P.theme, light = t.mode === "light";
+  el.style.setProperty("--pv-accent", t.accent || (light ? "#005FB8" : "#60CDFF"));
+  el.style.backgroundImage = t.wallpaper ? `url('/${t.wallpaper}')` : "linear-gradient(135deg,#1b3a5c,#0b1220)";
+  const w = $(".win", el); w.style.background = light ? "#f3f3f3" : "#202020"; w.style.color = light ? "#000" : "#fff";
+  $(".bar", el).style.background = light ? "#f3f3f3cc" : "#202020cc";
+}
+function pickIcon(n) { const fi = $("#iconfile"); fi.dataset.name = n; fi.value = ""; fi.click(); }
+function addExt(e, c) {
+  if (!P.defaults.file_types.some(f => f.ext === e)) P.defaults.file_types.push({ext: e, progid: "", command: c});
+  touch(); render();
+}
+
+async function ghSearch() {
+  const q = $("#ghq").value.trim(); if (!q) return;
+  const box = $("#ghres"); box.innerHTML = `<span class="muted">Searching...</span>`;
+  try {
+    const j = await api("/api/github/search?q=" + encodeURIComponent(q));
+    box.innerHTML = j.items.length ? j.items.map(r => `<div class="repo"><div><b>${esc(r.full_name)}</b>
+        <div>${esc(r.description)}</div><div class="muted">&#9733; ${r.stars} - ${esc(r.language)} - ${esc(r.license)}
+        - updated ${esc((r.updated || "").slice(0, 10))}</div></div>
+        <div><button class="b" onclick="ghReleases('${esc(r.full_name)}')">Releases</button></div></div>`).join("")
+      : `<span class="muted">No repositories found.</span>`;
+  } catch (e) { box.innerHTML = `<div class="note err">${esc(e.message)}</div>`; }
+}
+async function ghReleases(repo) {
+  const box = $("#ghrel"); box.classList.remove("hidden");
+  box.innerHTML = `<span class="muted">Loading releases of ${esc(repo)}...</span>`;
+  box.scrollIntoView({behavior: "smooth"});
+  try {
+    const j = await api("/api/github/releases?repo=" + encodeURIComponent(repo));
+    if (!j.releases.length) { box.innerHTML = `<b>${esc(repo)}</b><p class="muted">This repository has no releases to install.</p>`; return; }
+    box.innerHTML = `<b>${esc(repo)}</b>` + j.releases.map(r => `<div style="margin-top:12px"><b>${esc(r.name)}</b>
+      ${r.prerelease ? `<span class="tag defer">pre-release</span>` : ""} <span class="muted">${esc((r.published || "").slice(0, 10))}</span>
+      <table>${r.assets.map(a => `<tr><td>${esc(a.name)}</td><td class="muted">${(a.size / 1048576).toFixed(1)} MiB</td>
+        <td><button class="b" onclick='ghAdd(${JSON.stringify(repo)}, ${JSON.stringify(a.url)}, ${JSON.stringify(a.name)}, this)'>Add to ISO</button></td></tr>`).join("")
+        || `<tr><td class="muted">No assets.</td></tr>`}</table></div>`).join("");
+  } catch (e) { box.innerHTML = `<div class="note err">${esc(e.message)}</div>`; }
+}
+async function ghAdd(repo, url, name, btn) {
+  btn.disabled = true; btn.textContent = "Downloading...";
+  try {
+    if (dirty) await save();
+    const j = await api("/api/github/add", {method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({repo, url, name, label: repo.split("/")[1]})});
+    P.apps.push(j.app); INFO.push(j.info);
+    btn.textContent = "Added"; setStatus(`Added ${name} (${j.info.kind}) to Apps to install`);
+  } catch (e) { btn.disabled = false; btn.textContent = "Add to ISO"; setStatus("Download failed: " + e.message); }
+}
+
+async function build(bootTest) {
+  if (dirty) await save();
+  try { await api("/api/build", {method: "POST", headers: {"Content-Type": "application/json"},
+                                 body: JSON.stringify({boot_test: bootTest})}); poll(); }
+  catch (e) { $("#bstate").textContent = e.message; }
+}
+async function poll() {
+  if (tab !== "build") return;
+  const j = await api("/api/build");
+  const log = $("#blog"); if (log) { log.textContent = j.log || "No build yet."; log.scrollTop = log.scrollHeight; }
+  const st = $("#bstate");
+  if (st) st.textContent = j.running ? "Building..." : j.rc === null ? "" : j.rc === 0 ? `Done: ${j.iso}` : `Failed (exit ${j.rc})`;
+  if (j.running) setTimeout(poll, 1500);
+}
+
+load().catch(e => setStatus("Cannot reach the studio: " + e.message));
+</script>
+</body>
+</html>

@@ -13,11 +13,15 @@
 # partition (tools/hybrid-iso/hybrid_iso.py), so the disk and the disc are
 # the same bytes and cannot drift. UEFI only; no legacy BIOS entry.
 #
-# Usage: bash scripts/make-iso.sh [--in IMG] [--out ISO] [--no-build] [--boot-test]
+# Usage: bash scripts/make-iso.sh [--in IMG] [--out ISO] [--profile DIR] [--no-build] [--boot-test]
 #   --in IMG      source GPT disk     (default build/system-disk.img)
 #   --out ISO     hybrid ISO to write (default build/impossible-os.iso)
+#   --profile DIR an ISO Studio profile (profile.json + payload/): its apps,
+#                 theme, icons and settings are baked into both IXFS slots and
+#                 applied by setup.exe on the first boot (tools/iso-studio)
 #   --no-build    do not run scripts/build.sh first; the image must exist
-#   --boot-test   boot the result as a CD and as a disk (scripts/test-iso-boot.sh)
+#   --boot-test   boot the result as a CD and as a disk (scripts/test-iso-boot.sh;
+#                 with --profile the disk check is the two-boot firstboot leg)
 #
 # Exit codes: 0 built, 1 build / builder / boot-test failure, 2 usage / missing tool.
 
@@ -34,14 +38,16 @@ IN_IMG="build/system-disk.img"
 OUT_ISO="build/impossible-os.iso"
 DO_BUILD=1
 BOOT_TEST=0
+PROFILE=""
 
 while [ "$#" -gt 0 ]; do
     case "$1" in
         --in)        IN_IMG="${2:?--in needs a path}"; shift 2 ;;
         --out)       OUT_ISO="${2:?--out needs a path}"; shift 2 ;;
+        --profile)   PROFILE="${2:?--profile needs a directory}"; shift 2 ;;
         --no-build)  DO_BUILD=0; shift ;;
         --boot-test) BOOT_TEST=1; shift ;;
-        -h|--help)   sed -n '2,24p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+        -h|--help)   sed -n '2,26p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
         *) err "unknown arg: $1"; exit 2 ;;
     esac
 done
@@ -71,7 +77,32 @@ if [ -z "${SOURCE_DATE_EPOCH:-}" ]; then
 fi
 export SOURCE_DATE_EPOCH
 
-python3 -I tools/hybrid-iso/hybrid_iso.py --in "$IN_IMG" --out "$OUT_ISO" >&2 || exit 1
+SRC_IMG="$IN_IMG"
+if [ -n "$PROFILE" ]; then
+    [ -f "$PROFILE/profile.json" ] || { err "no profile.json in $PROFILE"; exit 2; }
+    [ -f "$IN_IMG.info" ] || { err "missing $IN_IMG.info (partition offsets from make-system-disk)"; exit 1; }
+    SYSROOT_DIR="$(dirname "$IN_IMG")/sysroot"
+    MKFS_IXFS="$(dirname "$IN_IMG")/tools/mkfs-ixfs"
+    [ -d "$SYSROOT_DIR" ] && [ -x "$MKFS_IXFS" ] || { err "--profile needs the build's sysroot and mkfs-ixfs next to $IN_IMG"; exit 1; }
+    WORK="$(mktemp -d "$(dirname "$OUT_ISO")/make-iso-profile.XXXXXX")"
+    trap 'rm -rf "$WORK"' EXIT
+    note "compiling profile $PROFILE"
+    python3 -I tools/iso-studio/iso_profile.py "$PROFILE" --overlay "$WORK/overlay" --repo "$REPO_ROOT" || exit 1
+    cp -a "$SYSROOT_DIR" "$WORK/sysroot"
+    cp -a "$WORK/overlay/." "$WORK/sysroot/"
+    cp --sparse=always "$IN_IMG" "$WORK/disk.img"
+    # Rewrite both A/B system slots from the merged tree, at the offsets
+    # make-system-disk recorded; nothing outside the two slots changes.
+    ( . "$IN_IMG.info"
+      "$MKFS_IXFS" -o "$WORK/disk.img" -s "$IXFS_SIZE" -l "Impossible OS" \
+          --offset "$IXFS_OFFSET" --populate "$WORK/sysroot" >/dev/null &&
+      "$MKFS_IXFS" -o "$WORK/disk.img" -s "$IXFS_B_SIZE" -l "Impossible OS" \
+          --offset "$IXFS_B_OFFSET" --populate "$WORK/sysroot" >/dev/null ) \
+        || { err "mkfs-ixfs failed writing the profile into the system slots"; exit 1; }
+    SRC_IMG="$WORK/disk.img"
+fi
+
+python3 -I tools/hybrid-iso/hybrid_iso.py --in "$SRC_IMG" --out "$OUT_ISO" >&2 || exit 1
 ( cd "$(dirname "$OUT_ISO")" && sha256sum "$(basename "$OUT_ISO")" > "$(basename "$OUT_ISO").sha256" )
 
 SZ="$(stat -c '%s' "$OUT_ISO")"
@@ -85,7 +116,14 @@ if command -v xorriso >/dev/null; then
 fi
 
 if [ "$BOOT_TEST" = 1 ]; then
-    bash scripts/test-iso-boot.sh "$OUT_ISO" || exit 1
+    if [ -n "$PROFILE" ]; then
+        # A profile ISO runs setup.exe (and may restart) before C:\> on
+        # its first disk boot, so its disk check is the two-boot leg.
+        bash scripts/test-iso-boot.sh "$OUT_ISO" --leg cd || exit 1
+        bash scripts/test-iso-boot.sh "$OUT_ISO" --leg firstboot || exit 1
+    else
+        bash scripts/test-iso-boot.sh "$OUT_ISO" || exit 1
+    fi
 fi
 
 cat <<EOF

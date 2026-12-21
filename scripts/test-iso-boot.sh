@@ -12,9 +12,17 @@
 #             written USB stick is seen. The GPT must be intact: "Boot
 #             complete in" AND the C:\> shell prompt, A/B slot mounted.
 #
+#   firstboot leg (only with --leg firstboot, for an ISO built with
+#             make-iso.sh --profile): a writable copy of the ISO as a disk,
+#             booted twice. Boot 1 must run setup.exe to "[setup] done:"
+#             and restart (QEMU exits on the restart); boot 2 must reach
+#             C:\> without running setup again. Each line of
+#             FIRSTBOOT_EXPECT (newline separated) must appear in boot 1's
+#             log (done line) or boot 2's log (anything read at boot).
+#
 # The disk leg boots a snapshot, so the ISO is never written.
 #
-# Usage: bash scripts/test-iso-boot.sh [ISO] [--leg cd|disk|both]
+# Usage: bash scripts/test-iso-boot.sh [ISO] [--leg cd|disk|both|firstboot]
 #   ISO_BOOT_TIMEOUT (default 120 s per leg; TCG without KVM is slow)
 # Exit: 0 every leg passed, 1 a leg failed, 2 usage / missing tool.
 
@@ -32,12 +40,12 @@ LEGS="both"
 while [ "$#" -gt 0 ]; do
     case "$1" in
         --leg) LEGS="${2:?--leg needs cd|disk|both}"; shift 2 ;;
-        -h|--help) sed -n '2,21p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+        -h|--help) sed -n '2,29p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
         -*) err "unknown arg: $1"; exit 2 ;;
         *) ISO="$1"; shift ;;
     esac
 done
-case "$LEGS" in cd|disk|both) ;; *) err "--leg must be cd, disk or both"; exit 2 ;; esac
+case "$LEGS" in cd|disk|both|firstboot) ;; *) err "--leg must be cd, disk, both or firstboot"; exit 2 ;; esac
 
 OVMF_CODE="${OVMF_CODE:-/usr/share/OVMF/OVMF_CODE_4M.fd}"
 OVMF_VARS_SRC="${OVMF_VARS:-/usr/share/OVMF/OVMF_VARS_4M.fd}"
@@ -75,26 +83,32 @@ fi
 FAIL_PAT=("KERNEL PANIC" "ASSERT FAILED" "triple fault" "Double Fault" "[BOOT HALT]"
           "[CRIT] ExitBootServices failed" "[FAIL] Kernel ELF corrupt")
 
-# boot_leg <name> <media args...>: PASS markers come from $PASS
+# boot_leg <name> <media args...>: PASS markers come from $PASS, extra
+# fail markers from $XFAIL; with WAIT_EXIT=1 a passing leg must then end
+# by itself (a restart under -no-reboot) instead of being killed.
+XFAIL=()
+WAIT_EXIT=0
 boot_leg() {
     local name="$1"; shift
     local log="$RUN_DIR/$name.log" vars="$RUN_DIR/$name-vars.fd"
     cp "$OVMF_VARS_SRC" "$vars"
     : > "$log"
+    local shut=(-no-shutdown)
+    [ "$WAIT_EXIT" = 1 ] && shut=()
     note "$name leg: booting (timeout ${TIMEOUT_SEC}s, ${ACCEL[1]})"
     qemu-system-x86_64 "${ACCEL[@]}" -smp 2 -m 2G \
         -drive "if=pflash,format=raw,readonly=on,file=$OVMF_CODE" \
         -drive "if=pflash,format=raw,file=$vars" \
         -device ich9-ahci,id=ahci0 "$@" \
         -vga none -device VGA,xres=1280,yres=720 \
-        -serial "file:$log" -display none -no-reboot -no-shutdown \
+        -serial "file:$log" -display none -no-reboot "${shut[@]}" \
         2>/dev/null &
     QEMU_PID=$!
     local i p all stripped="$RUN_DIR/$name.stripped"
     for i in $(seq 1 "$TIMEOUT_SEC"); do
         sleep 1
         sed 's/\x1b\[[0-9;]*m//g' "$log" > "$stripped" 2>/dev/null || true
-        for p in "${FAIL_PAT[@]}"; do
+        for p in "${FAIL_PAT[@]}" "${XFAIL[@]}"; do
             if grep -qaF -- "$p" "$stripped"; then
                 err "$name leg: fail pattern '$p'"
                 tail -20 "$stripped" >&2
@@ -105,6 +119,22 @@ boot_leg() {
         for p in "${PASS[@]}"; do
             grep -qaF -- "$p" "$stripped" || { all=0; break; }
         done
+        if [ "$all" = 1 ] && [ "$WAIT_EXIT" = 1 ]; then
+            local j
+            for j in $(seq 1 60); do
+                kill -0 "$QEMU_PID" 2>/dev/null || break
+                sleep 1
+            done
+            if kill -0 "$QEMU_PID" 2>/dev/null; then
+                err "$name leg: did not restart within 60s of its markers"
+                return 1
+            fi
+            wait "$QEMU_PID" 2>/dev/null || true
+            QEMU_PID=""
+            note "$name leg: PASS at ${i}s, restarted"
+            printf 'ISO_BOOT_%s=PASS time_s=%d\n' "$(echo "$name" | tr a-z A-Z)" "$i"
+            return 0
+        fi
         if [ "$all" = 1 ]; then
             kill "$QEMU_PID" 2>/dev/null || true
             wait "$QEMU_PID" 2>/dev/null || true
@@ -134,5 +164,25 @@ if [ "$LEGS" = disk ] || [ "$LEGS" = both ]; then
     PASS=("Boot complete in" "A/B: mounted slot" 'C:\>')
     boot_leg disk -drive "id=d0,file=$ISO,format=raw,if=none,snapshot=on" \
         -device ide-hd,drive=d0,bus=ahci0.0 || rc=1
+fi
+if [ "$LEGS" = firstboot ]; then
+    disk="$RUN_DIR/firstboot.img"
+    cp --sparse=always "$ISO" "$disk"
+    EXPECT1=() EXPECT2=()
+    while IFS= read -r line; do
+        [ -n "$line" ] || continue
+        case "$line" in "[setup]"*) EXPECT1+=("$line") ;; *) EXPECT2+=("$line") ;; esac
+    done <<< "${FIRSTBOOT_EXPECT:-}"
+    PASS=("[setup] first-boot setup: applying" "[setup] done:" "${EXPECT1[@]}")
+    WAIT_EXIT=1
+    boot_leg firstboot1 -drive "id=d0,file=$disk,format=raw,if=none" \
+        -device ide-hd,drive=d0,bus=ahci0.0 || rc=1
+    if [ "$rc" = 0 ]; then
+        PASS=("Boot complete in" 'C:\>' "${EXPECT2[@]}")
+        XFAIL=("[setup] first-boot setup: applying")
+        WAIT_EXIT=0
+        boot_leg firstboot2 -drive "id=d0,file=$disk,format=raw,if=none" \
+            -device ide-hd,drive=d0,bus=ahci0.0 || rc=1
+    fi
 fi
 exit "$rc"
