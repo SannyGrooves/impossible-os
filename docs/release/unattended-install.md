@@ -61,7 +61,7 @@ The installer pipeline itself (disk selection, partitioning, formatting, file co
 - [Network Boot (PXE and TFTP Server)](../../todo/15-installer-release/TODO-02-unattended-install.md#6-network-boot-pxe--tftp-server)
 - [VM Provisioning Templates](../../todo/15-installer-release/TODO-02-unattended-install.md#7-vm-provisioning-templates)
 - [Enterprise Deployment Guide](../../todo/15-installer-release/TODO-02-unattended-install.md#8-enterprise-deployment-guide)
-- The rest of [Build-Time Install Profile](../../todo/15-installer-release/TODO-02-unattended-install.md#9-build-time-install-profile-iso-studio--first-boot-setup): running .msi, .ps1 and batch installers once their hosts exist, readers for the stored defaults, and real Windows installers past the 512 KiB loader stage
+- The rest of [Build-Time Install Profile](../../todo/15-installer-release/TODO-02-unattended-install.md#9-build-time-install-profile-iso-studio--first-boot-setup): running .msi and .ps1 installers once their hosts exist, readers for the stored audio, power-plan and package-manager settings, and real Windows installers past the 512 KiB loader stage
 
 ## How does it compare with Windows 11 and Linux?
 

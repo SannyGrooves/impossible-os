@@ -617,6 +617,7 @@
 #define SSDT_NtCreateKey                 0x0090
 #define SSDT_NtOpenKey                   0x0092
 #define SSDT_NtSetValueKey               0x0096
+#define SSDT_NtQueryValueKey             0x0097
 #define SSDT_NtFlushKey                  0x009C
 #define SSDT_NtQuerySystemInformation    0x00D0
 #define SSDT_NtQueryDirectoryObject      0x0122

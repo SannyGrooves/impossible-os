@@ -3,6 +3,14 @@
  *
  * User-mode REPL with line editing, command parsing, and built-in commands.
  * Equivalent to Windows cmd.exe -- linked against libc.a.
+ *
+ * A command that is not built in runs as a program (`x`, `x.exe` or a full
+ * path), as a batch file (`.bat`/`.cmd`, one command per line), or by
+ * association: a URL by its scheme's default handler
+ * (HKCU ...\UrlAssociations\<scheme>\UserChoice ProgId), any other file by
+ * its type (HKCR\<.ext> -> ProgID -> HKCR\<ProgID>\shell\open\command).
+ * `start <file or URL>` does the same. `cmd.exe /c <command line>` runs one
+ * command (or batch file) and exits with its error level.
  * ============================================================================ */
 
 #include "stdio.h"
@@ -10,6 +18,7 @@
 #include "stdlib.h"
 #include "ctype.h"
 #include "syscall.h"
+#include "ureg.h"
 #include "build_info.h"
 
 /* --- Constants --- */
@@ -172,7 +181,10 @@ static void cmd_help(void)
     printf("  ifconfig          Show network configuration\n");
     printf("  reboot            Reboot the system\n");
     printf("  shutdown          Power off the system\n");
+    printf("  start <file|URL>  Open with the default program\n");
     printf("  exit [code]       Exit the shell\n");
+    printf("\n  Anything else runs as a program, a .bat/.cmd batch file, or\n");
+    printf("  opens with the program its file type or URL scheme is set to.\n");
 }
 
 static void cmd_echo(int argc, char **argv)
@@ -442,11 +454,288 @@ static void cmd_sysinfo(int argc, char **argv)
         printf("sysinfo: external exec failed (sysinfo.exe missing or kernel exec disabled)\n");
 }
 
+/* --- Programs, batch files and associations --- */
+
+#define CMD_NOT_FOUND   9009    /* Windows cmd.exe's level for an unknown command */
+#define BATCH_MAX       65536
+#define ASSOC_MAX       512
+
+static int g_errorlevel;
+static int g_batch_depth;
+
+static int dispatch(int argc, char **argv);
+
+/* Lower-case extension of the last path component, with its dot; "" for none. */
+static const char *path_ext(const char *path, char *buf, int cap)
+{
+    const char *dot = (const char *)0, *p;
+    int i;
+
+    for (p = path; *p; p++) {
+        if (*p == '.')
+            dot = p;
+        else if (*p == '\\' || *p == '/' || *p == ':')
+            dot = (const char *)0;
+    }
+    if (!dot) {
+        buf[0] = '\0';
+        return buf;
+    }
+    for (i = 0; dot[i] && i < cap - 1; i++)
+        buf[i] = (char)tolower((unsigned char)dot[i]);
+    buf[i] = '\0';
+    return buf;
+}
+
+static int is_batch_ext(const char *ext)
+{
+    return strcmp(ext, ".bat") == 0 || strcmp(ext, ".cmd") == 0;
+}
+
+/* `cmd.exe /c` lines and batch lines go through the same dispatcher, so a
+ * built-in, a program and a nested batch file behave alike. */
+static int run_line(char *line)
+{
+    char *argv[ARGV_MAX];
+    int argc = cmd_tokenize(line, argv, ARGV_MAX);
+
+    if (argc <= 0)
+        return 0;
+    return dispatch(argc, argv);
+}
+
+/* Run a batch file: one command per line. Blank lines, `rem`, `::` and
+ * `echo off`/`on` are skipped; a leading `@` is dropped; `exit /b [n]` ends
+ * it. A line that fails sets the error level and the next line still runs,
+ * as in Windows; the file's result is its last failure, 0 when none failed. */
+static int run_batch(const char *path)
+{
+    static char text[BATCH_MAX + 1];
+    char line[LINE_MAX];
+    HANDLE h;
+    long total = 0, n;
+    int worst = 0, pos;
+    char *p, *end;
+
+    if (g_batch_depth >= 4) {
+        printf("cmd: %s: batch files nested too deeply\n", path);
+        return 1;
+    }
+    h = sys_openfile(path, 0x01);
+    if (h == INVALID_HANDLE_VALUE || h < 0) {
+        printf("cmd: %s: file not found\n", path);
+        return CMD_NOT_FOUND;
+    }
+    while (total < BATCH_MAX &&
+           (n = sys_readhandle(h, text + total, (uint32_t)(BATCH_MAX - total))) > 0)
+        total += n;
+    sys_closehandle(h);
+    if (total >= BATCH_MAX) {
+        printf("cmd: %s: larger than %d bytes\n", path, BATCH_MAX);
+        return 1;
+    }
+    text[total] = '\0';
+
+    g_batch_depth++;
+    for (p = text; *p; p = end) {
+        int rc;
+
+        end = p;
+        while (*end && *end != '\n')
+            end++;
+        pos = 0;
+        while (p < end && pos < LINE_MAX - 1) {
+            if (*p != '\r')
+                line[pos++] = *p;
+            p++;
+        }
+        line[pos] = '\0';
+        if (*end == '\n')
+            end++;
+        if (p < end - 1 && pos == LINE_MAX - 1) {
+            printf("cmd: %s: a line is longer than %d characters\n", path, LINE_MAX - 1);
+            worst = 1;
+            continue;
+        }
+
+        p = line;
+        while (*p == ' ' || *p == '\t')
+            p++;
+        if (*p == '@')
+            p++;
+        while (*p == ' ' || *p == '\t')
+            p++;
+        if (!*p || (p[0] == ':' && p[1] == ':'))
+            continue;
+        if (strncmp(p, "rem", 3) == 0 && (p[3] == '\0' || p[3] == ' '))
+            continue;
+        if (strcmp(p, "echo off") == 0 || strcmp(p, "echo on") == 0)
+            continue;
+        if (strncmp(p, "exit /b", 7) == 0 && (p[7] == '\0' || p[7] == ' ')) {
+            worst = p[7] ? atoi(p + 8) : g_errorlevel;
+            break;
+        }
+        rc = run_line(p);
+        if (rc < 0) {               /* `exit [code]` inside a batch file */
+            worst = rc + 256;
+            break;
+        }
+        if (g_errorlevel != 0)
+            worst = g_errorlevel;
+    }
+    g_batch_depth--;
+    return worst;
+}
+
+/* Expand an open command: "%1" and "%L" become `target` (quoted when it holds
+ * a space); a template with neither gets the target appended. */
+static int expand_open_command(const char *tmpl, const char *target, char *out, int cap)
+{
+    int o = 0, used = 0, quote = strchr(target, ' ') != (char *)0;
+    const char *t;
+
+    for (t = tmpl; *t; t++) {
+        if (t[0] == '%' && (t[1] == '1' || t[1] == 'L' || t[1] == 'l')) {
+            int q = quote && !(t > tmpl && t[-1] == '"');
+            int k;
+
+            if (o + (int)strlen(target) + 2 >= cap)
+                return -1;
+            if (q) out[o++] = '"';
+            for (k = 0; target[k]; k++)
+                out[o++] = target[k];
+            if (q) out[o++] = '"';
+            used = 1;
+            t++;
+            continue;
+        }
+        if (o + 1 >= cap)
+            return -1;
+        out[o++] = *t;
+    }
+    if (!used) {
+        if (o + (int)strlen(target) + 4 >= cap)
+            return -1;
+        out[o++] = ' ';
+        if (quote) out[o++] = '"';
+        while (*target)
+            out[o++] = *target++;
+        if (quote) out[o++] = '"';
+    }
+    out[o] = '\0';
+    return o;
+}
+
+/* The open command for a URL (by scheme) or a file (by extension), into
+ * cmd[cap]; -1 when nothing is associated. */
+static int assoc_command(const char *target, char *cmd, int cap)
+{
+    char progid[128], path[ASSOC_MAX], ext[24];
+    const char *sep = strstr(target, "://");
+
+    if (sep) {
+        char scheme[32];
+        int n = (int)(sep - target), i;
+
+        if (n <= 0 || n >= (int)sizeof(scheme))
+            return -1;
+        for (i = 0; i < n; i++)
+            scheme[i] = (char)tolower((unsigned char)target[i]);
+        scheme[n] = '\0';
+        strcpy(path, "Software\\Microsoft\\Windows\\Shell\\Associations\\UrlAssociations\\");
+        strcat(path, scheme);
+        strcat(path, "\\UserChoice");
+        if (ureg_get_sz("HKCU", path, "ProgId", progid, sizeof(progid)) <= 0) {
+            /* No user choice: the scheme's own class key (HKCR\http\shell\...). */
+            strcpy(progid, scheme);
+        }
+    } else {
+        path_ext(target, ext, sizeof(ext));
+        if (!ext[0] || ureg_get_sz("HKCR", ext, "", progid, sizeof(progid)) <= 0)
+            return -1;
+    }
+    if (strlen(progid) + 24 > sizeof(path))
+        return -1;
+    strcpy(path, progid);
+    strcat(path, "\\shell\\open\\command");
+    return ureg_get_sz("HKCR", path, "", cmd, (unsigned int)cap) > 0 ? 0 : -1;
+}
+
+/* Open a file or URL with the program it is associated with. */
+static int open_by_association(const char *target)
+{
+    char tmpl[ASSOC_MAX], line[ASSOC_MAX];
+
+    if (assoc_command(target, tmpl, sizeof(tmpl)) != 0) {
+        printf("cmd: no program is set to open %s\n", target);
+        return CMD_NOT_FOUND;
+    }
+    if (expand_open_command(tmpl, target, line, sizeof(line)) < 0 ||
+        (int)strlen(line) >= LINE_MAX) {
+        printf("cmd: the open command for %s is too long\n", target);
+        return 1;
+    }
+    {
+        char copy[LINE_MAX];
+        int rc;
+
+        strcpy(copy, line);
+        rc = run_line(copy);
+        return rc < 0 ? 0 : g_errorlevel;
+    }
+}
+
+/* Not a built-in: a program, a batch file, a URL or an associated file. */
+static int run_command(int argc, char **argv)
+{
+    char ext[24], image[LINE_MAX];
+    const char *name = argv[0];
+    int rc;
+
+    (void)argc;
+    if (strstr(name, "://"))
+        return open_by_association(name);
+    path_ext(name, ext, sizeof(ext));
+    if (is_batch_ext(ext))
+        return run_batch(name);
+    if (ext[0] && strcmp(ext, ".exe") != 0 && strcmp(ext, ".com") != 0)
+        return open_by_association(name);
+    if (!ext[0]) {
+        if (strlen(name) + 5 > sizeof(image))
+            return CMD_NOT_FOUND;
+        strcpy(image, name);
+        strcat(image, ".exe");
+        argv[0] = image;
+    }
+    rc = run_external(argv[0], argv);
+    if (rc == 127 || rc < 0) {
+        printf("'%s' is not recognized as an internal or external command,\n", name);
+        printf("operable program or batch file.\n");
+        return CMD_NOT_FOUND;
+    }
+    return rc;
+}
+
+static int cmd_start(int argc, char **argv)
+{
+    char ext[24];
+
+    if (argc < 2) {
+        printf("Usage: start <file or URL>\n");
+        return 1;
+    }
+    path_ext(argv[1], ext, sizeof(ext));
+    if (!strstr(argv[1], "://") && (!ext[0] || strcmp(ext, ".exe") == 0 || is_batch_ext(ext)))
+        return run_command(argc - 1, argv + 1);
+    return open_by_association(argv[1]);
+}
+
 /* --- Command dispatch --- */
 static int dispatch(int argc, char **argv)
 {
     if (argc == 0)
         return 0;
+    g_errorlevel = 0;
 
     if (strcmp(argv[0], "help") == 0 || strcmp(argv[0], "?") == 0)
         cmd_help();
@@ -478,22 +767,44 @@ static int dispatch(int argc, char **argv)
         cmd_reboot();
     else if (strcmp(argv[0], "shutdown") == 0)
         cmd_shutdown();
+    else if (strcmp(argv[0], "start") == 0)
+        g_errorlevel = cmd_start(argc, argv);
     else if (strcmp(argv[0], "exit") == 0) {
         int code = argc > 1 ? atoi(argv[1]) : 0;
         return code - 256;
-    } else {
-        printf("unknown command: %s\n", argv[0]);
-        printf("Type 'help' for a list of commands.\n");
-    }
+    } else
+        g_errorlevel = run_command(argc, argv);
     return 0;
 }
 
 /* --- Main REPL --- */
-int main(void)
+int main(int main_argc, char **main_argv)
 {
     char line[LINE_MAX];
     char *argv[ARGV_MAX];
     int argc, len, result;
+
+    /* cmd.exe /c <command line>: run it once, exit with its error level. */
+    if (main_argc >= 3 && (strcmp(main_argv[1], "/c") == 0 || strcmp(main_argv[1], "/C") == 0)) {
+        int i, pos = 0;
+
+        for (i = 2; i < main_argc; i++) {
+            int k, quote = strchr(main_argv[i], ' ') != (char *)0;
+
+            if (pos + (int)strlen(main_argv[i]) + 4 >= LINE_MAX) {
+                printf("cmd: command line too long\n");
+                return 1;
+            }
+            if (i > 2) line[pos++] = ' ';
+            if (quote) line[pos++] = '"';
+            for (k = 0; main_argv[i][k]; k++)
+                line[pos++] = main_argv[i][k];
+            if (quote) line[pos++] = '"';
+        }
+        line[pos] = '\0';
+        result = run_line(line);
+        return result < 0 ? result + 256 : g_errorlevel;
+    }
 
     printf("Impossible OS [Version " BUILD_VERSION "]\n");
     printf("(c) Rizonesoft. All rights reserved.\n");

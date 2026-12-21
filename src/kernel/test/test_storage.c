@@ -819,6 +819,74 @@ static void test_partition_child_read_only(void)
     TEST_ASSERT_EQ(partition_child_read_only(&parent, 0), 1, "child of a write-less disk is read-only");
 }
 
+/* A 2048-byte-sector fake disc of 4 sectors whose byte i holds (i / 512) + 1,
+ * so each 512-byte logical sector of the view reads back its own number + 1. */
+static uint32_t t_disc_reads;
+static int t_disc_read(uint64_t lba, uint32_t count, void *buf, void *data)
+{
+    uint8_t *out = (uint8_t *)buf;
+    uint32_t i;
+
+    (void)data;
+    if (lba + count > 4)
+        return -1;
+    t_disc_reads++;
+    for (i = 0; i < count * 2048u; i++)
+        out[i] = (uint8_t)(((lba * 2048u + i) / 512u) + 1u);
+    return 0;
+}
+
+static void test_partition_view512(void)
+{
+    static uint8_t s0[2048];
+    static uint8_t buf[16 * 512];
+    struct blkdev disc = {0};
+    struct partition_view512 v;
+    uint32_t i;
+    int ok;
+
+    /* The hybrid's sector 0: protective MBR, then "EFI PART" at byte 512. */
+    for (i = 0; i < sizeof(s0); i++)
+        s0[i] = 0;
+    s0[446 + 4] = 0xEE;
+    s0[510] = 0x55;
+    s0[511] = 0xAA;
+    for (i = 0; i < 8; i++)
+        s0[512 + i] = (uint8_t)"EFI PART"[i];
+    TEST_ASSERT_EQ(partition_gpt512_in_sector0(s0, 2048, 0), 1, "a read-only disc with a 512-byte GPT is translated");
+    TEST_ASSERT_EQ(partition_gpt512_in_sector0(s0, 2048, 1), 0, "a writable device is not");
+    TEST_ASSERT_EQ(partition_gpt512_in_sector0(s0, 512, 0), 0, "a 512-byte device reads its GPT natively");
+    s0[446 + 4] = 0x0C;
+    TEST_ASSERT_EQ(partition_gpt512_in_sector0(s0, 2048, 0), 0, "no protective entry, no GPT");
+    s0[446 + 4] = 0xEE;
+    s0[512] = 'X';
+    TEST_ASSERT_EQ(partition_gpt512_in_sector0(s0, 2048, 0), 0, "no header signature, no GPT");
+
+    disc.sector_size  = 2048;
+    disc.sector_count = 4;
+    disc.read         = t_disc_read;
+    disc.active       = 1;
+    v.parent = &disc;
+    v.ratio  = 4;
+
+    /* Unaligned head, two whole parent sectors, unaligned tail: 3..13. */
+    t_disc_reads = 0;
+    TEST_ASSERT_EQ(partition_view512_read(&v, 3, 11, buf), 0, "a read across parent sectors succeeds");
+    ok = 1;
+    for (i = 0; i < 11u * 512u; i++)
+        if (buf[i] != (uint8_t)(3u + i / 512u + 1u))
+            ok = 0;
+    TEST_ASSERT_EQ(ok, 1, "every logical sector holds its own bytes");
+    TEST_ASSERT_EQ(t_disc_reads, 3u, "head bounce, one direct read of the middle, tail bounce");
+
+    TEST_ASSERT_EQ(partition_view512_read(&v, 15, 1, buf), 0, "the last logical sector reads");
+    TEST_ASSERT_EQ(buf[0], 16, "and holds the last bytes");
+    TEST_ASSERT_EQ(partition_view512_read(&v, 15, 2, buf), -1, "a read past the end is refused");
+    TEST_ASSERT_EQ(partition_view512_read(&v, ~(uint64_t)0, 2, buf), -1, "a wrapping LBA is refused");
+    v.ratio = 2;
+    TEST_ASSERT_EQ(partition_view512_read(&v, 0, 1, buf), -1, "a ratio that disagrees with the parent is refused");
+}
+
 /* One PRD names at most 4 MiB (a 22-bit DBC), so a larger transfer takes
  * several, each describing its own slice of the buffer. */
 static void test_ahci_prdt_splits_at_4mib(void)
@@ -2053,6 +2121,8 @@ void test_register_storage(void)
                             test_grow_table_past_old_ceiling, TEST_CAT_STORAGE);
     test_suite_register_cat("Storage: partition write path follows its parent",
                             test_partition_child_read_only, TEST_CAT_STORAGE);
+    test_suite_register_cat("Storage: a 512-byte GPT on a disc is read through a view",
+                            test_partition_view512, TEST_CAT_STORAGE);
     test_suite_register_cat("Storage: NCQ completion from HBA registers",
                             test_ahci_ncq_tag_hw_state, TEST_CAT_STORAGE);
     test_suite_register_cat("Storage: NCQ recovery has one owner",
