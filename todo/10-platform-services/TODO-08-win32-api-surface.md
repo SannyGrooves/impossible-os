@@ -30,7 +30,7 @@ title: "TODO-08 -- Win32 API Surface Completion"
 - File I/O exports (`CreateFile`, `ReadFile`, `WriteFile`, `CloseHandle`, etc.) are **native** Impossible OS API -- `kernel32.dll` simply re-exports the same function pointers.
 - `GetLastError`/`SetLastError` store the error code in `TEB.LastErrorValue` (per-thread, set up in `TODO-07 §7`).
 - `CTRL_LISTVIEW`, `CTRL_TREEVIEW`, `CTRL_TABSTRIP`, `CTRL_CHECKBOX`, `CTRL_RADIO` widgets are defined in `TODO-04` (08-graphics-ui domain); this TODO may reference but not implement them.
-- The IxUI toolkit (`ImpossibleSDK/include/ixui.h`) is the **native** Impossible OS GUI framework -- it wraps `wm_create_window()` and the compositor directly, not a Win32 emulation layer.
+- The native interface toolkit is Impossible UI, built in Impossible SDK (`ui/`, `include/impossible/window.h`): a program draws its WinUI-faithful controls itself over the tier 1 `user32.dll` and `gdi32.dll` functions of §10 and §11. The IxUI header this file once planned (`ixui.h`) was never written; §13 and §15 moved to the SDK (`todo/answers.md` Q181).
 
 ---
 
@@ -59,31 +59,31 @@ title: "TODO-08 -- Win32 API Surface Completion"
 - Unmodified MinGW-compiled Win32 console apps (`WriteConsoleA`, `ExitProcess`) run.
 - Process, memory, sync, and DLL-loading APIs (`CreateProcess`, `VirtualAlloc`, `CreateMutex`, `LoadLibrary`, `GetProcAddress`) function correctly.
 - `user32.dll` and `gdi32.dll` route to the native WM/GFX stack.
-- IxUI toolkit (`ixui.h`) provides a native Win32-compatible GUI API for native apps.
-- SDK (`windows.h`, `impossible.h`, `kernel32.lib`, `impossible-cc`) lets developers cross-compile PE apps.
+- Impossible UI (Impossible SDK) gives native programs WinUI-faithful controls over the Win32 functions of §10 and §11.
+- Impossible SDK (its pinned llvm-mingw, `cmake/ImpossibleSDK.cmake`, `tools/new_app.py`) lets developers cross-compile PE programs for this OS.
 - Unimplemented functions log to serial and return safe stubs instead of crashing.
 
 ---
 
 ## Implementation Order
 
-| #   | Section                                                     | Tag        | Dep            | Mark |
-| --- | ----------------------------------------------------------- | ---------- | -------------- | ---- |
-| 1   | Win32 Type Definitions                                      | `[Sonnet]` | TODO-07 §2     | 💎   |
-| 2   | Console & Process API (`kernel32.dll` tier 1)               | `[Sonnet]` | §1             | 💎   |
-| 3   | C Runtime (`msvcrt.dll`)                                    | `[Sonnet]` | §1             | 💎   |
-| 4   | NT Runtime stubs (`ntdll.dll`)                              | `[Sonnet]` | §1             | 💎   |
-| 5   | Memory Management API                                       | `[Sonnet]` | §1, TODO-07 §7 | 💎   |
-| 6   | Synchronization API                                         | `[Sonnet]` | §1             | 💎   |
-| 7   | DLL Loading API (`LoadLibrary`/`GetProcAddress`)            | `[Opus]`   | §2, TODO-07 §7 | 💎   |
-| 8   | Error API (`GetLastError`, `FormatMessage`, debug output)   | `[Sonnet]` | §1             | 💎   |
-| 9   | Unimplemented Function Logger                               | `[Sonnet]` | §2–8           | ⭐   |
-| 10  | Window Management (`user32.dll`)                            | `[Sonnet]` | §1, TODO-07 §7 | 💎   |
-| 11  | GDI Rendering (`gdi32.dll`)                                 | `[Sonnet]` | §10            | 💎   |
-| 12  | Shell & Icon API (`shell32.dll`)                            | `[Sonnet]` | §10            | 💎   |
-| 13  | IxUI Native Toolkit (`ImpossibleSDK/include/ixui.h`)        | `[Opus]`   | §10–11         | ⭐   |
-| 14  | Win32 Shell Integration (`ShellExecute`, `SHGetFolderPath`) | `[Sonnet]` | §12            | 💎   |
-| 15  | Developer SDK (`windows.h`, `impossible-cc`)                | `[Sonnet]` | §1–14          | ⭐   |
+| #   | Section                                                     | Tag        | Dep                                                                               | Mark |
+| --- | ----------------------------------------------------------- | ---------- | --------------------------------------------------------------------------------- | ---- |
+| 1   | Win32 Type Definitions                                      | `[Sonnet]` | TODO-07 §2                                                                        | 💎   |
+| 2   | Console & Process API (`kernel32.dll` tier 1)               | `[Sonnet]` | §1                                                                                | 💎   |
+| 3   | C Runtime (`msvcrt.dll`)                                    | `[Sonnet]` | §1                                                                                | 💎   |
+| 4   | NT Runtime stubs (`ntdll.dll`)                              | `[Sonnet]` | §1                                                                                | 💎   |
+| 5   | Memory Management API                                       | `[Sonnet]` | §1, TODO-07 §7                                                                    | 💎   |
+| 6   | Synchronization API                                         | `[Sonnet]` | §1                                                                                | 💎   |
+| 7   | DLL Loading API (`LoadLibrary`/`GetProcAddress`)            | `[Opus]`   | §2, TODO-07 §7                                                                    | 💎   |
+| 8   | Error API (`GetLastError`, `FormatMessage`, debug output)   | `[Sonnet]` | §1                                                                                | 💎   |
+| 9   | Unimplemented Function Logger                               | `[Sonnet]` | §2–8                                                                              | ⭐   |
+| 10  | Window Management (`user32.dll`)                            | `[Sonnet]` | §1, TODO-07 §7                                                                    | 💎   |
+| 11  | GDI Rendering (`gdi32.dll`)                                 | `[Sonnet]` | §10                                                                               | 💎   |
+| 12  | Shell & Icon API (`shell32.dll`)                            | `[Sonnet]` | §10                                                                               | 💎   |
+| 13  | Native interface toolkit: Impossible UI (moved to the SDK)  | `[Opus]`   | §10, §11, `11-apps/TODO-15` §1                                                    | ⭐   |
+| 14  | Win32 Shell Integration (`ShellExecute`, `SHGetFolderPath`) | `[Sonnet]` | §12                                                                               | 💎   |
+| 15  | Developer SDK (moved to Impossible SDK)                     | `[Sonnet]` | §1, §2, §3, §4, §5, §6, §7, §8, §9, §10, §11, §12, §13, §14, `11-apps/TODO-15` §1 | ⭐   |
 
 ---
 
@@ -280,28 +280,40 @@ Create `src/win32/shell32.c`.
 - [ ] Commit: `"win32: shell32.dll shell + icon API"
 ---
 
-## 13. IxUI Native Toolkit
+## 13. Native Interface Toolkit: Impossible UI
+
+> **Spawned-by:** root
+
+**Design:** n/a -- built in Impossible SDK, whose controls are WinUI's (`docs/design/controls.md` applies there)
+
+**Moved:** impossible-sdk
+
+Built in Impossible SDK as Impossible UI (`ui/`, `include/impossible/window.h`): a program draws its own WinUI-faithful controls through the tier 1 `user32.dll` and `gdi32.dll` functions of §10 and §11, so this OS builds no second toolkit and no IxUI syscalls (`todo/answers.md` Q181). The section keeps its place and stays open until `11-apps/TODO-15` §1 has brought the SDK and an Impossible UI program is shown to work on the imported copy.
+
+- [ ] Shown to work here: the SDK's `samples/window` program, built from the imported copy, opens its window and draws its controls on this OS
+- [ ] Commit: `"imports: impossible-sdk brings Impossible UI"`
+
+What was planned here (kept from the original section; never built, replaced by Impossible UI):
 
 IxUI is Impossible OS's **native** Win32-compatible GUI framework. Unlike Wine's user32 emulation, IxUI is a first-class, kernel-backed GUI toolkit for native app development. Apps link `ImpossibleSDK/lib/libixui.a` or use Win32 `#include <windows.h>`.
 
-- [ ] Create `ImpossibleSDK/include/ixui.h`:
+- Create `ImpossibleSDK/include/ixui.h`:
   - `IxCreateWindow(className, title, style, x, y, w, h, parent)` → `SYS_CREATEWINDOW` → `wm_create()`
   - `IxRegisterWindowClass(className, wndProc)` → register WndProc callback in per-process class table
   - `IxGetMessage(lpMsg)` → `SYS_GETMESSAGE` → block on WM event queue
   - `IxDispatchMessage(lpMsg)` → dispatch to registered WndProc
   - `IxPostMessage(hWnd, msg, wParam, lParam)` → `SYS_POSTMESSAGE`
   - `IxDestroyWindow(hWnd)` → `SYS_DESTROYWINDOW`
-- [ ] Built-in window class implementations (backed by `CTRL_*` widgets from 08-graphics-ui/TODO-04):
+- Built-in window class implementations (backed by `CTRL_*` widgets from 08-graphics-ui/TODO-04):
   - `"BUTTON"` → `ctrl_create_button()`; `BN_CLICKED` → `WM_COMMAND(BN_CLICKED)`
   - `"EDIT"` → `ctrl_create_textbox()`; `EN_CHANGE` notifications
   - `"STATIC"` → `ctrl_create_label()`
   - `"LISTBOX"` → `ctrl_create_listview()` (single-column); `LBN_SELCHANGE`
   - `"COMBOBOX"` → `ctrl_create_listview()` + dropdown overlay
   - `"SCROLLBAR"` → `ctrl_create_scrollbar()`
-- [ ] Add `SYS_CREATEWINDOW`, `SYS_DESTROYWINDOW`, `SYS_GETMESSAGE`, `SYS_POSTMESSAGE`, `SYS_SHOWWINDOW` syscall numbers (extend `include/kernel/sched/abi.h`)
-- [ ] Build `ImpossibleSDK/lib/libixui.a` (static library for userland programs)
-- [ ] Test: native PE app with window + BUTTON + EDIT + message loop → renders on desktop, button click fires WM_COMMAND
-- [ ] Commit: `"sdk: IxUI native GUI toolkit"`
+- Add `SYS_CREATEWINDOW`, `SYS_DESTROYWINDOW`, `SYS_GETMESSAGE`, `SYS_POSTMESSAGE`, `SYS_SHOWWINDOW` syscall numbers (extend `include/kernel/sched/abi.h`)
+- Build `ImpossibleSDK/lib/libixui.a` (static library for userland programs)
+- Test: native PE app with window + BUTTON + EDIT + message loop → renders on desktop, button click fires WM_COMMAND
 
 ---
 
@@ -326,44 +338,52 @@ Add to `src/win32/shell32.c`. Enables `ShellExecute` and file-association-aware 
 
 ## 15. Developer SDK
 
+**Moved:** impossible-sdk
+
+Built in Impossible SDK: its pinned llvm-mingw toolchain (`toolchain.json`) and mingw-w64 headers take the place of a `windows.h` of this OS's own, `cmake/ImpossibleSDK.cmake` (`impossible_add_program`) and `tools/new_app.py` take the place of `impossible-cc`, and `abi/tiers.json` lists the Windows functions a program may import, which `10-platform-services/TODO-13` builds here (`todo/answers.md` Q181). The section stays open until `11-apps/TODO-15` §1 has brought the SDK and a program built with it runs here.
+
+- [ ] Shown to work here: the SDK's console sample, built with the imported copy's toolchain pins, prints its line on this OS
+- [ ] Commit: `"imports: impossible-sdk brings the developer SDK"`
+
+What was planned here (kept from the original section; replaced by Impossible SDK):
+
 Provides the cross-compilation toolchain for targeting Impossible OS from a host Linux system.
 
-- [ ] Create `ImpossibleSDK/include/windows.h` -- aggregates all Win32 headers:
+- Create `ImpossibleSDK/include/windows.h` -- aggregates all Win32 headers:
   - File I/O, process, memory, sync, console, registry declarations
   - GUI: `CreateWindowEx`, `RegisterClassEx`, `GetMessage`, `DispatchMessage`, `MessageBox`
   - Wraps IxUI: `#include "ixui.h"` for native `IxCreate*` extensions
-- [ ] Create `ImpossibleSDK/include/impossible.h` -- Impossible OS extensions: `GetImpossibleVersion()`, `IxUI types`, `IRES icon handles`, OS feature flags
-- [ ] Create `ImpossibleSDK/lib/kernel32.lib` -- import library (`__imp__*` symbols) for PE linker
-- [ ] Create `ImpossibleSDK/lib/user32.lib`, `ImpossibleSDK/lib/gdi32.lib`, `ImpossibleSDK/lib/shell32.lib`, `ImpossibleSDK/lib/msvcrt.lib` -- import libraries
-- [ ] Create `ImpossibleSDK/lib/libixui.a` -- static IxUI library (from §13)
-- [ ] Create `tools/impossible-cc` wrapper script:
+- Create `ImpossibleSDK/include/impossible.h` -- Impossible OS extensions: `GetImpossibleVersion()`, `IxUI types`, `IRES icon handles`, OS feature flags
+- Create `ImpossibleSDK/lib/kernel32.lib` -- import library (`__imp__*` symbols) for PE linker
+- Create `ImpossibleSDK/lib/user32.lib`, `ImpossibleSDK/lib/gdi32.lib`, `ImpossibleSDK/lib/shell32.lib`, `ImpossibleSDK/lib/msvcrt.lib` -- import libraries
+- Create `ImpossibleSDK/lib/libixui.a` -- static IxUI library (from §13)
+- Create `tools/impossible-cc` wrapper script:
   - `x86_64-w64-mingw32-gcc -I$SDK/include -L$SDK/lib -lkernel32 -luser32 "$@"`
   - Auto-selects CRT (`-lmsvcrt`) and sets correct subsystem (`-Wl,--subsystem,console` or `windows`)
-- [ ] Test: `impossible-cc hello.c -o hello.exe` → produces valid PE; runs on Impossible OS and prints "Hello, Win32!"
-- [ ] Test: `impossible-cc gui_app.c -o app.exe -Wl,--subsystem,windows` → window app runs on desktop
-- [ ] Commit: `"sdk: Impossible OS developer SDK"`
+- Test: `impossible-cc hello.c -o hello.exe` → produces valid PE; runs on Impossible OS and prints "Hello, Win32!"
+- Test: `impossible-cc gui_app.c -o app.exe -Wl,--subsystem,windows` → window app runs on desktop
 
 ---
 
 ## OS Comparison
 
 
-| ⭐  | Feature                                                 | 🪟 Win11                 | 🐧 Linux                      | 🚀 Impossible OS                               |
-| --- | ------------------------------------------------------- | ------------------------ | ----------------------------- | ---------------------------------------------- |
-| 💎  | Console API                                             | ✅ Win32                 | ✅ POSIX tty                  | ⬜ routes to terminal emulator                 |
-| 💎  | Process management                                      | ✅ Win32                 | ✅ `fork`/`waitpid`           | ⬜ wraps native task scheduler                 |
-| 💎  | Memory management                                       | ✅ Win32                 | ✅ `mmap`/`malloc`            | ⬜ wraps `vmm_alloc_user`                      |
-| 💎  | Synchronization                                         | ✅ Win32                 | ✅ `pthread_mutex`, `eventfd` | ⬜ thin wrappers on kernel `mutex_t`/`event_t` |
-| 💎  | DLL loading                                             | ✅ Win32                 | ✅ `dlopen`/`dlsym`           | ⬜ native PE export directory walk             |
-| 💎  | Error API                                               | ✅ Win32                 | ✅ `errno`/`strerror`         | ⬜ TEB-backed per-thread error                 |
-| 💎  | GUI window management                                   | ✅ Win32                 | ✅ X11/Wayland                | ⬜ wraps native WM                             |
-| 💎  | GDI rendering                                           | ✅ GDI32                 | ✅ Cairo/Skia                 | ⬜ wraps `gfx_*`/`ttf_*`                       |
-| 💎  | C runtime                                               | ✅ MSVCRT                | ✅ glibc/musl                 | ⬜ kernel freestanding implementations         |
-| 💎  | Shell API                                               | ✅ shell32               | ✅ `xdg-open`                 | ⬜ `file_assoc_open()` + VFS paths             |
-| ⭐  | Native IxUI toolkit                                     | ❌ User32 emulation only | ❌ No native Win32            | ⬜ first-class kernel-backed Win32 GUI         |
-| ⭐  | Zero-layer Win32 ABI                                    | ❌ Requires Windows      | ❌ Requires Wine              | ⬜ native kernel implements Win32              |
-| ⭐  | Unimplemented function logger with call-count telemetry | ❌ Crashes or silent     | ❌ Crashes                    | ⬜ safe stubs + serial diagnostics             |
-| ⭐  | Developer SDK                                           | ❌ Windows only          | ❌ No Win32 SDK               | ⬜ MinGW cross-compiler + native headers       |
+| ⭐  | Feature                                                 | 🪟 Win11             | 🐧 Linux                      | 🚀 Impossible OS                               |
+| --- | ------------------------------------------------------- | -------------------- | ----------------------------- | ---------------------------------------------- |
+| 💎  | Console API                                             | ✅ Win32             | ✅ POSIX tty                  | ⬜ routes to terminal emulator                 |
+| 💎  | Process management                                      | ✅ Win32             | ✅ `fork`/`waitpid`           | ⬜ wraps native task scheduler                 |
+| 💎  | Memory management                                       | ✅ Win32             | ✅ `mmap`/`malloc`            | ⬜ wraps `vmm_alloc_user`                      |
+| 💎  | Synchronization                                         | ✅ Win32             | ✅ `pthread_mutex`, `eventfd` | ⬜ thin wrappers on kernel `mutex_t`/`event_t` |
+| 💎  | DLL loading                                             | ✅ Win32             | ✅ `dlopen`/`dlsym`           | ⬜ native PE export directory walk             |
+| 💎  | Error API                                               | ✅ Win32             | ✅ `errno`/`strerror`         | ⬜ TEB-backed per-thread error                 |
+| 💎  | GUI window management                                   | ✅ Win32             | ✅ X11/Wayland                | ⬜ wraps native WM                             |
+| 💎  | GDI rendering                                           | ✅ GDI32             | ✅ Cairo/Skia                 | ⬜ wraps `gfx_*`/`ttf_*`                       |
+| 💎  | C runtime                                               | ✅ MSVCRT            | ✅ glibc/musl                 | ⬜ kernel freestanding implementations         |
+| 💎  | Shell API                                               | ✅ shell32           | ✅ `xdg-open`                 | ⬜ `file_assoc_open()` + VFS paths             |
+| ⭐  | Native interface toolkit                                | ✅ WinUI 3           | ❌ No native Win32            | ⬜ Impossible UI, WinUI-faithful, from the SDK |
+| ⭐  | Zero-layer Win32 ABI                                    | ❌ Requires Windows  | ❌ Requires Wine              | ⬜ native kernel implements Win32              |
+| ⭐  | Unimplemented function logger with call-count telemetry | ❌ Crashes or silent | ❌ Crashes                    | ⬜ safe stubs + serial diagnostics             |
+| ⭐  | Developer SDK                                           | ❌ Windows only      | ❌ No Win32 SDK               | ⬜ MinGW cross-compiler + native headers       |
 
 **Impossible OS advantage:** Win32 is implemented natively in the kernel -- no translation layer, no Wine, no DLL emulation. IxUI is a first-class toolkit that gives Win32 programs a native compositor-backed window system with zero overhead. The unimplemented-function logger gives a unique observability story not available on any other platform.
 

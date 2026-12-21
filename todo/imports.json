@@ -383,14 +383,26 @@
     "impossible-sdk": {
       "repository": "ImpossibleSDK",
       "from": [
+        "CHANGELOG.md",
         "CMakeLists.txt",
+        "CODE_OF_CONDUCT.md",
+        "CONTRIBUTING.md",
         "LICENSE",
+        "SECURITY.md",
         "abi",
+        "brand",
         "cmake",
+        "fonts",
+        "icons",
         "include",
+        "inventory.json",
         "licenses",
+        "parts",
+        "parts.json",
+        "project.json",
         "reference",
         "samples",
+        "site",
         "src",
         "tests",
         "toolchain.json",
@@ -1563,6 +1575,16 @@
       "section": "todo/08-graphics-ui/TODO-18-ui-framework-engines.md §12",
       "source": "impossible-sdk",
       "to": "ImpossibleSDK: ui/"
+    },
+    {
+      "section": "todo/10-platform-services/TODO-08-win32-api-surface.md §13",
+      "source": "impossible-sdk",
+      "to": "ImpossibleSDK: ui/, include/impossible/"
+    },
+    {
+      "section": "todo/10-platform-services/TODO-08-win32-api-surface.md §15",
+      "source": "impossible-sdk",
+      "to": "ImpossibleSDK: cmake/, toolchain.json, tools/new_app.py, abi/tiers.json"
     }
   ],
   "needs": [

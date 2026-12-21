@@ -1,9 +1,9 @@
-<!-- docs: covers=todo/10-platform-services/TODO-08-win32-api-surface.md sources=src/kernel/pe.c,include/kernel/nt/service_numbers.h,include/registry.h,user/include/win32.h,user/lib/win32.c,user/test/test_win32.c,include/kernel/ob/teb.h reviewed=2026-11-23 order=8 -->
+<!-- docs: covers=todo/10-platform-services/TODO-08-win32-api-surface.md sources=src/kernel/pe.c,include/kernel/nt/service_numbers.h,include/registry.h,user/include/win32.h,user/lib/win32.c,user/test/test_win32.c,include/kernel/ob/teb.h reviewed=2026-12-21 order=8 -->
 # Win32 API Surface
 
 ## What is it?
 
-The Win32 API surface is the set of Windows DLLs and functions (`kernel32`, `msvcrt`, `ntdll`, `user32`, `gdi32`, `shell32`) that a program built with MinGW expects to find, plus the native IxUI toolkit, shell integration and a developer SDK. The goal is that unmodified console and GUI programs run. None of its fifteen sections has shipped. Today the kernel holds two small import tables that bind names to system calls, and user mode has a five-function test shim; there is no DLL a program can call.
+The Win32 API surface is the set of Windows DLLs and functions (`kernel32`, `msvcrt`, `ntdll`, `user32`, `gdi32`, `shell32`) that a program built with MinGW expects to find, plus shell integration. The native interface toolkit (Impossible UI) and the developer SDK are built in Impossible SDK and imported (`todo/answers.md` Q181). The goal is that unmodified console and GUI programs run. None of its fifteen sections has shipped. Today the kernel holds two small import tables that bind names to system calls, and user mode has a five-function test shim; there is no DLL a program can call.
 
 ## How does it work?
 
@@ -14,17 +14,17 @@ The Win32 API surface is the set of Windows DLLs and functions (`kernel32`, `msv
 - **Per-thread error code.** The TEB holds `LastErrorValue` at offset `0x68`, where `GetLastError()` will read it ([`teb.h`](../../include/kernel/ob/teb.h)).
 - **User-mode test shim.** [`win32.h`](../../user/include/win32.h) and [`win32.c`](../../user/lib/win32.c) implement `GetCurrentProcessId`, `GetTickCount`, `CreateFileA`, `ReadFile` and `CloseHandle` for ELF test programs. `GetCurrentProcessId` reads the process ID from the TEB at `gs:0x40`, `GetTickCount` reads the tick count from `KUSER_SHARED_DATA` at `0x7FFE0000` (falling back to `sys_uptime()`), and the three file calls go through `INT 0x80` to `sys_openfile`, `sys_readhandle` and `sys_closehandle`. It is deliberately not a `kernel32` and is exercised by [`test_win32.c`](../../user/test/test_win32.c).
 
-**Planned design.** Win32 types first (`HANDLE`, `DWORD`, `HWND`, `WINAPI` as the Microsoft x64 calling convention), then `kernel32` tier 1 (console, process, file, environment and Registry calls), `msvcrt`, `ntdll` stubs, the memory API (`VirtualAlloc`, `HeapAlloc`), the synchronisation API over the kernel's mutexes, semaphores and events, `LoadLibrary` and `GetProcAddress`, the error API, and a logger that records every call to an unimplemented export. On top of that: `user32` and `gdi32` routed to the window manager and graphics library, `shell32`, the IxUI toolkit, `ShellExecute` and the SDK. The export-by-export inventories for `user32`, `comctl32` and `shell32` live in their master tables.
+**Planned design.** Win32 types first (`HANDLE`, `DWORD`, `HWND`, `WINAPI` as the Microsoft x64 calling convention), then `kernel32` tier 1 (console, process, file, environment and Registry calls), `msvcrt`, `ntdll` stubs, the memory API (`VirtualAlloc`, `HeapAlloc`), the synchronisation API over the kernel's mutexes, semaphores and events, `LoadLibrary` and `GetProcAddress`, the error API, and a logger that records every call to an unimplemented export. On top of that: `user32` and `gdi32` routed to the window manager and graphics library, `shell32` and `ShellExecute`; the toolkit and the SDK come from Impossible SDK. The export-by-export inventories for `user32`, `comctl32` and `shell32` live in their master tables.
 
 ## What are its interfaces?
 
-| Interface | Status |
-| --- | --- |
-| `kernel32.dll` (14 names) and `ntdll.dll` (96 names) import tables | Shipped; resolve to service numbers |
-| `RegOpenKeyEx`, `RegQueryValueEx`, `RegSetValueEx` and related kernel calls | Shipped in the kernel |
-| Five-function user-mode shim in `user/lib/win32.c` | Shipped, for tests |
-| `kernel32`, `msvcrt`, `ntdll`, `user32`, `gdi32`, `shell32` DLLs | Planned |
-| IxUI (`ImpossibleSDK/include/ixui.h` in the separate Impossible SDK repository, `libixui.a`), `impossible-cc`, import libraries | Planned |
+| Interface                                                                                              | Status                              |
+| ------------------------------------------------------------------------------------------------------ | ----------------------------------- |
+| `kernel32.dll` (14 names) and `ntdll.dll` (96 names) import tables                                     | Shipped; resolve to service numbers |
+| `RegOpenKeyEx`, `RegQueryValueEx`, `RegSetValueEx` and related kernel calls                            | Shipped in the kernel               |
+| Five-function user-mode shim in `user/lib/win32.c`                                                     | Shipped, for tests                  |
+| `kernel32`, `msvcrt`, `ntdll`, `user32`, `gdi32`, `shell32` DLLs                                       | Planned                             |
+| Native toolkit and developer SDK: moved to Impossible SDK (Impossible UI, its toolchain, `new_app.py`) | Moved                               |
 
 ## How do I use it?
 
@@ -38,7 +38,7 @@ Only the test shim can be used: link an ELF test program against `user/libc.a` a
 - [Memory Management API](../../todo/10-platform-services/TODO-08-win32-api-surface.md#5-memory-management-api), [Synchronization API](../../todo/10-platform-services/TODO-08-win32-api-surface.md#6-synchronization-api), [DLL Loading API](../../todo/10-platform-services/TODO-08-win32-api-surface.md#7-dll-loading-api) and [Error API](../../todo/10-platform-services/TODO-08-win32-api-surface.md#8-error-api)
 - [Unimplemented Function Logger](../../todo/10-platform-services/TODO-08-win32-api-surface.md#9-unimplemented-function-logger)
 - [`user32`](../../todo/10-platform-services/TODO-08-win32-api-surface.md#10-window-management-user32dll), [`gdi32`](../../todo/10-platform-services/TODO-08-win32-api-surface.md#11-gdi-rendering-gdi32dll) and [`shell32`](../../todo/10-platform-services/TODO-08-win32-api-surface.md#12-shell--icon-api-shell32dll)
-- [IxUI Native Toolkit](../../todo/10-platform-services/TODO-08-win32-api-surface.md#13-ixui-native-toolkit), [Win32 Shell Integration](../../todo/10-platform-services/TODO-08-win32-api-surface.md#14-win32-shell-integration) and the [Developer SDK](../../todo/10-platform-services/TODO-08-win32-api-surface.md#15-developer-sdk)
+- [Native Interface Toolkit: Impossible UI](../../todo/10-platform-services/TODO-08-win32-api-surface.md#13-native-interface-toolkit-impossible-ui), [Win32 Shell Integration](../../todo/10-platform-services/TODO-08-win32-api-surface.md#14-win32-shell-integration) and the [Developer SDK](../../todo/10-platform-services/TODO-08-win32-api-surface.md#15-developer-sdk)
 
 ## How does it compare with Windows 11 and Linux?
 

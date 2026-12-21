@@ -24,7 +24,7 @@ title: "TODO-09 -- C/C++ Compiler & SDK"
 - TCC already supports PE output natively with `-m64` -- minimal patching needed (include paths + temp dir).
 - GCC/Clang (§11) is a **long-term** goal requiring `fork()`/`exec()` process spawning, large virtual memory, and `libgmp`/`libmpfr`/`libmpc` prerequisites -- tracked here but not a blocker for TCC milestones.
 - SDK headers (`§1–2`) overlap with `TODO-08 §5` (Win32 types) and `TODO-08 §15` (SDK); this TODO focuses on the **on-OS** headers installed at `C:\Impossible\Include\` and the TCC build pipeline; `TODO-08 §15` covers the host cross-compile SDK (`impossible-cc`).
-- Import libraries (`§3`) are COFF `.lib` stub files for the PE linker -- distinct from `libixui.a` (static library produced in `TODO-08 §13`).
+- Import libraries (`§3`) are COFF `.lib` stub files for the PE linker. The IxUI library this file once installed (`libixui.a`, `TODO-08 §13`) was never built: the native toolkit is Impossible UI from Impossible SDK, a C23 library built with clang, so on-OS TCC programs draw through Win32 `user32.dll` and `gdi32.dll` instead (`todo/answers.md` Q181).
 
 ---
 
@@ -39,7 +39,7 @@ title: "TODO-09 -- C/C++ Compiler & SDK"
 | `include/kernel/mm/mmap.h` | `mmap_region_t`, `mmap()` kernel API |
 | `include/kernel/timer.h` | `timer_sleep_ms()` for `Sleep()` backing |
 | → XREF: `TODO-07 §2` | `SYS_*` Win32 syscall ABI, `handle_table` in task |
-| → XREF: `TODO-08 §5–5,13,15` | Win32 types, process API, memory API, IxUI, `impossible-cc` host SDK |
+| → XREF: `TODO-08 §5, §10, §11` | Win32 types, process and memory API, window and GDI functions (§13 and §15 moved to Impossible SDK) |
 | Related | `11-apps/TODO-08-notepad.md` | Native IDE integration (`cc` build action, error parse) |
 | `D11 T05 §11` | The C++23 user-mode runtime (libc++, libc++abi, libunwind) for bundled apps is built there; §11 here keeps on-device compilers |
 
@@ -51,7 +51,7 @@ title: "TODO-09 -- C/C++ Compiler & SDK"
 - `tcc -run hello.c` JIT-compiles and runs without an intermediate file.
 - TCC is self-hosting: `tcc tcc.c -o tcc2.exe` succeeds.
 - `#include <impossible.h>` and `#include <windows.h>` resolve from `C:\Impossible\Include\`.
-- `tcc gui_hello.c -lixui -o gui_hello.exe` compiles and runs a windowed app.
+- `tcc gui_hello.c -luser32 -lgdi32 -o gui_hello.exe` compiles and runs a windowed app.
 - `cc` shell alias and `run <file.c>` shortcut work in `cmd.exe`.
 - Minimal `make` utility parses Makefiles with variables and dependency tracking.
 - SDK installer packages headers + import libs for host cross-compile.
@@ -61,19 +61,19 @@ title: "TODO-09 -- C/C++ Compiler & SDK"
 
 ## Implementation Order
 
-| #   | Section                                                   | Tag        | Dep               | Mark |
-| --- | --------------------------------------------------------- | ---------- | ----------------- | ---- |
-| 1   | SDK C headers (`impossible.h` + subsystem headers)        | `[Sonnet]` | TODO-08 §5        | ⭐   |
-| 2   | SDK GUI headers (`window.h`, `gdi.h`, `controls.h`, etc.) | `[Sonnet]` | TODO-08 §10–11,13 | 💎   |
-| 3   | SDK import libraries (`kernel32.lib`, `user32.lib`, etc.) | `[Sonnet]` | §1–2              | 💎   |
-| 4   | Cross-compile TCC for Impossible OS                       | `[Opus]`   | §1–3, TODO-08 §4  | 💎   |
-| 5   | Install TCC on OS disk image                              | `[Sonnet]` | §4                | 💎   |
-| 6   | TCC self-hosting tests                                    | `[Sonnet]` | §5                | 💎   |
-| 7   | TCC IxUI integration                                      | `[Sonnet]` | §6, TODO-08 §13   | ⭐   |
-| 8   | Shell compiler integration (`cc`, `run`, `make`)          | `[Sonnet]` | §6                | ⭐   |
-| 9   | SDK installer + on-OS pre-install                         | `[Sonnet]` | §1–3              | ⭐   |
-| 10  | SDK documentation                                         | `[Sonnet]` | §1–9              | 💎   |
-| 11  | GCC/Clang (long-term C++ support)                         | `[Opus]`   | §6, TODO-08 §3    | 💎   |
+| #   | Section                                                   | Tag        | Dep                  | Mark |
+| --- | --------------------------------------------------------- | ---------- | -------------------- | ---- |
+| 1   | SDK C headers (`impossible.h` + subsystem headers)        | `[Sonnet]` | TODO-08 §5           | ⭐   |
+| 2   | SDK GUI headers (`window.h`, `gdi.h`, `controls.h`, etc.) | `[Sonnet]` | TODO-08 §10, §11     | 💎   |
+| 3   | SDK import libraries (`kernel32.lib`, `user32.lib`, etc.) | `[Sonnet]` | §1–2                 | 💎   |
+| 4   | Cross-compile TCC for Impossible OS                       | `[Opus]`   | §1–3, TODO-08 §4     | 💎   |
+| 5   | Install TCC on OS disk image                              | `[Sonnet]` | §4                   | 💎   |
+| 6   | TCC self-hosting tests                                    | `[Sonnet]` | §5                   | 💎   |
+| 7   | TCC Win32 window programs                                 | `[Sonnet]` | §6, TODO-08 §10, §11 | ⭐   |
+| 8   | Shell compiler integration (`cc`, `run`, `make`)          | `[Sonnet]` | §6                   | ⭐   |
+| 9   | SDK installer + on-OS pre-install                         | `[Sonnet]` | §1–3                 | ⭐   |
+| 10  | SDK documentation                                         | `[Sonnet]` | §1–9                 | 💎   |
+| 11  | GCC/Clang (long-term C++ support)                         | `[Opus]`   | §6, TODO-08 §3       | 💎   |
 
 ---
 
@@ -110,7 +110,10 @@ Create the canonical on-OS C header set at `ImpossibleSDK/include/` (installed t
 
 **Design:** [`shell.md#window-chrome`](../../docs/design/shell.md#window-chrome), [`controls.md#which-rules-apply-to-every-control`](../../docs/design/controls.md#which-rules-apply-to-every-control)
 
-GUI-facing headers for Win32 window/GDI programs and IxUI native apps. These complement the C headers and are pulled in when `<windows.h>` is included.
+GUI-facing headers for Win32 window/GDI programs. These complement the C headers and are pulled in when `<windows.h>` is included.
+
+- [ ] Take these declarations from TCC's bundled `win32/include` or mingw-w64, never under `ImpossibleSDK/include/impossible/` (`todo/answers.md` Q181). Done when: each header below names its source
+  - That folder is Impossible SDK's own API: its `window.h` is Impossible UI's window, not Win32's
 
 - [ ] `ImpossibleSDK/include/impossible/window.h` -- `CreateWindowExA/W`, `DestroyWindow`, `ShowWindow`, `SetWindowTextA/W`, `GetClientRect`, `MoveWindow`; `SW_*`, `WS_*`, `WS_EX_*` style constants; `WNDCLASSEX` struct
   - `RegisterClassExA/W`, `UnregisterClassA/W`
@@ -124,8 +127,7 @@ GUI-facing headers for Win32 window/GDI programs and IxUI native apps. These com
 - [ ] `ImpossibleSDK/include/impossible/dialog.h` -- `MessageBoxA/W`, `MessageBoxExA/W`; `MB_OK`, `MB_OKCANCEL`, `MB_YESNO`, `MB_ICONERROR`, `MB_ICONWARNING`, `MB_ICONINFORMATION` constants
   - `IDOK`, `IDCANCEL`, `IDYES`, `IDNO` return values; `OPENFILENAME` struct + `GetOpenFileNameA`, `GetSaveFileNameA` stubs
 - [ ] `ImpossibleSDK/include/impossible/menu.h` -- `CreateMenu`, `CreatePopupMenu`, `AppendMenuA/W`, `DestroyMenu`, `TrackPopupMenu`; `SetMenu(hWnd, hMenu)`; `MF_STRING`, `MF_SEPARATOR`, `MF_POPUP`, `MF_GRAYED` constants
-- [ ] `ImpossibleSDK/include/impossible/controls.h` (SDK-facing) -- `CreateWindowExA` shorthand macros for built-in classes: `IxCreateButton(parent, id, label, x, y, w, h)`, `IxCreateEdit(parent, id, text, x, y, w, h)`
-  - `IxCreateStatic(parent, id, label, x, y, w, h)`, `IxCreateListBox(parent, id, x, y, w, h)`, `IxCreateComboBox(parent, id, x, y, w, h)`, `IxCreateScrollBar(parent, id, x, y, w, h, horiz)`
+- [ ] `controls.h` -- `CreateWindowExA` shorthand macros for the built-in classes (`BUTTON`, `EDIT`, `STATIC`, `LISTBOX`, `COMBOBOX`, `SCROLLBAR`), without the `Ix` prefix of the retired IxUI plan
 - [ ] `ImpossibleSDK/include/impossible/font.h` -- `LOGFONT` struct; `CreateFontA/W(h, w, esc, orient, weight, italic, ...)`, `DeleteObject`; `GetTextExtentPoint32A/W(hDC, str, len, lpSize)` → measure text; `SIZE` struct
 - [ ] `ImpossibleSDK/include/impossible/bitmap.h` -- `BITMAP`, `BITMAPINFO`, `BITMAPINFOHEADER` structs; `LoadBitmapA`, `CreateBitmap`, `CreateCompatibleBitmap`, `DeleteObject`; `HBITMAP`
 - [ ] Commit: `"sdk: GUI header set (window, message, paint, GDI, input, dialog, menu, controls, font, bitmap)"`
@@ -178,8 +180,6 @@ TCC already supports PE/x86-64 output (`-m64`). Patch and configure for Impossib
 - [ ] Copy TCC's own include files → `C:\Impossible\Include\tcc\` (tcc's `include/` subdirectory)
 - [ ] Copy all SDK headers (§1–2) → `C:\Impossible\Include\`
 - [ ] Copy all SDK import libs (§3) → `C:\Impossible\Lib\`
-- [ ] Copy `ImpossibleSDK/lib/libixui.a` → `C:\Impossible\Lib\libixui.a` (from `TODO-08 §13`)
-- [ ] Copy `ImpossibleSDK/include/ixui.h` → `C:\Impossible\Include\ixui.h` (from `TODO-08 §13`)
 - [ ] Add `make install-tcc` Makefile target that automates all of the above during disk image build
 - [ ] Verify: `dir C:\Impossible\Bin\` shows `tcc.exe`; `dir C:\Impossible\Include\` shows `impossible.h`, `windows.h`
 - [ ] Commit: `"userland: install TCC and SDK on disk image"`
@@ -202,17 +202,21 @@ Run all TCC tests natively inside QEMU after §5. Each test validates a differen
 
 ---
 
-## 7. TCC IxUI Integration
+## 7. TCC Win32 Window Programs
 
-Enables on-OS GUI app development with TCC and the IxUI toolkit.
+> **Spawned-by:** root
 
-- [ ] Verify `ixui.h` installed at `C:\Impossible\Include\` and `libixui.a` at `C:\Impossible\Lib\` (§5)
-- [ ] `ImpossibleSDK/samples/gui_hello.c` -- `#include <ixui.h>` + `IxCreateWindow` + `WM_PAINT` draws "Hello, IxUI!" label
-- [ ] Test: `tcc gui_hello.c -lixui -o gui_hello.exe` → compiles without errors
+**Design:** [`shell.md#window-chrome`](../../docs/design/shell.md#window-chrome)
+
+Enables on-OS window programs with TCC through the Win32 functions of `TODO-08` §10 and §11. The IxUI toolkit this section first used was never built; Impossible UI, which replaced it, is a C23 library built with clang in Impossible SDK, so TCC programs use plain Win32 (`todo/answers.md` Q181).
+
+- [ ] Verify the window and GDI headers (§2) and the `user32.lib` and `gdi32.lib` import libraries (§3) are installed at `C:\Impossible\Include\` and `C:\Impossible\Lib\` (§5)
+- [ ] `samples/gui_hello.c` -- `#include <windows.h>` + `CreateWindowExW` + `WM_PAINT` draws a "Hello from TCC" label with `TextOutW`
+- [ ] Test: `tcc gui_hello.c -luser32 -lgdi32 -o gui_hello.exe` → compiles without errors
 - [ ] Test: `gui_hello.exe` → window appears on the desktop with label text
-- [ ] `ImpossibleSDK/samples/button_app.c` -- window with a BUTTON that counts clicks; `WM_COMMAND` handler updates `STATIC` label
-- [ ] Test: `tcc button_app.c -lixui -o button_app.exe && button_app.exe` → button click increments counter
-- [ ] Commit: `"userland: TCC + IxUI GUI integration"`
+- [ ] `samples/button_app.c` -- window with a `BUTTON` that counts clicks; `WM_COMMAND` handler updates a `STATIC` label
+- [ ] Test: `tcc button_app.c -luser32 -lgdi32 -o button_app.exe && button_app.exe` → button click increments counter
+- [ ] Commit: `"userland: TCC Win32 window programs"`
 
 ---
 
@@ -302,7 +306,7 @@ Packages the SDK for host cross-compilation and pre-installs it on the OS disk i
 | ⭐  | Self-hosting TCC on OS                               | ❌ Can't run TCC on Windows      | ❌ TCC runs but targets ELF | ⬜ TCC outputs PE on Impossible               |
 | ⭐  | SDK pre-installed out-of-the-box on OS image         | ❌ Separate SDK install required | ❌ distro-specific headers  | ⬜ headers + libs at `C:\Impossible\Include\` |
 | ⭐  | `cc`/`run` shell built-ins for instant C compilation | ❌ No equivalent                 | ❌ No equivalent            | ⬜ `run hello.c` compiles and executes        |
-| ⭐  | IxUI GUI framework compilable natively with TCC      | ❌ Requires full Win32 SDK       | ❌ No native Win32          | ⬜ `tcc gui.c -lixui -o app.exe`              |
+| ⭐  | Win32 window programs compiled natively with TCC     | ❌ Requires full Win32 SDK       | ❌ No native Win32          | ⬜ `tcc gui.c -luser32 -lgdi32`               |
 
 **Impossible OS advantage:** The SDK ships pre-installed on the OS -- a developer can boot Impossible OS, type `run hello.c`, and their program runs, with zero additional setup. TCC self-hosting on a custom OS is a milestone that neither Windows nor Linux achieve with their native formats. The `run` shell built-in makes C feel like a scripting language.
 

@@ -2671,17 +2671,17 @@ Audio, updates and packages, restore, accessibility, the Win32 PE loader and API
 | [ ]  | `D10 T08 §4`  | NT Runtime Stubs (`ntdll.dll`)                                                                                         | none  |     8 |
 | [ ]  | `D10 T08 §8`  | Error API                                                                                                              | none  |     5 |
 | [ ]  | `D10 T08 §9`  | Unimplemented Function Logger                                                                                          | none  |     5 |
-| [ ]  | `D10 T08 §13` | IxUI Native Toolkit                                                                                                    | none  |     6 |
+| [ ]  | `D10 T08 §13` | Native Interface Toolkit: Impossible UI                                                                                | none  |     2 |
 | [ ]  | `D10 T08 §14` | Win32 Shell Integration                                                                                                | none  |     4 |
 | [ ]  | `D09 T13 §4`  | ShellExecute open-verb wiring                                                                                          | none  |     2 |
-| [ ]  | `D10 T08 §15` | Developer SDK                                                                                                          | none  |     9 |
+| [ ]  | `D10 T08 §15` | Developer SDK                                                                                                          | none  |     2 |
 | [ ]  | `D10 T09 §1`  | SDK C Headers                                                                                                          | none  |    15 |
-| [ ]  | `D10 T09 §2`  | SDK GUI Headers                                                                                                        | none  |    11 |
+| [ ]  | `D10 T09 §2`  | SDK GUI Headers                                                                                                        | none  |    12 |
 | [ ]  | `D10 T09 §3`  | SDK Import Libraries                                                                                                   | none  |     9 |
 | [ ]  | `D10 T09 §4`  | Cross-Compile TCC for Impossible OS                                                                                    | none  |    11 |
-| [ ]  | `D10 T09 §5`  | Install TCC on OS Disk Image                                                                                           | none  |    10 |
+| [ ]  | `D10 T09 §5`  | Install TCC on OS Disk Image                                                                                           | none  |     8 |
 | [ ]  | `D10 T09 §6`  | TCC Self-Hosting Tests                                                                                                 | none  |     9 |
-| [ ]  | `D10 T09 §7`  | TCC IxUI Integration                                                                                                   | none  |     7 |
+| [ ]  | `D10 T09 §7`  | TCC Win32 Window Programs                                                                                              | none  |     7 |
 | [ ]  | `D10 T09 §8`  | Shell Compiler Integration                                                                                             | none  |     7 |
 | [ ]  | `D10 T09 §9`  | SDK Installer + On-OS Pre-Install                                                                                      | none  |     7 |
 | [ ]  | `D10 T09 §10` | SDK Documentation                                                                                                      | none  |     6 |
