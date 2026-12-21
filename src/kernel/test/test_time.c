@@ -550,7 +550,8 @@ static void test_mono_stopped_clock_is_replaced(void)
     }
     poll = sleep_poll_counter_now();
     /* A TSC that never was the clock still runs at the loader's rate, and a
-     * measured wait takes it (TODO-13 section 12); only once it too is given
+     * measured wait takes it (the ATA boot probe's timed reset, in the storage
+     * controller roadmap); only once it too is given
      * up is there no counter left. */
     tsc_stall = poll == SLEEP_POLL_TSC ? timer_stall_us(1000u) : 0;
     had = mono_clock_source_stopped(MONO_SRC_TSC);
