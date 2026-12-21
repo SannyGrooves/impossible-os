@@ -457,19 +457,30 @@ def parse_iso(image: Path) -> tuple[list[PartitionInfo], dict[str, Any]]:
             return descriptors, meta
         f.seek(boot_record_lba * ISO9660_SECTOR)
         cat = f.read(ISO9660_SECTOR)
+        f.seek(0, os.SEEK_END)
+        image_sectors = f.tell() // 512
+        # The platform ID lives in the VALIDATION entry (El Torito 1.0,
+        # section 2.1, byte 1); byte 1 of the default entry is the boot
+        # media type (0 = no emulation), which this parser used to read as
+        # the platform, so every no-emulation UEFI image was labelled x86.
+        platform = cat[1] if len(cat) > 1 and cat[0] == 0x01 else 0
         idx = 0
         for entry_off in (0x20, 0x40, 0x60, 0x80):
             if entry_off + 32 > len(cat):
                 break
             entry = cat[entry_off:entry_off + 32]
             boot_id = entry[0]
-            platform = entry[1]
             if boot_id not in (0x88, 0x91):
                 continue
             if entry_off == 0x20 and boot_id == 0x88:
                 idx += 1
                 load_lba = struct.unpack_from("<I", entry, 8)[0]
                 sec_count = struct.unpack_from("<H", entry, 6)[0]
+                if sec_count < 2:
+                    # A count below 2 means "to the end of the medium" for
+                    # UEFI firmware (EDK2 PartitionDxe ElTorito.c); an ESP
+                    # larger than 65535 * 512 bytes cannot be expressed.
+                    sec_count = max(image_sectors - load_lba * 4, 0)
                 platform_name = {0x00: "x86", 0xEF: "uefi"}.get(platform, f"plat-{platform:#04x}")
                 descriptors.append(PartitionInfo(
                     index=idx,
@@ -818,6 +829,17 @@ def inspect(image: Path, sidecar_manifest: Optional[Path] = None) -> tuple[Inspe
         if fmt == "iso":
             parts, iso_meta = parse_iso(raw_path)
             rep.partitions = parts
+            # A disk-primary hybrid (tools/hybrid-iso) is also a valid GPT
+            # disk: list its partitions ahead of the El Torito entry.
+            with open(raw_path, "rb") as hf:
+                hf.seek(512)
+                is_hybrid_gpt = hf.read(8) == GPT_SIGNATURE
+            if is_hybrid_gpt:
+                gpt_parts = parse_gpt(raw_path)
+                for p in parts:
+                    p.index += len(gpt_parts)
+                rep.partitions = gpt_parts + parts
+                rep.warnings.append("hybrid: valid GPT disk and ISO 9660 volume in one image")
             if iso_meta:
                 rep.warnings.append(
                     f"ISO volume id: {iso_meta.get('volume_id', '?')}"

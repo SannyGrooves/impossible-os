@@ -1,0 +1,138 @@
+#!/usr/bin/env bash
+# test-iso-boot.sh -- boot the hybrid ISO two ways under QEMU + OVMF.
+#
+# Owner: ISO Build Script section of
+# todo/10-platform-services/TODO-11-installer-iso.md.
+#
+#   cd leg:   the ISO on an AHCI CD-ROM (2048-byte sectors). The firmware
+#             must take the El Torito UEFI entry and the kernel must reach
+#             "Boot complete in". C:\ is not expected: the kernel has no
+#             optical root yet (05-storage-filesystems/TODO-11).
+#   disk leg: the same file on an AHCI hard disk (512-byte sectors), as a
+#             written USB stick is seen. The GPT must be intact: "Boot
+#             complete in" AND the C:\> shell prompt, A/B slot mounted.
+#
+# The disk leg boots a snapshot, so the ISO is never written.
+#
+# Usage: bash scripts/test-iso-boot.sh [ISO] [--leg cd|disk|both]
+#   ISO_BOOT_TIMEOUT (default 120 s per leg; TCG without KVM is slow)
+# Exit: 0 every leg passed, 1 a leg failed, 2 usage / missing tool.
+
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
+cd "$REPO_ROOT"
+
+err()  { printf '[ERROR] %s\n' "$*" >&2; }
+note() { printf '[iso-boot] %s\n' "$*" >&2; }
+
+ISO="build/impossible-os.iso"
+LEGS="both"
+while [ "$#" -gt 0 ]; do
+    case "$1" in
+        --leg) LEGS="${2:?--leg needs cd|disk|both}"; shift 2 ;;
+        -h|--help) sed -n '2,21p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+        -*) err "unknown arg: $1"; exit 2 ;;
+        *) ISO="$1"; shift ;;
+    esac
+done
+case "$LEGS" in cd|disk|both) ;; *) err "--leg must be cd, disk or both"; exit 2 ;; esac
+
+OVMF_CODE="${OVMF_CODE:-/usr/share/OVMF/OVMF_CODE_4M.fd}"
+OVMF_VARS_SRC="${OVMF_VARS:-/usr/share/OVMF/OVMF_VARS_4M.fd}"
+TIMEOUT_SEC="${ISO_BOOT_TIMEOUT:-120}"
+
+[ -f "$ISO" ] || { err "missing ISO: $ISO (run bash scripts/make-iso.sh)"; exit 2; }
+[ -f "$OVMF_CODE" ] && [ -f "$OVMF_VARS_SRC" ] || { err "missing OVMF (apt install ovmf)"; exit 2; }
+command -v qemu-system-x86_64 >/dev/null || { err "missing qemu-system-x86_64"; exit 2; }
+
+# An ISO under build/ is held under .boot-conf.lock for the run, so no
+# build, clean or make-iso replaces it mid-boot (a nested make-iso
+# --boot-test shares its parent's hold).
+. "$REPO_ROOT/scripts/lib/boot-conf-lock.sh"
+boot_conf_lock_if_under_build "$REPO_ROOT" 9 "$ISO" || exit 1
+
+mkdir -p build
+RUN_DIR="$(mktemp -d build/iso-boot.run.XXXXXX)"
+QEMU_PID=""
+cleanup() {
+    local ec=$?
+    if [ -n "$QEMU_PID" ] && kill -0 "$QEMU_PID" 2>/dev/null; then
+        kill "$QEMU_PID" 2>/dev/null || true
+        wait "$QEMU_PID" 2>/dev/null || true
+    fi
+    rm -rf "$RUN_DIR"
+    exit "$ec"
+}
+trap cleanup EXIT INT TERM
+
+ACCEL=(-accel tcg -cpu Haswell)
+if [ -c /dev/kvm ] && [ -w /dev/kvm ]; then
+    ACCEL=(-accel kvm -cpu host)
+fi
+
+FAIL_PAT=("KERNEL PANIC" "ASSERT FAILED" "triple fault" "Double Fault" "[BOOT HALT]"
+          "[CRIT] ExitBootServices failed" "[FAIL] Kernel ELF corrupt")
+
+# boot_leg <name> <media args...>: PASS markers come from $PASS
+boot_leg() {
+    local name="$1"; shift
+    local log="$RUN_DIR/$name.log" vars="$RUN_DIR/$name-vars.fd"
+    cp "$OVMF_VARS_SRC" "$vars"
+    : > "$log"
+    note "$name leg: booting (timeout ${TIMEOUT_SEC}s, ${ACCEL[1]})"
+    qemu-system-x86_64 "${ACCEL[@]}" -smp 2 -m 2G \
+        -drive "if=pflash,format=raw,readonly=on,file=$OVMF_CODE" \
+        -drive "if=pflash,format=raw,file=$vars" \
+        -device ich9-ahci,id=ahci0 "$@" \
+        -vga none -device VGA,xres=1280,yres=720 \
+        -serial "file:$log" -display none -no-reboot -no-shutdown \
+        2>/dev/null &
+    QEMU_PID=$!
+    local i p all stripped="$RUN_DIR/$name.stripped"
+    for i in $(seq 1 "$TIMEOUT_SEC"); do
+        sleep 1
+        sed 's/\x1b\[[0-9;]*m//g' "$log" > "$stripped" 2>/dev/null || true
+        for p in "${FAIL_PAT[@]}"; do
+            if grep -qaF -- "$p" "$stripped"; then
+                err "$name leg: fail pattern '$p'"
+                tail -20 "$stripped" >&2
+                return 1
+            fi
+        done
+        all=1
+        for p in "${PASS[@]}"; do
+            grep -qaF -- "$p" "$stripped" || { all=0; break; }
+        done
+        if [ "$all" = 1 ]; then
+            kill "$QEMU_PID" 2>/dev/null || true
+            wait "$QEMU_PID" 2>/dev/null || true
+            QEMU_PID=""
+            note "$name leg: PASS at ${i}s"
+            printf 'ISO_BOOT_%s=PASS time_s=%d\n' "$(echo "$name" | tr a-z A-Z)" "$i"
+            return 0
+        fi
+        if ! kill -0 "$QEMU_PID" 2>/dev/null; then
+            err "$name leg: QEMU exited at ${i}s"
+            tail -20 "$stripped" >&2
+            return 1
+        fi
+    done
+    err "$name leg: timeout, did not see: ${PASS[*]}"
+    tail -20 "$stripped" >&2
+    return 1
+}
+
+rc=0
+if [ "$LEGS" = cd ] || [ "$LEGS" = both ]; then
+    PASS=("Boot complete in")
+    boot_leg cd -drive "id=cd0,file=$ISO,format=raw,if=none,media=cdrom,readonly=on" \
+        -device ide-cd,drive=cd0,bus=ahci0.0 || rc=1
+fi
+if [ "$LEGS" = disk ] || [ "$LEGS" = both ]; then
+    PASS=("Boot complete in" "A/B: mounted slot" 'C:\>')
+    boot_leg disk -drive "id=d0,file=$ISO,format=raw,if=none,snapshot=on" \
+        -device ide-hd,drive=d0,bus=ahci0.0 || rc=1
+fi
+exit "$rc"

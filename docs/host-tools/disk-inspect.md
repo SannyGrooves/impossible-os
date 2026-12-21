@@ -1,4 +1,4 @@
-<!-- docs: covers=todo/14-host-tools/TODO-06-disk-inspect.md sources=tools/bootimg/bootimg.py,tools/make-system-disk.c,tools/ixfs-mount reviewed=2026-11-23 order=6 -->
+<!-- docs: covers=todo/14-host-tools/TODO-06-disk-inspect.md sources=tools/bootimg/bootimg.py,tools/make-system-disk.c,tools/ixfs-mount reviewed=2026-12-21 order=6 -->
 # Disk Image Inspector (disk-inspect)
 
 ## What is it?
@@ -9,7 +9,7 @@
 
 **What exists today.**
 
-- `python3 tools/bootimg/bootimg.py inspect <image>` ([`tools/bootimg/bootimg.py`](../../tools/bootimg/bootimg.py)) reads raw, VHD, VHDX, VDI and ISO images and prints every GPT partition with its name, type GUID, detected filesystem, label, size and LBA range, plus signature and manifest status. `--json` gives the same data for scripts. It covers the roadmap's section 1 already.
+- `python3 tools/bootimg/bootimg.py inspect <image>` ([`tools/bootimg/bootimg.py`](../../tools/bootimg/bootimg.py)) reads raw, VHD, VHDX, VDI and ISO images and prints every GPT partition with its name, type GUID, detected filesystem, label, size and LBA range, plus signature and manifest status. `--json` gives the same data for scripts. It covers the roadmap's section 1 already. A hybrid from `make iso` (a GPT disk that is also an ISO 9660 volume) lists its GPT partitions followed by its El Torito entry; the El Torito platform is read from the catalog's validation entry, and a sector count below 2 is read as "to the end of the medium", as UEFI firmware reads it.
 - [`tools/make-system-disk.c`](../../tools/make-system-disk.c) writes the GPT and records the byte offset of each partition in `build/system-disk.img.info`, which scripts read rather than hard-coding offsets.
 - The host IXFS parser in [`tools/ixfs-mount/`](../../tools/ixfs-mount/) reads the superblock, inodes, extents and directories. Its inode layout is out of date (see [IXFS Mount](ixfs-mount.md)), so it cannot yet be the base for inode inspection.
 

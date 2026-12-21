@@ -529,7 +529,7 @@ GENERATED_HDRS := include/build_info.h include/kernel/os_logo.h src/kernel/bsod_
 # Targets
 # ============================================================================
 
-.PHONY: all _increment_build uki boot boot-icon boot-font kernel host-tools sysroot userland uefi-boot sign-efi system-disk test-disks run run-only run-test run-debug run-unit-tests run-boot-tests run-log run-usb-ci run-nvme run-nvme-ci clean assets validate-assets sysroot-dirs sysroot-fonts sysroot-wallpapers sysroot-cursors sysroot-icons test-mm test-fs test-ob test-security test-ipc test-sched test-boot test-abi test-storage test-exec test-nls test-knf test-except test-quota test-x86 test-desktop test-ex test-visual test-wcag update-ui-refs boot-info-abi test-boot-info-abi test-tooling test-ai-system todo-graph todo-graph-ready todo-graph-blocked todo-graph-render-mermaid todo-graph-mcp lsp-mcp lsp-mcp-selftest
+.PHONY: all _increment_build iso uki boot boot-icon boot-font kernel host-tools sysroot userland uefi-boot sign-efi system-disk test-disks run run-only run-test run-debug run-unit-tests run-boot-tests run-log run-usb-ci run-nvme run-nvme-ci clean assets validate-assets sysroot-dirs sysroot-fonts sysroot-wallpapers sysroot-cursors sysroot-icons test-mm test-fs test-ob test-security test-ipc test-sched test-boot test-abi test-storage test-exec test-nls test-knf test-except test-quota test-x86 test-desktop test-ex test-visual test-wcag update-ui-refs boot-info-abi test-boot-info-abi test-tooling test-ai-system todo-graph todo-graph-ready todo-graph-blocked todo-graph-render-mermaid todo-graph-mcp lsp-mcp lsp-mcp-selftest
 
 ## all: Build everything (kernel + userland + system disk + boot_info ABI manifest)
 # check-abi is deliberately NOT listed here: $(ABI_STAMP) now gates every object
@@ -1498,6 +1498,12 @@ $(SYSTEM_DISK): $(KERNEL_BIN) $(UEFI_EFI) $(SIGN_STAMP) \
 	. $@.new.info && mcopy -i $@.new@@$$RECOVERY_OFFSET $(KERNEL_BIN) ::kernel.bak
 	$(BOOT_LOCKED) sh -c 'mv -f "$$1.new.info" "$$1.info" && mv -f "$$1.new" "$$1"' _ $@
 	@echo "[DISK] $@ created ($(SYSTEM_DISK_SIZE) GPT: EFI + BlackBox + ABMeta + Slot A + Slot B + Recovery)"
+
+## iso: Hybrid ISO from the system disk (build/impossible-os.iso): the same
+##   file boots as a UEFI CD (El Torito) and, written to USB, as the GPT disk.
+##   Prefer `bash scripts/build.sh iso`; this target exists for TODO tooling.
+iso: all
+	@bash scripts/make-iso.sh --no-build
 
 ## run: Build, then launch QEMU booting from system disk (UEFI via OVMF)
 run: all
