@@ -145,7 +145,8 @@ echo -e "  ${DIM}wrote a non-ELF /boot/kernel.exe on $MALFORMED_DISK${NC}"
 ALLOCFAIL_DISK="$BUILD/smoke-history.allocfail.img"
 cp "$CLEAN_DISK" "$ALLOCFAIL_DISK"
 ALLOC_CONF="$BUILD/smoke-history.allocfail.conf"
-if ! mcopy -o -i "$ALLOCFAIL_DISK@@1M" ::EFI/ImpossibleOS/boot.conf "$ALLOC_CONF" 2>&1; then
+# -n: the file is kept in build/ between runs, and without it mcopy asks on /dev/tty before replacing it.
+if ! mcopy -n -o -i "$ALLOCFAIL_DISK@@1M" ::EFI/ImpossibleOS/boot.conf "$ALLOC_CONF" 2>&1; then
     echo -e "${RED}  FAIL: mcopy could not read boot.conf from $ALLOCFAIL_DISK${NC}"
     exit 1
 fi

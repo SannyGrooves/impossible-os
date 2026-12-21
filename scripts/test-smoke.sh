@@ -1236,7 +1236,12 @@ if [ "$CORRUPT_STORE" = "1" ] || [ "$VALID_STORE" = "1" ] || [ "$SHADOW_STORE" !
     fi
     DISK="$FIXTURE_DISK"
     IMAGE_MODIFIED=1
-    mmd -i "$FIXTURE_DISK@@$EFI_OFFSET" ::EFI/ImpossibleOS 2>/dev/null || true
+    # mtools asks on /dev/tty, not stdin, when a name is taken: -D s here, and -n on every copy out to a
+    # file of this machine that an earlier leg left (-o covers only names inside the image).
+    # -D s: skip the folder when the image already has it. Without it mmd asks what to do on /dev/tty,
+    # not stdin, so a run with a terminal (WSL from a console) waits there for ever, unseen behind the
+    # 2>/dev/null, and uutils timeout does not stop it; CI has no terminal and never saw it.
+    mmd -D s -i "$FIXTURE_DISK@@$EFI_OFFSET" ::EFI/ImpossibleOS 2>/dev/null || true
     if [ -n "$PREVIOUS_COUNTERS" ]; then
         if ! mcopy -s -o -i "$FIXTURE_DISK@@$EFI_OFFSET" "$PREVIOUS_COUNTERS/counters" ::EFI/ImpossibleOS/; then
             echo -e "${RED}SMOKE TEST FAILED: could not carry the try counters onto the fixture disk${NC}"
@@ -1309,7 +1314,7 @@ if [ -n "$FORCE_MODE" ] || [ "$ERROR_SCREEN" = "1" ] || [ "$EBS_FAIL" = "1" ] ||
         echo -e "${RED}SMOKE TEST FAILED: ${AP_INJECT%%=*} and SMOKE_DEGRADE both own cmdline=${NC}"; exit 1
     fi
     CONF_FIXTURE="$BUILD/boot.conf.fixture"
-    if ! mcopy -i "$DISK@@$EFI_OFFSET" -o ::EFI/ImpossibleOS/boot.conf \
+    if ! mcopy -n -i "$DISK@@$EFI_OFFSET" -o ::EFI/ImpossibleOS/boot.conf \
                "$CONF_FIXTURE" 2>/dev/null; then
         echo -e "${RED}SMOKE TEST FAILED: no boot.conf on the ESP to patch${NC}"
         exit 1
@@ -1410,7 +1415,7 @@ if [ -n "$UKI_MODE" ]; then
     rm -rf "$UKI_FIX_DIR"; mkdir -p "$UKI_FIX_DIR/payloads"
     # The .cmdline is this image's own boot.conf, so the leg boots the same
     # configuration as every other leg; the override leg appends its token.
-    if ! mcopy -i "$DISK@@$EFI_OFFSET" -o ::EFI/ImpossibleOS/boot.conf \
+    if ! mcopy -n -i "$DISK@@$EFI_OFFSET" -o ::EFI/ImpossibleOS/boot.conf \
                "$UKI_FIX_DIR/cmdline.txt" 2>/dev/null; then
         echo -e "${RED}SMOKE TEST FAILED: no boot.conf on the ESP to pack as .cmdline${NC}"
         exit 1
