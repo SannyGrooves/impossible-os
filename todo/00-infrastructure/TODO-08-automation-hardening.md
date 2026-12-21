@@ -1944,7 +1944,7 @@ Found while stamping [§77](#77-convergent-review-the-scope-shrinks-and-p3-no-lo
 > **Spawned-by:** TODO-12 section 6 (review)
 > **User impact:** a tmux server or git process that stops answering, or a slow supervisor, holds the heartbeat's tick, so the run is not checked, nudged or restarted until it answers.
 
-[TODO-12 §6](TODO-12-smart-mechanics.md#6-section-3s-closing-review) bounded every tmux query on the nudge path (`tmuxq`) and the delivery-time ownership check; its last performance pass found the rest of the tick still unbounded. A probe that times out is unknown, never a verdict, so a tick that cannot tell skips recovery rather than restarting a live run.
+[TODO-12 §6](TODO-12-smart-mechanics.md#6-spiral-detector-closing-review-passes) bounded every tmux query on the nudge path (`tmuxq`) and the delivery-time ownership check; its last performance pass found the rest of the tick still unbounded. A probe that times out is unknown, never a verdict, so a tick that cannot tell skips recovery rather than restarting a live run.
 
 - [ ] Every heartbeat liveness and ownership probe outside nudge delivery is bounded by the tick (`tmuxq`, bounded git); a timed-out probe is unknown, so that tick skips recovery
   - `has-session` and the restart path's ownership check call tmux and git unbounded today. A restart happens only after tmux confirms the session is absent.

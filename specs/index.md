@@ -71,19 +71,3 @@ External reference specifications for hardware, firmware, storage, and hyperviso
 | --------------------------------------------------------------------- | --------------------------------------- |
 | [APIC Architecture](hardware/interrupts/apic-architecture.md)        | Local APIC, I/O APIC, interrupt routing |
 
-## Hypervisors
-
-### Hyper-V
-
-| Document                                                                          | Topics                                    |
-| --------------------------------------------------------------------------------- | ----------------------------------------- |
-| [Advanced Enlightenments](hypervisors/hyper-v/advanced-enlightenments.md)         | CPUID leaves, MSRs, synthetic MSRs        |
-| [Guest Additions](hypervisors/hyper-v/guest-additions-integration.md)             | KVP, VSS, heartbeat, time sync            |
-| [HID Synthetic Input](hypervisors/hyper-v/hid-synthetic-input.md)                 | Synthetic keyboard/mouse, VMBus HID       |
-| [Page Table MMIO](hypervisors/hyper-v/page-table-mmio-safety.md)                  | Hypercall page, MMIO safety, EPT          |
-| [Power Management](hypervisors/hyper-v/power-management.md)                       | Synthetic shutdown, sleep, hibernate      |
-| [StorVSC](hypervisors/hyper-v/storvsc-synthetic-scsi.md)                          | Synthetic SCSI, StorVSC protocol          |
-| [Synthetic Network](hypervisors/hyper-v/synthetic-network-driver.md)              | NetVSC, RNDIS, VMBus network              |
-| [Synthetic Timer](hypervisors/hyper-v/synthetic-timer.md)                         | Reference TSC, synthetic timers           |
-| [Synthetic Video](hypervisors/hyper-v/synthetic-video-driver.md)                  | Synthetic framebuffer, EDID              |
-| [VMBus Core](hypervisors/hyper-v/vmbus-core-protocol.md)                          | VMBus protocol, channel offer, ring buffer |

@@ -21,7 +21,7 @@ This domain covers the path from firmware entry through kernel handoff and early
 
 ## Epics
 
-- [Gap Analysis](./GAP-ANALYSIS.md) -- 2026-04-16 full-domain audit adding the missing boot protocol, firmware inventory, measured boot, network boot, media pipeline, resume, entropy, alternate protocol, and certification lanes.
+- Gap Analysis (removed 2026-04-17 in `4bd64f000`; see git history) -- 2026-04-16 full-domain audit adding the missing boot protocol, firmware inventory, measured boot, network boot, media pipeline, resume, entropy, alternate protocol, and certification lanes.
 
 ## Active TODOs
 

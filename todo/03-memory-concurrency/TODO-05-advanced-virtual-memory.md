@@ -17,7 +17,7 @@ title: "TODO-05 -- Advanced Virtual Memory"
 - [`src/kernel/mm/vmm.c`](../../src/kernel/mm/vmm.c)
 - [`src/kernel/mm/pmm.c`](../../src/kernel/mm/pmm.c)
 - [`src/kernel/sched/task.c`](../../src/kernel/sched/task.c)
-- [`src/kernel/drivers/ahci.c`](../../src/kernel/drivers/ahci.c)
+- [`src/kernel/drivers/ahci.c`](../../src/kernel/drivers/ahci/ahci_core.c)
 - → XREF: `03-memory-concurrency/TODO-04-pager-reclaim-working-set.md §2,§3,§6,§5` -- pagefile ownership, reclaim, lazy mapped-file faults, and replacement policy are foundations for `madvise`, sections, and compressed-memory handoff
 - → XREF: `03-memory-concurrency/TODO-01-vmm-memory-protection.md §1` -- `mprotect` must exist before §1 COW fork (write-protection of shared pages)
 - → XREF: `03-memory-concurrency/TODO-01-vmm-memory-protection.md §3` -- demand paging (MEM_COMMIT); Section Objects (§5) build directly on top of it

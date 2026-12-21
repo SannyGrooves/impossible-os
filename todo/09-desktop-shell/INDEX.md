@@ -15,9 +15,9 @@ This domain covers the user-visible desktop shell: compositor policy, shell surf
 
 ## Likely Source Areas
 
-- [src/desktop](../src/desktop/)
-- [src/kernel/main](../src/kernel/main/)
-- [src/kernel/boot_splash.c](../src/kernel/boot_splash.c)
+- [src/desktop](../../src/desktop/)
+- [src/kernel/main](../../src/kernel/main/)
+- [src/kernel/boot_splash.c](../../src/kernel/boot_splash.c)
 
 ## Epics
 

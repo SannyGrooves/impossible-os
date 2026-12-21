@@ -15,9 +15,9 @@ This domain tracks networking inside the OS runtime: packet flow, protocol layer
 
 ## Likely Source Areas
 
-- [src/kernel/net](../src/kernel/net/)
-- [src/kernel/drivers/rtl8139.c](../src/kernel/drivers/rtl8139.c)
-- [include/kernel/net](../include/kernel/net/)
+- [src/kernel/net](../../src/kernel/net/)
+- [src/kernel/drivers/rtl8139.c](../../src/kernel/drivers/rtl8139.c)
+- [include/kernel/net](../../include/kernel/net/)
 
 ## Epics
 

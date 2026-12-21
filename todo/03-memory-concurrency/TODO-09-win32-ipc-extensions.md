@@ -17,7 +17,7 @@ title: "TODO-09 -- Win32 IPC Extensions & Async I/O"
 
 - [`src/kernel/ipc/pipe.c`](../../src/kernel/ipc/pipe.c), [`include/kernel/ipc/pipe.h`](../../include/kernel/ipc/pipe.h)
 - [`src/kernel/ipc/shmem.c`](../../src/kernel/ipc/shmem.c)
-- [`src/kernel/drivers/ahci.c`](../../src/kernel/drivers/ahci.c) -- DMA completion hook for §5 IOCP worker pool
+- [`src/kernel/drivers/ahci.c`](../../src/kernel/drivers/ahci/ahci_core.c) -- DMA completion hook for §5 IOCP worker pool
 - → XREF: `02-kernel-core/TODO-05-object-manager.md §3` -- Ob namespace (`\Device\NamedPipe\`, `\RPC Control\`) required for §1, §6, §7; named sync object lookup in §6 traverses the Ob directory tree
 - → XREF: `02-kernel-core/TODO-12-native-api-ssdt.md` -- all `Nt*` function stubs (`NtCreateNamedPipeFile`, `NtCreateIoCompletion`, `NtCreateEvent`, `NtCreatePort`, `NtAlpcSendWaitReceivePort`, `NtSubmitRing`) are registered as Native API dispatch entries here
 - → XREF: `03-memory-concurrency/TODO-08-advanced-sync.md §2` -- `FUTEX_WAIT`/`WAKE` underlies IOCP wait in §2 and ALPC blocking in §8

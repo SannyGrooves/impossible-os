@@ -10,7 +10,7 @@ everything you need to get started.
 ### Prerequisites
 
 - **Fully supported:** Ubuntu/Debian 24.04+ (native or WSL 2), GitHub Actions
-  `ubuntu-latest`, or the committed `.devcontainer` (Ubuntu base image)
+  `ubuntu-26.04`, or the committed `.devcontainer` (Ubuntu base image)
 - **Best-effort:** Fedora or Arch Linux (needs the LLVM-19 + OVMF shim from the
   Host Profiles doc below)
 - **Unsupported:** native Windows (use WSL 2) and macOS

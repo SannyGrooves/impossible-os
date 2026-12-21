@@ -104,7 +104,7 @@ bash scripts/build.sh run      # build, then boot in QEMU
 
 | Tier | Hosts |
 | --- | --- |
-| Fully supported | Ubuntu or Debian 24.04+, WSL2 with Ubuntu, GitHub Actions `ubuntu-latest`, the committed `.devcontainer` |
+| Fully supported | Ubuntu or Debian 24.04+, WSL2 with Ubuntu, GitHub Actions `ubuntu-26.04`, the committed `.devcontainer` |
 | Best effort | Fedora and Arch (need the LLVM-19 and OVMF shim described in the [host bootstrap contract](docs/infrastructure/development-tooling.md#host-bootstrap-contract)) |
 | Unsupported | Native Windows (use WSL2) and macOS |
 
@@ -121,6 +121,8 @@ bash scripts/build.sh run      # build, then boot in QEMU
 | `bash scripts/build.sh clean` | Full clean build |
 | `bash scripts/build.sh run` | Incremental build, then boot in QEMU |
 | `bash scripts/build.sh clean run` | Clean build, then boot in QEMU |
+| `bash scripts/build.sh iso` | Build, then write the hybrid UEFI ISO `build/impossible-os.iso` ([installer ISO](docs/services/installer-iso.md)) |
+| `bash scripts/iso-studio.sh` | Local web page (127.0.0.1) that customises an ISO profile: apps, theme, icons, defaults and settings |
 
 Always build through `scripts/build.sh`, never raw `make`. A good build ends with `=== BUILD OK ===` in `build/build.log`.
 

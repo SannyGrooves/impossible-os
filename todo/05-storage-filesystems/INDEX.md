@@ -15,9 +15,9 @@ This domain owns the storage stack after hardware controllers: block abstraction
 
 ## Likely Source Areas
 
-- [src/kernel/fs](../src/kernel/fs/)
-- [src/kernel/main/blkdev_adapters.c](../src/kernel/main/blkdev_adapters.c)
-- [include/kernel/fs](../include/kernel/fs/)
+- [src/kernel/fs](../../src/kernel/fs/)
+- [src/kernel/main/blkdev_adapters.c](../../src/kernel/main/blkdev_adapters.c)
+- [include/kernel/fs](../../include/kernel/fs/)
 
 ## Epics
 

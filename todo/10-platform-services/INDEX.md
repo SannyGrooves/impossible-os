@@ -13,9 +13,9 @@ This domain holds **shared platform services** that sit above kernel primitives 
 - One-off app features or UX work. Put that in [11 Apps](../11-apps/INDEX.md).
 ## Likely Source Areas
 
-- [src/kernel](../src/kernel/)
-- [src/desktop](../src/desktop/)
-- [user](../user/)
+- [src/kernel](../../src/kernel/)
+- [src/desktop](../../src/desktop/)
+- [user](../../user/)
 
 ## Epics
 

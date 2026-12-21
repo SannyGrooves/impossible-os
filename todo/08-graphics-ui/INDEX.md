@@ -16,9 +16,9 @@ This domain tracks the low-level and reusable visual building blocks used by the
 
 ## Likely Source Areas
 
-- [src/kernel/gfx](../src/kernel/gfx/)
-- [src/desktop/controls.c](../src/desktop/controls.c)
-- [resources](../resources/)
+- [src/kernel/gfx](../../src/kernel/gfx/)
+- [src/desktop/controls.c](../../src/desktop/controls.c)
+- [resources](../../resources/)
 
 ## Epics
 

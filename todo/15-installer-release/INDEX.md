@@ -15,10 +15,10 @@ This domain tracks how the OS is installed, packaged, delivered, and prepared fo
 
 ## Likely Source Areas
 
-- [installer](../installer/)
-- [scripts](../scripts/)
-- [resources](../resources/)
-- [build](../build/)
+- [installer](../../src/installer/)
+- [scripts](../../scripts/)
+- [resources](../../resources/)
+- [build](../../build/)
 
 ## Epics
 

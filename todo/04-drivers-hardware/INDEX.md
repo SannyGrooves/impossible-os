@@ -23,7 +23,7 @@ This domain covers hardware-facing work: bus discovery, interrupts, controller d
 
 ## Epics
 
-- [Gap Analysis](./GAP-ANALYSIS.md) -- 2026-04-16 full-domain audit adding missing PCI/PNP, firmware, storage-controller breadth, sensors, serial/debug I/O, camera/imaging, controllers, printing/scanning, docking/Thunderbolt, and certification lanes.
+- Gap Analysis (removed 2026-04-17 in `4bd64f000`; see git history) -- 2026-04-16 full-domain audit adding missing PCI/PNP, firmware, storage-controller breadth, sensors, serial/debug I/O, camera/imaging, controllers, printing/scanning, docking/Thunderbolt, and certification lanes.
 
 ## Active TODOs
 

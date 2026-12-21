@@ -14,7 +14,7 @@ title: "TODO-25 -- Driver Hardware Certification Matrix"
 ## Inputs
 
 - [INDEX.md](INDEX.md)
-- [GAP-ANALYSIS.md](GAP-ANALYSIS.md)
+- `GAP-ANALYSIS.md` (removed 2026-04-17 in `4bd64f000`)
 - -> XREF: `TODO-07-device-manager.md` -- diagnostics consumed during certification
 - -> XREF: `TODO-01-pci-pcie-pnp-resource-manager.md` -- device inventory and topology
 - -> XREF: `../01-boot-platform/TODO-28-boot-validation-certification-matrix.md` -- boot/platform certification companion

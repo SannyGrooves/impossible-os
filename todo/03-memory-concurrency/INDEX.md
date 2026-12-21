@@ -15,10 +15,10 @@ This domain tracks the execution and memory model of the OS: allocation, virtual
 
 ## Likely Source Areas
 
-- [src/kernel/mm](../src/kernel/mm/)
-- [src/kernel/sched](../src/kernel/sched/)
-- [src/kernel/ipc](../src/kernel/ipc/)
-- [src/kernel/smp](../src/kernel/smp/)
+- [src/kernel/mm](../../src/kernel/mm/)
+- [src/kernel/sched](../../src/kernel/sched/)
+- [src/kernel/ipc](../../src/kernel/ipc/)
+- [src/kernel/smp](../../src/kernel/smp/)
 
 ## Epics
 

@@ -21,7 +21,7 @@ This domain holds kernel work that is foundational but is not primarily memory m
 
 ## Epics
 
-- [Gap Analysis](./GAP-ANALYSIS.md) -- 2026-04-16 coverage audit identifying the remaining kernel-core feature lanes needed to complete the domain.
+- Gap Analysis (removed 2026-04-17 in `4bd64f000`; see git history) -- 2026-04-16 coverage audit identifying the remaining kernel-core feature lanes needed to complete the domain.
 
 ## Active TODOs
 

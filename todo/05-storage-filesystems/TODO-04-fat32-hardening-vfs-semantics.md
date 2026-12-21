@@ -408,7 +408,7 @@ Windows file system drivers support opportunistic locks that allow clients to ca
 > - **What shipped** -- `vfs_open` TRUNC dispatch + exact-slot handle cleanup; FAT32 SFN/dir/scache invalidation; 4 consumer retrofits; 3 IXFS tests + FAT32 TEST_SKIP.
 > - **How it runs** -- BSP-only at every `vfs_open`; smoke confirms 4 Phase-3 writers persist artifacts.
 > - **Downstream effects** -- Unblocks TODO-04 §8/§10/§11 + TODO-29 §2/§3 (6 deferred items); resolves the parked-prereq block on TODO-29 §2.
-> - **Canonical doc** -- [`include/kernel/fs/vfs.h`](../../include/kernel/fs/vfs.h) + [`include/kernel/fs/fat32/fat32_internal.h`](../../include/kernel/fs/fat32/fat32_internal.h) `fat32_file::sfn`.
+> - **Canonical doc** -- [`include/kernel/fs/vfs.h`](../../include/kernel/fs/vfs.h) + [`include/kernel/fs/fat32/fat32_internal.h`](../../src/kernel/fs/fat32/fat32_internal.h) `fat32_file::sfn`.
 > - **Scope boundary** -- §15 owns VFS TRUNC + FAT32 SFN/cache + 4 retrofits; FAT32 zero-cluster scache vs disk-direct read coherency tracked as in-section follow-up.
 
 > **Verified:** 2026-05-03 | this commit | 10/13 items + 3 follow-ups | build OK | tests 2743/2743 PASS | smoke PASS (KVM 2.51s)
