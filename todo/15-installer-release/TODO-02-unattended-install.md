@@ -316,9 +316,12 @@ The build-time path: a profile chosen on the build host is baked into the ISO, a
 - [x] **Exec of a full path**: `SYS_EXEC` resolves a name holding `\` or `:` through `vfs_resolve_path`, so setup can run `C:\Impossible\Setup\Apps\x.exe`; proved in the booted image by `test-iso-profile.sh`.
 - [x] **ISO Studio web page** (`bash scripts/iso-studio.sh`, 127.0.0.1 only): apps to install, GitHub search + release assets, theme editor, system icons, default browser and file types, power, audio + driver, package manager, registry and environment variables, build.
 - [x] **Two-boot test**: `test-iso-boot.sh --leg firstboot` (boot 1 applies and restarts, boot 2 reads the theme and does not rerun setup); `make-iso.sh --profile --boot-test` uses it.
-- [ ] **Run deferred formats once their hosts exist**: setup.exe hands `.msi` to msiexec, `.ps1` to the PowerShell host, `.bat`/`.cmd` to cmd.exe, MSIX to the deployment service.
+- [x] **Batch installers**: setup.exe runs a `.bat`/`.cmd` as `cmd.exe /c <file> <args>`; cmd.exe runs a batch file one command per line (built-ins, programs, associations, nested batch files; `@`, `rem`, `::`, `echo off`, `exit /b` handled) and gives `/c` its error level. Proved by `test-iso-profile.sh` (2026-12-21)
+  - Not yet: `set`, `if`, `goto`, `for`, `%1` arguments and `%VAR%` expansion; an installer script that uses them fails its line and is recorded as failed
+- [ ] **Run deferred formats once their hosts exist**: setup.exe hands `.msi` to msiexec, `.ps1` to the PowerShell host, MSIX to the deployment service.
   - Today they are kept on the disk and listed under `HKLM\SOFTWARE\Impossible\Setup\Items`; a later setup pass (`setup.exe /deferred`) retries them.
-- [ ] **Readers for the stored defaults**: the shell launches the default browser and file associations from `HKCR` + `UrlAssociations`, the audio service reads `HKLM\SYSTEM\Audio`, the power manager reads the plan and timeouts.
+- [x] **Default browser and file associations are read**: cmd.exe opens a URL by `HKCU\...\UrlAssociations\<scheme>\UserChoice` ProgId (else `HKCR\<scheme>`) and any other file by `HKCR\<.ext>` -> ProgID -> `shell\open\command`, when typed or given to `start` (`user/include/ureg.h`, NtQueryValueKey on the user allowlist). Proved by `test-iso-profile.sh` (2026-12-21); the desktop shell's double-click is owned by the shell's launch path
+- [ ] **Readers for the stored defaults**: the audio service reads `HKLM\SYSTEM\Audio`, the power manager reads the plan and timeouts, the package manager reads its default and sources.
   - Until each reader exists the studio labels the setting "stored"; flip its `COVERAGE` row in `iso_profile.py` when the reader ships.
 - [ ] **Windows installers in practice**: a PE installer runs today only if the PE loader takes it (512 KiB stage cap, `EXEC_KMALLOC_STAGE_MAX`); lift the cap and prove one NSIS and one Inno Setup installer silently end to end.
 

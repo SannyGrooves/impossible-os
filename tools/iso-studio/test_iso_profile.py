@@ -68,7 +68,10 @@ class SniffTests(ProfileCase):
         self.assertEqual(self.sniff("x", b"\x7fELF....")["action"], "run")
         self.assertEqual(self.sniff("y", b"EIF!....")["action"], "run")
         self.assertEqual(self.sniff("s.reg", b"REGEDIT4")["action"], "import")
-        for name in ("p.ps1", "m.msi", "b.bat", "c.cmd", "a.msix", "l.deb", "i.AppImage", "z.zip", "q.xyz"):
+        for name in ("b.bat", "c.CMD"):
+            info = self.sniff(name, b"echo x")
+            self.assertEqual((info["action"], info["kind"]), ("run", "batch script"), name)
+        for name in ("p.ps1", "m.msi", "a.msix", "l.deb", "i.AppImage", "z.zip", "q.xyz"):
             info = self.sniff(name, b"text")
             self.assertEqual(info["action"], "defer", name)
             self.assertTrue(info["reason"], name)
@@ -145,6 +148,7 @@ class CompileTests(ProfileCase):
             {"file": self.payload("payload/apps/tool.exe", b"\x7fELF" + b"\0" * 60), "label": "Tool", "args": "/q x"},
             {"file": self.payload("payload/apps/setup.exe", b"MZ Nullsoft"), "label": "NSIS", "args": None},
             {"file": self.payload("payload/apps/s.ps1", b"Write-Host"), "label": "Script", "args": None},
+            {"file": self.payload("payload/apps/i.bat", b"@echo off\r\nver\r\n"), "label": "Batch", "args": None},
             {"file": self.payload("payload/apps/v.reg", b'REGEDIT4\n[HKEY_LOCAL_MACHINE\\SOFTWARE\\V]\n"A"="1"\n'),
              "label": "Values", "args": None},
         ]
@@ -161,6 +165,7 @@ class CompileTests(ProfileCase):
         self.assertIn("run C:\\Impossible\\Setup\\Apps\\tool.exe|/q x|Tool", lines)
         self.assertIn("run C:\\Impossible\\Setup\\Apps\\setup.exe|/S|NSIS", lines)
         self.assertTrue(any(x.startswith("defer C:\\Impossible\\Setup\\Apps\\s.ps1|") for x in lines))
+        self.assertIn("run C:\\Impossible\\Setup\\Apps\\i.bat||Batch", lines)
         self.assertIn("reg HKLM|SOFTWARE\\V|A|sz|1", lines)
         self.assertIn("reg HKCU|Software\\Impossible\\Theme|AccentColor|dword|0xe81123", lines)
         self.assertIn("reg HKLM|SYSTEM\\Theme|Wallpaper|sz|C:\\Impossible\\Setup\\Theme\\wallpaper.jpg", lines)
@@ -176,7 +181,7 @@ class CompileTests(ProfileCase):
         for name in ("tool.exe", "setup.exe", "s.ps1", "v.reg"):
             self.assertTrue(os.path.isfile(os.path.join(self.out, "Impossible", "Setup", "Apps", name)))
         self.assertTrue(os.path.isfile(os.path.join(self.out, "Impossible", "Setup", "Theme", "wallpaper.jpg")))
-        self.assertEqual(len(report["apps"]), 4)
+        self.assertEqual(len(report["apps"]), 5)
 
     def test_no_reboot(self):
         p = prof.empty_profile()

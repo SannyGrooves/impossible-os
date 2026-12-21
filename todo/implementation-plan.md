@@ -3099,7 +3099,7 @@ The installer, the release pipeline, hosting and the status page run when there 
 | [ ]  | `D15 T02 §6` | Network Boot (PXE + TFTP Server)                           | none  |     6 |
 | [ ]  | `D15 T02 §7` | VM Provisioning Templates                                  | none  |     4 |
 | [ ]  | `D15 T02 §8` | Enterprise Deployment Guide                                | none  |     3 |
-| [ ]  | `D15 T02 §9` | Build-Time Install Profile (ISO Studio) + First-Boot Setup | none  |     9 |
+| [ ]  | `D15 T02 §9` | Build-Time Install Profile (ISO Studio) + First-Boot Setup | none  |    11 |
 | [ ]  | `D15 T03 §1` | Version Manifest API                                       | none  |     7 |
 | [ ]  | `D15 T03 §4` | IPKG Package Repository                                    | none  |     4 |
 | [ ]  | `D15 T03 §5` | Package Submission                                         | none  |     4 |

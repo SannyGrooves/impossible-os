@@ -18,7 +18,8 @@
 #             and restart (QEMU exits on the restart); boot 2 must reach
 #             C:\> without running setup again. Each line of
 #             FIRSTBOOT_EXPECT (newline separated) must appear in boot 1's
-#             log (done line) or boot 2's log (anything read at boot).
+#             log (a "[setup]" line, or any line written "1:<text>") or
+#             boot 2's log (anything else: what is read at boot).
 #
 # The disk leg boots a snapshot, so the ISO is never written.
 #
@@ -176,7 +177,11 @@ if [ "$LEGS" = firstboot ]; then
     EXPECT1=() EXPECT2=()
     while IFS= read -r line; do
         [ -n "$line" ] || continue
-        case "$line" in "[setup]"*) EXPECT1+=("$line") ;; *) EXPECT2+=("$line") ;; esac
+        case "$line" in
+            "[setup]"*) EXPECT1+=("$line") ;;
+            "1:"*) EXPECT1+=("${line#1:}") ;;
+            *) EXPECT2+=("$line") ;;
+        esac
     done <<< "${FIRSTBOOT_EXPECT:-}"
     PASS=("[setup] first-boot setup: applying" "[setup] done:" "${EXPECT1[@]}")
     WAIT_EXIT=1

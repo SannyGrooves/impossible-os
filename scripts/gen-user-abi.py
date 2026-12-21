@@ -2190,6 +2190,7 @@ SSDT_USER_ALLOWLIST = frozenset({
     'SSDT_NtOpenKey',
     'SSDT_NtSetValueKey',
     'SSDT_NtFlushKey',
+    'SSDT_NtQueryValueKey',              # cmd.exe: launch by file type and URL association
 })
 
 # Similarly: ntstatus.h is hundreds of codes; we export the subset a

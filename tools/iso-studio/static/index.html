@@ -213,10 +213,10 @@ apps() {
   <div class="card"><table><tr><th>App</th><th>Type</th><th>On first boot</th><th>Silent arguments</th><th></th></tr>
   ${rows || `<tr><td colspan="5" class="muted">No apps yet.</td></tr>`}</table></div>
   ${cov("Apps to install")}
-  <div class="note">What runs today: native programs (ELF, EIF and PE images the loader accepts, up to 512 KiB) and
-    .reg files. Windows installers are started and their result is recorded; an MSI, PowerShell script, batch file
-    or Linux package is kept on the disk and recorded as deferred under HKLM\\SOFTWARE\\Impossible\\Setup until
-    its host exists.</div>`;
+  <div class="note">What runs today: native programs (ELF, EIF and PE images the loader accepts, up to 512 KiB),
+    .reg files and batch files (.bat/.cmd, through cmd.exe /c: one command per line, no set/if/goto/for yet).
+    Windows installers are started and their result is recorded; an MSI, PowerShell script or Linux package is
+    kept on the disk and recorded as deferred under HKLM\\SOFTWARE\\Impossible\\Setup until its host exists.</div>`;
 },
 github() {
   return `<h2>GitHub apps</h2>

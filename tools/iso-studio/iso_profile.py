@@ -52,7 +52,7 @@ WALLPAPER_MODES = {"stretch", "fill", "fit", "center", "tile"}
 
 # What the OS reads today; anything else is stored for a future reader.
 COVERAGE = [
-    ("Apps to install", "first boot", "setup.exe runs each installer once; formats the OS cannot run yet are recorded as deferred"),
+    ("Apps to install", "first boot", "setup.exe runs each installer once (.bat/.cmd through cmd.exe /c); formats the OS cannot run yet are recorded as deferred"),
     ("GitHub apps", "first boot", "release assets are downloaded at build time and installed like imported apps"),
     ("Theme: mode, accent, transparency", "read at boot", "src/desktop/theme.c reads HKCU Personalize + Software\\Impossible\\Theme"),
     ("Theme: wallpaper", "read at boot", "src/desktop/desktop.c reads HKLM\\SYSTEM\\Theme Wallpaper/WallpaperMode"),
@@ -60,7 +60,7 @@ COVERAGE = [
     ("System environment variables", "read at boot", "env_init_defaults() overlays HKLM Session Manager\\Environment"),
     ("Power and sleep buttons", "read at boot", "the ACPI button dispatcher reads HKLM\\SYSTEM\\PowerControl"),
     ("Power plan and timeouts", "stored", "HKLM\\SYSTEM\\PowerControl; no power manager reads the plan yet"),
-    ("Default browser, file associations", "stored", "HKCR + UrlAssociations UserChoice; the shell does not launch by association yet"),
+    ("Default browser, file associations", "read when used", "cmd.exe opens a URL by UrlAssociations UserChoice and a file by HKCR\\<.ext> -> ProgID shell\\open\\command (`start`, or the name typed)"),
     ("Audio volume, output, driver", "stored", "HKLM\\SYSTEM\\Audio; no audio service reads it yet"),
     ("Package manager", "stored", "HKLM\\SOFTWARE\\Impossible\\PackageManager; no package manager ships yet"),
     ("User environment variables", "stored", "HKCU\\Environment; the environment is built from the system key today"),
@@ -165,7 +165,9 @@ def sniff_installer(path: str) -> dict:
     elif ext == ".ps1":
         kind, reason = "PowerShell script", "needs a PowerShell host (not built yet)"
     elif ext in (".bat", ".cmd"):
-        kind, reason = "batch script", "cmd.exe cannot run batch files yet"
+        # setup.exe runs it as `cmd.exe /c <file>`: one command per line, with
+        # cmd's built-ins, programs and associations; no set/if/goto/for yet.
+        kind, action = "batch script", "run"
     elif ext == ".reg":
         kind, action = "registry file", "import"
     elif ext in (".msix", ".appx", ".msixbundle", ".appxbundle"):

@@ -17,9 +17,9 @@
  *
  * ROOT is HKLM, HKCU, HKU or HKCR. A `reg` line sets one value through
  * NtCreateKey + NtSetValueKey. A `run` line starts one installer and waits for
- * it. A `defer` line is an installer this system cannot run yet (a PowerShell
- * script, an MSI package): it is recorded, never dropped, so a later host can
- * pick it up. `reboot` restarts once at the end, after anything was applied,
+ * it; a .bat or .cmd file runs as `cmd.exe /c <file> <args>`. A `defer` line
+ * is an installer this system cannot run yet (a PowerShell script, an MSI
+ * package): it is recorded, never dropped, so a later host can pick it up. `reboot` restarts once at the end, after anything was applied,
  * so settings read at boot (theme, environment, power buttons) take effect.
  *
  * Progress and results go to the console and to
@@ -36,6 +36,7 @@
 #include "stdio.h"
 #include "string.h"
 #include "stdlib.h"
+#include "ctype.h"
 #include "syscall.h"
 #include "ntsys.h"
 
@@ -45,7 +46,7 @@
 #define PLAN_MAX        65536
 #define LINE_FIELDS     6
 #define PATH_MAX_LEN    512
-#define ARGV_MAX        24
+#define ARGV_MAX        26      /* 24 for the installer, 2 for `cmd.exe /c` */
 
 #define REG_SZ          1
 #define REG_EXPAND_SZ   2
@@ -230,11 +231,11 @@ static int apply_reg(char *args)
 }
 
 /* Split the argument text at spaces (no quoting: the studio refuses quotes). */
-static int build_argv(char *image, char *args, char **argv)
+static int build_argv(char *image, char *args, char **argv, int max)
 {
     int n = 0;
     argv[n++] = image;
-    while (*args && n < ARGV_MAX - 1) {
+    while (*args && n < max - 1) {
         while (*args == ' ')
             *args++ = '\0';
         if (!*args)
@@ -247,12 +248,38 @@ static int build_argv(char *image, char *args, char **argv)
     return n;
 }
 
+/* 1 when `image` ends in .bat or .cmd (any case): cmd.exe runs it. */
+static int is_batch(const char *image)
+{
+    size_t n = strlen(image);
+    const char *e;
+
+    if (n < 4)
+        return 0;
+    e = image + n - 4;
+    return e[0] == '.' &&
+           ((tolower((unsigned char)e[1]) == 'b' && tolower((unsigned char)e[2]) == 'a' &&
+             tolower((unsigned char)e[3]) == 't') ||
+            (tolower((unsigned char)e[1]) == 'c' && tolower((unsigned char)e[2]) == 'm' &&
+             tolower((unsigned char)e[3]) == 'd'));
+}
+
 static int run_installer(char *image, char *args)
 {
+    static char cmd_image[] = "cmd.exe";
+    static char cmd_switch[] = "/c";
     char *argv[ARGV_MAX];
     long pid;
 
-    build_argv(image, args, argv);
+    if (is_batch(image)) {
+        /* A batch file runs as `cmd.exe /c <file> <args>`. */
+        build_argv(image, args, argv + 2, ARGV_MAX - 2);
+        argv[0] = cmd_image;
+        argv[1] = cmd_switch;
+        image = cmd_image;
+    } else {
+        build_argv(image, args, argv, ARGV_MAX);
+    }
     pid = sys_fork();
     if (pid < 0)
         return -1;

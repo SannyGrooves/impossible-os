@@ -77,7 +77,7 @@ The disk image carries the whole system in its populated IXFS partition. The ISO
 
 | Tab | What it sets |
 | --- | --- |
-| Apps to install | Imported installers. `.exe` files are checked for NSIS, Inno Setup, InstallShield and WiX and given their silent switches (editable); ELF and EIF programs run; `.reg` files are imported as registry values; `.msi`, `.ps1`, `.bat`/`.cmd`, MSIX and Linux packages are copied and recorded as deferred |
+| Apps to install | Imported installers. `.exe` files are checked for NSIS, Inno Setup, InstallShield and WiX and given their silent switches (editable); ELF and EIF programs run; `.reg` files are imported as registry values; `.bat`/`.cmd` files run through `cmd.exe /c`; `.msi`, `.ps1`, MSIX and Linux packages are copied and recorded as deferred |
 | GitHub apps | A search bar over GitHub repositories (`GITHUB_TOKEN` raises the rate limit), a repository's releases and their assets; "Add to ISO" downloads the asset into the profile |
 | Theme editor | Dark or light, accent colour, transparency, wallpaper and fit, with a preview |
 | System icons | Replace any system icon with a PNG; it is scaled to every size and packed into `C:\Impossible\Icons\icons.ires` |
@@ -87,7 +87,7 @@ The disk image carries the whole system in its populated IXFS partition. The ISO
 
 How it gets there: `tools/iso-studio/iso_profile.py` compiles the profile into an overlay (`C:\Impossible\Setup\setup.ini`, the installers under `Setup\Apps`, the wallpaper and icon pack), `make-iso.sh` lays it over a copy of the sysroot and refills both A/B system slots of a copy of the disk image, and the hybrid ISO is made from that. On the installed system's first boot `cmd.exe` starts `setup.exe /firstboot`, which writes every setting to the registry, runs each installer silently and waits for it, records the result of every item under `HKLM\SOFTWARE\Impossible\Setup`, and restarts once so settings read at boot take effect. It never runs twice.
 
-What takes effect today: apps that the OS can run, the theme, wallpaper, icons, system environment variables and the power and sleep buttons. The default browser, file associations, audio settings, the audio driver choice, the package manager and the power plan are stored in the registry where Windows keeps them, and take effect when the shell, audio service and power manager read them; the page marks each one "stored". A Windows installer runs only if the PE loader accepts it, up to 512 KiB today.
+What takes effect today: apps that the OS can run (batch files included), the theme, wallpaper, icons, system environment variables, the power and sleep buttons, the default browser and file associations. `cmd.exe` opens a URL with the program its scheme's `UrlAssociations\<scheme>\UserChoice` ProgID names and any other file with `HKCR\<.ext>` -> ProgID -> `shell\open\command`, when the name is typed or given to `start`. Audio settings, the audio driver choice, the package manager and the power plan are stored in the registry where Windows keeps them, and take effect when the audio service, package manager and power manager read them; the page marks each one "stored". A Windows installer runs only if the PE loader accepts it, up to 512 KiB today.
 
 `bash scripts/test-iso-profile.sh` builds a fixture profile, boots the ISO twice in QEMU and checks that setup ran the program, deferred the script, restarted, and that the second boot has the profile's theme and does not run setup again.
 
