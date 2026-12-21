@@ -187,12 +187,26 @@ The devcontainer (`.devcontainer/`, Ubuntu 24.04) runs `scripts/setup.sh` on cre
 
 ---
 
-## 8. Gaps for this fork and this cloud environment
+## 8. Install status in the Claude Code cloud environment
 
-Checked in the Claude Code cloud container on 2026-12-21:
+Installed and checked on 2026-12-21 (`bash scripts/setup.sh --verify` exits 0, every required and optional tool reports OK):
 
-| Item | State here | What to do |
+| Item | State | Notes |
 |---|---|---|
+| Toolchain: clang-19, lld, llvm tools, nasm, gawk, QEMU, OVMF, mtools, dosfstools, pytest | Installed by `scripts/setup.sh` | `gawk` was missing from `scripts/setup-deps.sh`'s package lists even though `setup.sh` requires it; it is now in all three distro lists. |
+| clangd-19, clang-tidy-19, ccache, bear | Installed (apt) | For `lsp-bridge` and `scripts/static-analysis.sh`. |
+| bash-language-server, asm-lsp, pyright, pwsh + PowerShellEditorServices | Installed | npm, `cargo install asm-lsp`, the Microsoft apt repo, and the PSES zip from GitHub releases (the PowerShell Gallery is blocked here). |
+| Python `mcp` SDK | Installed | Needed by the `todo-graph` MCP server. |
+| Codex CLI | Installed (`codex-cli 0.179.0`) | Not signed in. Run `codex login` and set `model = "gpt-6.3-astra"` in `~/.codex/config.toml`; the API host may also need allowing in the environment's network settings. |
+| Git hooks | Installed (`bash scripts/install-hooks.sh`) | Pre-push build/test step left off (the default). |
+| Build and tests | `bash scripts/build.sh`: `=== BUILD OK ===`; `TIMEOUT=500 bash scripts/test.sh QUIET=1`: 98,105 kernel + 17 user-mode tests passed | No `/dev/kvm` here, so tests run on TCG and need `TIMEOUT` above the 60 s default. |
+| `superpowers` plugin | Available at user level | Keep it installed wherever you work. |
+| Heliograph, Cadence, watcher, on-call runners | Not available | Ignore; they serve the upstream operator's multi-repo setup. |
+| Sibling repos (SDK, Brand, Fonts, apps) | Not reachable from this fork | Sections that import them stay parked unless you fork those too. |
+
+Cloud containers are temporary, so these installs disappear with the session. To keep them, put `bash scripts/setup.sh` and the extra installs above in the environment's setup script.
+
+---|---|---|
 | clang-19, QEMU, OVMF | Not installed (`nasm`, `gh`, `node`, `ruff` are). | Add `bash scripts/setup.sh` to the cloud environment's setup script, or work in the devcontainer locally. |
 | Codex CLI and `~/.codex/config.toml` | Not installed. | Install Codex and pin `gpt-6.3-astra`, or record in `todo/answers.md` that this fork runs without the Codex gates. Without it, `review-todo-section` cannot produce stamp receipts. |
 | `superpowers` plugin | Available in this session at user level. | Keep it installed wherever you work. |

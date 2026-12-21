@@ -87,6 +87,7 @@ case "$DISTRO" in
             "parted:parted"
             "cppcheck:cppcheck"
             "jq:jq"
+            "gawk:gawk"
         )
         INSTALL_CMD="sudo apt-get install -y"
         UPDATE_CMD="sudo apt-get update"
@@ -112,6 +113,7 @@ case "$DISTRO" in
             "parted:parted"
             "cppcheck:cppcheck"
             "jq:jq"
+            "gawk:gawk"
         )
         INSTALL_CMD="sudo dnf install -y"
         UPDATE_CMD="true"
@@ -137,6 +139,7 @@ case "$DISTRO" in
             "parted:parted"
             "cppcheck:cppcheck"
             "jq:jq"
+            "gawk:gawk"
         )
         INSTALL_CMD="sudo pacman -S --noconfirm --needed"
         UPDATE_CMD="true"
