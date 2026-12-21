@@ -53,16 +53,17 @@ A machine booted from the release ISO with an `answer.ini` on the same media ins
 
 ## Implementation Order
 
-| Step | Section                                | 💎/⭐ | Dependency                                                              |
-| ---- | -------------------------------------- | ----- | ----------------------------------------------------------------------- |
-| 1    | Answer file format + INI parser        | ⭐    | `vfs_read`; `boot_info->cmdline`                                        |
-| 2    | Unattended install mode                | 💎    | §1; `D10T11` installer pipeline; `auth_create_user`                     |
-| 3    | `sysprep.exe` (generalize + SID clear) | 💎    | `auth_create_user` (`D09T06`); `csprng_fill` for SID                    |
-| 4    | OEM customization (`$OEM$` layout)     | ⭐    | §1 answer file; `ipkg_create.exe` (D12T06 §1)                           |
-| 5    | WIM / image capture (`imagex.exe`)     | 💎    | `vfs_readdir_entry` full tree; `monocypher` SHA-1 for single-instancing |
-| 6    | Network boot (PXE + TFTP server)       | 💎    | §2 unattended; UDP sockets; DHCP proxy                                  |
-| 7    | VM provisioning templates              | ⭐    | §2 unattended; release ISO (TODO-01 §4)                                 |
-| 8    | Enterprise deployment guide            | ⭐    | §1–§7 all done                                                          |
+| Step | Section                                                    | 💎/⭐ | Dependency                                                              |
+| ---- | ---------------------------------------------------------- | ----- | ----------------------------------------------------------------------- |
+| 1    | Answer file format + INI parser                            | ⭐    | `vfs_read`; `boot_info->cmdline`                                        |
+| 2    | Unattended install mode                                    | 💎    | §1; `D10T11` installer pipeline; `auth_create_user`                     |
+| 3    | `sysprep.exe` (generalize + SID clear)                     | 💎    | `auth_create_user` (`D09T06`); `csprng_fill` for SID                    |
+| 4    | OEM customization (`$OEM$` layout)                         | ⭐    | §1 answer file; `ipkg_create.exe` (D12T06 §1)                           |
+| 5    | WIM / image capture (`imagex.exe`)                         | 💎    | `vfs_readdir_entry` full tree; `monocypher` SHA-1 for single-instancing |
+| 6    | Network boot (PXE + TFTP server)                           | 💎    | §2 unattended; UDP sockets; DHCP proxy                                  |
+| 7    | VM provisioning templates                                  | ⭐    | §2 unattended; release ISO (TODO-01 §4)                                 |
+| 8    | Enterprise deployment guide                                | ⭐    | §1–§7 all done                                                          |
+| 9    | Build-time install profile (ISO Studio) + first-boot setup | ⭐    | `D10T11` §1 hybrid ISO; registry SSDT                                   |
 
 ---
 
@@ -298,6 +299,28 @@ A machine booted from the release ISO with an `answer.ini` on the same media ins
   - **§8 Hyper-V cluster example**: PowerShell script for 20-node Hyper-V deployment; WDS alternative discussion
 - [ ] **Answer file template**: `docs/guides/answer-template.ini` -- fully commented template with all keys and their defaults; linked from README
 - [ ] **Troubleshooting table**: common errors (disk index out of range, hash mismatch, driver load failure, TFTP timeout) with resolution steps
+
+---
+
+## 9. Build-Time Install Profile (ISO Studio) + First-Boot Setup
+
+**Source:** `tools/iso-studio/` (`iso_profile.py`, `studio.py`, `static/index.html`), `scripts/iso-studio.sh`, `scripts/make-iso.sh --profile`, `user/setup.c`, `scripts/test-iso-profile.sh`
+
+The build-time path: a profile chosen on the build host is baked into the ISO, and the installed system applies it on its first boot. It does not re-cover §4: the `$OEM$` media layout read by the installer at install time stays there, and §1's answer file stays the install-time format. `todo/answers.md` Q180 records the design.
+
+- [x] **Profile compiler** (`iso_profile.py`): profile.json + payload compile to an overlay laid on the sysroot before `mkfs-ixfs` fills both A/B slots.
+  - Writes `C:\Impossible\Setup\setup.ini` (plan: `version 1`, `reg`, `run`, `defer`, `reboot`), copies installers to `Setup\Apps`, packs replaced icons into `Icons\icons.ires` with `irespack`.
+  - Refuses a payload path outside the profile, a missing file, quotes in arguments, a bad colour, a non-ASCII plan and a plan of 64 KiB or more; 13 host tests (`test_iso_profile.py`).
+- [x] **Installer import**: `.exe` sniffed for NSIS, Inno Setup, InstallShield and WiX silent switches; ELF and EIF run; `.reg` imported as registry values; `.msi`, `.ps1`, `.bat`, MSIX and Linux packages kept and recorded as deferred.
+- [x] **`setup.exe /firstboot`**: run by `cmd.exe` at start; applies the plan once, records every item under `HKLM\SOFTWARE\Impossible\Setup`, marks `Done`, restarts when asked; silent when there is no plan or it already ran.
+- [x] **Exec of a full path**: `SYS_EXEC` resolves a name holding `\` or `:` through `vfs_resolve_path`, so setup can run `C:\Impossible\Setup\Apps\x.exe`; proved in the booted image by `test-iso-profile.sh`.
+- [x] **ISO Studio web page** (`bash scripts/iso-studio.sh`, 127.0.0.1 only): apps to install, GitHub search + release assets, theme editor, system icons, default browser and file types, power, audio + driver, package manager, registry and environment variables, build.
+- [x] **Two-boot test**: `test-iso-boot.sh --leg firstboot` (boot 1 applies and restarts, boot 2 reads the theme and does not rerun setup); `make-iso.sh --profile --boot-test` uses it.
+- [ ] **Run deferred formats once their hosts exist**: setup.exe hands `.msi` to msiexec, `.ps1` to the PowerShell host, `.bat`/`.cmd` to cmd.exe, MSIX to the deployment service.
+  - Today they are kept on the disk and listed under `HKLM\SOFTWARE\Impossible\Setup\Items`; a later setup pass (`setup.exe /deferred`) retries them.
+- [ ] **Readers for the stored defaults**: the shell launches the default browser and file associations from `HKCR` + `UrlAssociations`, the audio service reads `HKLM\SYSTEM\Audio`, the power manager reads the plan and timeouts.
+  - Until each reader exists the studio labels the setting "stored"; flip its `COVERAGE` row in `iso_profile.py` when the reader ships.
+- [ ] **Windows installers in practice**: a PE installer runs today only if the PE loader takes it (512 KiB stage cap, `EXEC_KMALLOC_STAGE_MAX`); lift the cap and prove one NSIS and one Inno Setup installer silently end to end.
 
 ---
 

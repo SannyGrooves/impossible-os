@@ -773,6 +773,16 @@ static void exec_free_vec(char **arr, uint32_t count)
     kfree(arr);
 }
 
+/* 1 when an exec image name is a path (it holds a drive colon or a backslash)
+ * rather than a bare file name in C:\. Reads a kernel copy, never user memory. */
+static int exec_name_is_path(const char *name)
+{
+    for (; *name; name++)
+        if (*name == '\\' || *name == ':')
+            return 1;
+    return 0;
+}
+
 /* A kernel copy of the user string at `uptr`, shorter than `max` bytes. *len
  * is its length. 0, or an EXEC_VEC_ code; the caller frees it with kfree. */
 static int exec_snapshot_str(const char *uptr, uint32_t max, char **out, uint32_t *out_len)
@@ -1006,6 +1016,18 @@ static uint64_t syscall_handler(struct interrupt_frame *frame)
         if (t && __atomic_load_n(&t->unveil_active, __ATOMIC_ACQUIRE)) {
             if (vfs_resolve_path("C:\\", filename, resolved, sizeof(resolved)) != 0 ||
                 unveil_check(t, resolved, UNVEIL_X) != STATUS_SUCCESS) {
+                kfree(filename);
+                exec_free_vec(kargv, kargc); exec_free_vec(kenvp, kenvc);
+                ret = -1; break;
+            }
+            file = vfs_open(resolved, VFS_O_READ);
+            opened = 1;
+        } else if (exec_name_is_path(filename)) {
+            /* A path (C:\Impossible\Setup\Apps\x.exe, or a relative one with
+             * a separator) is resolved against C:\ and opened through the VFS,
+             * the same canonicalisation the unveil branch above applies. A bare
+             * name still takes the root lookup below, unchanged. */
+            if (vfs_resolve_path("C:\\", filename, resolved, sizeof(resolved)) != 0) {
                 kfree(filename);
                 exec_free_vec(kargv, kargc); exec_free_vec(kenvp, kenvc);
                 ret = -1; break;

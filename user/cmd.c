@@ -499,6 +499,14 @@ int main(void)
     printf("(c) Rizonesoft. All rights reserved.\n");
     printf("\n");
 
+    /* First-boot setup: setup.exe applies an ISO profile's settings and
+     * installs its apps once (user/setup.c). With no plan, or the plan
+     * already applied, it returns at once and prints nothing. */
+    {
+        char *setup_argv[] = { "setup.exe", "/firstboot", (char *)0 };
+        (void)run_external("setup.exe", setup_argv);
+    }
+
     for (;;) {
         printf(PROMPT);
 

@@ -1,4 +1,4 @@
-<!-- docs: covers=todo/10-platform-services/TODO-11-installer-iso.md sources=scripts/make-iso.sh,scripts/test-iso-boot.sh,tools/hybrid-iso/hybrid_iso.py,scripts/release/build-image.sh,scripts/release/build-iso.sh,scripts/release/boot-test-iso.sh,scripts/release/verify-esp.sh,include/kernel/fs/gpt.h,src/kernel/fs/gpt.c,include/kernel/fs/fat32.h,include/kernel/fs/ixfs.h,include/kernel/drivers/blkdev.h,include/kernel/uefi_runtime.h,src/installer reviewed=2026-12-21 order=11 -->
+<!-- docs: covers=todo/10-platform-services/TODO-11-installer-iso.md sources=scripts/make-iso.sh,scripts/iso-studio.sh,scripts/test-iso-profile.sh,tools/iso-studio/iso_profile.py,tools/iso-studio/studio.py,tools/iso-studio/static/index.html,user/setup.c,scripts/test-iso-boot.sh,tools/hybrid-iso/hybrid_iso.py,scripts/release/build-image.sh,scripts/release/build-iso.sh,scripts/release/boot-test-iso.sh,scripts/release/verify-esp.sh,include/kernel/fs/gpt.h,src/kernel/fs/gpt.c,include/kernel/fs/fat32.h,include/kernel/fs/ixfs.h,include/kernel/drivers/blkdev.h,include/kernel/uefi_runtime.h,src/installer reviewed=2026-12-21 order=11 -->
 # Installer and ISO Build
 
 ## What is it?
@@ -47,6 +47,7 @@ Both are reproducible: timestamps come from `SOURCE_DATE_EPOCH=0` and GUIDs from
 | `gpt_parse()`, `gpt_sync_backup()`, `guid_generate()`, `fat32_format()`, `ixfs_format()` | Shipped |
 | `uefi_get_variable()`, `uefi_set_variable()` | Shipped |
 | `scripts/make-iso.sh`, `bash scripts/build.sh iso`, `make iso`, `tools/hybrid-iso/hybrid_iso.py`, `scripts/test-iso-boot.sh` | Shipped |
+| `scripts/iso-studio.sh` (ISO Studio), `make-iso.sh --profile`, `setup.exe /firstboot`, `test-iso-boot.sh --leg firstboot`, `scripts/test-iso-profile.sh` | Shipped ([unattended roadmap](../../todo/15-installer-release/TODO-02-unattended-install.md#9-build-time-install-profile-iso-studio--first-boot-setup) section 9) |
 | `InstallerMode`, `installer.exe`, GPT creation, file copy engine, install manifest | Planned |
 
 ## How do I use it?
@@ -69,6 +70,26 @@ bash scripts/release/boot-test-iso.sh   # boot the ISO in QEMU, expect "Boot com
 ```
 
 The disk image carries the whole system in its populated IXFS partition. The ISO carries only the ESP image, so it boots the kernel but has no system partition and no installer yet.
+
+## ISO Studio: apps and settings baked into the ISO
+
+`bash scripts/iso-studio.sh` starts a local web page at http://127.0.0.1:8642/ (`--port`, `--profile DIR`; the default profile is `iso-profiles/default/`, which git ignores). It edits a profile, a `profile.json` plus a `payload/` folder, and its Build tab runs `make-iso.sh --profile` to write `build/impossible-os-custom.iso`. From a shell: `bash scripts/make-iso.sh --profile iso-profiles/default [--boot-test]`.
+
+| Tab | What it sets |
+| --- | --- |
+| Apps to install | Imported installers. `.exe` files are checked for NSIS, Inno Setup, InstallShield and WiX and given their silent switches (editable); ELF and EIF programs run; `.reg` files are imported as registry values; `.msi`, `.ps1`, `.bat`/`.cmd`, MSIX and Linux packages are copied and recorded as deferred |
+| GitHub apps | A search bar over GitHub repositories (`GITHUB_TOKEN` raises the rate limit), a repository's releases and their assets; "Add to ISO" downloads the asset into the profile |
+| Theme editor | Dark or light, accent colour, transparency, wallpaper and fit, with a preview |
+| System icons | Replace any system icon with a PNG; it is scaled to every size and packed into `C:\Impossible\Icons\icons.ires` |
+| Default apps | Default browser and the program for each file extension |
+| Power, Audio, Package manager | Power and sleep buttons, power plan and timeouts; volume, mute, output and audio driver; default package manager and sources |
+| Registry & variables | System and user environment variables and any registry value |
+
+How it gets there: `tools/iso-studio/iso_profile.py` compiles the profile into an overlay (`C:\Impossible\Setup\setup.ini`, the installers under `Setup\Apps`, the wallpaper and icon pack), `make-iso.sh` lays it over a copy of the sysroot and refills both A/B system slots of a copy of the disk image, and the hybrid ISO is made from that. On the installed system's first boot `cmd.exe` starts `setup.exe /firstboot`, which writes every setting to the registry, runs each installer silently and waits for it, records the result of every item under `HKLM\SOFTWARE\Impossible\Setup`, and restarts once so settings read at boot take effect. It never runs twice.
+
+What takes effect today: apps that the OS can run, the theme, wallpaper, icons, system environment variables and the power and sleep buttons. The default browser, file associations, audio settings, the audio driver choice, the package manager and the power plan are stored in the registry where Windows keeps them, and take effect when the shell, audio service and power manager read them; the page marks each one "stored". A Windows installer runs only if the PE loader accepts it, up to 512 KiB today.
+
+`bash scripts/test-iso-profile.sh` builds a fixture profile, boots the ISO twice in QEMU and checks that setup ran the program, deferred the script, restarted, and that the second boot has the profile's theme and does not run setup again.
 
 ## What is not implemented yet?
 

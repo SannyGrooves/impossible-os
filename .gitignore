@@ -135,3 +135,6 @@ scripts/site/a11y/node_modules/
 scripts/overnight/replay/mechanics/*.last.json
 .conclave/mechanics.json.lock
 .conclave/replay-*.lock
+
+# ISO Studio profiles (local, may hold installers)
+/iso-profiles/

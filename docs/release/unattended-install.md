@@ -1,4 +1,4 @@
-<!-- docs: covers=todo/15-installer-release/TODO-02-unattended-install.md sources=src/installer/.gitkeep,scripts/release/build-iso.sh,scripts/machines/run-qemu-kvm.sh,scripts/machines/run-vbox.sh,include/kernel/boot_info.h reviewed=2026-09-29 order=4 -->
+<!-- docs: covers=todo/15-installer-release/TODO-02-unattended-install.md sources=src/installer/.gitkeep,tools/iso-studio/iso_profile.py,tools/iso-studio/studio.py,user/setup.c,scripts/test-iso-profile.sh,scripts/release/build-iso.sh,scripts/machines/run-qemu-kvm.sh,scripts/machines/run-vbox.sh,include/kernel/boot_info.h reviewed=2026-12-21 order=4 -->
 # Unattended Installation and Deployment
 
 ## What is it?
@@ -8,6 +8,8 @@ This roadmap plans hands-off installation for fleets and virtual machines: an `a
 ## How does it work?
 
 **Today.** There is no installer to automate. `src/installer/` holds only a placeholder, and the release ISO built by [`build-iso.sh`](../../scripts/release/build-iso.sh) carries the boot partition only, so it boots the kernel but installs nothing (see [Installer and ISO Build](../services/installer-iso.md)). Developers start virtual machines with the launchers in `scripts/machines/`, such as [`run-qemu-kvm.sh`](../../scripts/machines/run-qemu-kvm.sh) and [`run-vbox.sh`](../../scripts/machines/run-vbox.sh), which boot a prebuilt disk image rather than provisioning a fresh install. The boot handoff already has a `cmdline` field in [`boot_info.h`](../../include/kernel/boot_info.h), which section 1 plans to use for an `answer=<path>` token.
+
+**Shipped: build-time profiles (section 9).** [ISO Studio](../services/installer-iso.md#iso-studio-apps-and-settings-baked-into-the-iso) bakes chosen apps and settings into the ISO, and `setup.exe /firstboot` applies them silently on the installed system's first boot, then restarts. It is the build-host counterpart of the answer file and the `$OEM$` folder below, which are read at install time.
 
 **Planned design.**
 
@@ -32,6 +34,7 @@ flowchart LR
 | --- | --- |
 | `boot_info->cmdline` | Shipped (boot handoff) |
 | Developer VM launchers in `scripts/machines/` | Shipped (not provisioning) |
+| `scripts/iso-studio.sh`, `make-iso.sh --profile`, `setup.exe /firstboot`, `C:\Impossible\Setup\setup.ini` | Shipped in section 9 |
 | `answer_parse()` and `answer.ini` | Planned in section 1 |
 | Unattended installer mode, `setup.log` | Planned in section 2 |
 | `sysprep.exe` | Planned in section 3 |
@@ -42,7 +45,7 @@ flowchart LR
 
 ## How do I use it?
 
-Nothing in this roadmap can be used yet. To boot the current image in a virtual machine, follow [Boot Artifacts: Build, Verify, Write](boot-artifacts.md) or the launcher table in the [Machine Launcher and Debug Profile Matrix](../infrastructure/machine-matrix.md).
+Build-time profiles work today: `bash scripts/iso-studio.sh`, then see [ISO Studio](../services/installer-iso.md#iso-studio-apps-and-settings-baked-into-the-iso). The rest of this roadmap cannot be used yet. To boot the current image in a virtual machine, follow [Boot Artifacts: Build, Verify, Write](boot-artifacts.md) or the launcher table in the [Machine Launcher and Debug Profile Matrix](../infrastructure/machine-matrix.md).
 
 ## Who owns what?
 
@@ -58,6 +61,7 @@ The installer pipeline itself (disk selection, partitioning, formatting, file co
 - [Network Boot (PXE and TFTP Server)](../../todo/15-installer-release/TODO-02-unattended-install.md#6-network-boot-pxe--tftp-server)
 - [VM Provisioning Templates](../../todo/15-installer-release/TODO-02-unattended-install.md#7-vm-provisioning-templates)
 - [Enterprise Deployment Guide](../../todo/15-installer-release/TODO-02-unattended-install.md#8-enterprise-deployment-guide)
+- The rest of [Build-Time Install Profile](../../todo/15-installer-release/TODO-02-unattended-install.md#9-build-time-install-profile-iso-studio--first-boot-setup): running .msi, .ps1 and batch installers once their hosts exist, readers for the stored defaults, and real Windows installers past the 512 KiB loader stage
 
 ## How does it compare with Windows 11 and Linux?
 

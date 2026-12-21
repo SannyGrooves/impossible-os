@@ -614,6 +614,10 @@
 #define SSDT_NtSetTimer                  0x0080
 #define SSDT_NtQueryTimer                0x0082
 #define SSDT_NtRemoveIoCompletion        0x008A
+#define SSDT_NtCreateKey                 0x0090
+#define SSDT_NtOpenKey                   0x0092
+#define SSDT_NtSetValueKey               0x0096
+#define SSDT_NtFlushKey                  0x009C
 #define SSDT_NtQuerySystemInformation    0x00D0
 #define SSDT_NtQueryDirectoryObject      0x0122
 #define SSDT_NtPledge                    0x03DB
