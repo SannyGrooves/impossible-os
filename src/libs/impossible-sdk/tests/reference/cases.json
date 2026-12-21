@@ -1,0 +1,3746 @@
+{
+  "scale": 1,
+  "accents": {
+    "Accent": "FFA94DC1",
+    "AccentLight1": "FFB763CB",
+    "AccentLight2": "FFDB9EE5",
+    "AccentLight3": "FFF0C0F4",
+    "AccentDark1": "FF8E3AA7",
+    "AccentDark2": "FF692782",
+    "AccentDark3": "FF400E59"
+  },
+  "installed_fonts": [
+    "agency fb",
+    "algerian",
+    "arial",
+    "arial black",
+    "arial narrow",
+    "arial rounded mt bold",
+    "bahnschrift",
+    "barlow",
+    "barlow black",
+    "barlow condensed",
+    "barlow condensed black",
+    "barlow condensed extrabold",
+    "barlow condensed extralight",
+    "barlow condensed light",
+    "barlow condensed medium",
+    "barlow condensed semibold",
+    "barlow condensed thin",
+    "barlow extrabold",
+    "barlow extralight",
+    "barlow light",
+    "barlow medium",
+    "barlow semibold",
+    "barlow thin",
+    "baskerville old face",
+    "bauhaus 93",
+    "bell mt",
+    "berlin sans fb",
+    "berlin sans fb demi",
+    "bernard mt condensed",
+    "blackadder itc",
+    "bodoni bd bt",
+    "bodoni bk bt",
+    "bodoni mt",
+    "bodoni mt black",
+    "bodoni mt condensed",
+    "bodoni mt poster compressed",
+    "book antiqua",
+    "bookman old style",
+    "bookshelf symbol 7",
+    "bradley hand itc",
+    "britannic bold",
+    "broadway",
+    "brush script mt",
+    "calibri",
+    "calibri light",
+    "californian fb",
+    "calisto mt",
+    "cambria",
+    "cambria math",
+    "candara",
+    "candara light",
+    "cascadia code",
+    "cascadia mono",
+    "castellar",
+    "centaur",
+    "century",
+    "century gothic",
+    "century schoolbook",
+    "century725 cn bt",
+    "century751 bt",
+    "century751 no2 bt",
+    "century751 sebd bt",
+    "chiller",
+    "clarendon blk bt",
+    "clarendon bt",
+    "clarendon lt bt",
+    "colonna mt",
+    "comfortaa",
+    "comfortaa light",
+    "comfortaa medium",
+    "comfortaa semibold",
+    "comic sans ms",
+    "consolas",
+    "constantia",
+    "cooper black",
+    "copperplate gothic bold",
+    "copperplate gothic light",
+    "corbel",
+    "corbel light",
+    "courier new",
+    "curlz mt",
+    "devinne txt bt",
+    "dubai",
+    "dubai light",
+    "dubai medium",
+    "ebrima",
+    "edwardian script itc",
+    "elephant",
+    "embassy bt",
+    "engravers mt",
+    "engraversgothic bt",
+    "eras bold itc",
+    "eras demi itc",
+    "eras light itc",
+    "eras medium itc",
+    "exo",
+    "exo black",
+    "exo extrabold",
+    "exo extralight",
+    "exo light",
+    "exo medium",
+    "exo semibold",
+    "exo thin",
+    "exotc350 bd bt",
+    "exotc350 dmbd bt",
+    "felix titling",
+    "footlight mt light",
+    "forte",
+    "franklin gothic book",
+    "franklin gothic demi",
+    "franklin gothic demi cond",
+    "franklin gothic heavy",
+    "franklin gothic medium",
+    "franklin gothic medium cond",
+    "freehand521 bt",
+    "freestyle script",
+    "french script mt",
+    "futura bk bt",
+    "futura md bt",
+    "gabriola",
+    "gadugi",
+    "garamond",
+    "geometr212 bkcn bt",
+    "geometr415 blk bt",
+    "geometr706 blkcn bt",
+    "georgia",
+    "geoslab703 md bt",
+    "geoslab703 mdcn bt",
+    "gigi",
+    "gill sans mt",
+    "gill sans mt condensed",
+    "gill sans mt ext condensed bold",
+    "gill sans ultra bold",
+    "gill sans ultra bold condensed",
+    "gloucester mt extra condensed",
+    "goudy old style",
+    "goudy stout",
+    "haettenschweiler",
+    "harlow solid italic",
+    "harrington",
+    "high tower text",
+    "humanst521 bt",
+    "humanst521 lt bt",
+    "humnst777 blk bt",
+    "humnst777 blkcn bt",
+    "humnst777 bt",
+    "humnst777 cn bt",
+    "humnst777 lt bt",
+    "impact",
+    "imprint mt shadow",
+    "informal roman",
+    "ink free",
+    "javanese text",
+    "jokerman",
+    "juice itc",
+    "kaufmann bt",
+    "kristen itc",
+    "kunstler script",
+    "leelawadee ui",
+    "leelawadee ui semilight",
+    "lucida bright",
+    "lucida calligraphy",
+    "lucida console",
+    "lucida fax",
+    "lucida handwriting",
+    "lucida sans",
+    "lucida sans typewriter",
+    "lucida sans unicode",
+    "magneto",
+    "maiandra gd",
+    "malgun gothic",
+    "malgun gothic semilight",
+    "matura mt script capitals",
+    "microsoft himalaya",
+    "microsoft jhenghei",
+    "microsoft jhenghei light",
+    "microsoft jhenghei ui",
+    "microsoft jhenghei ui light",
+    "microsoft new tai lue",
+    "microsoft phagspa",
+    "microsoft sans serif",
+    "microsoft tai le",
+    "microsoft yahei",
+    "microsoft yahei light",
+    "microsoft yahei ui",
+    "microsoft yahei ui light",
+    "microsoft yi baiti",
+    "mingliu-extb",
+    "mingliu_hkscs-extb",
+    "mingliu_mscs-extb",
+    "mistral",
+    "modern no. 20",
+    "mongolian baiti",
+    "monotype corsiva",
+    "mr dafoe",
+    "ms gothic",
+    "ms outlook",
+    "ms pgothic",
+    "ms reference sans serif",
+    "ms reference specialty",
+    "ms ui gothic",
+    "mt extra",
+    "mv boli",
+    "myanmar text",
+    "news701 bt",
+    "news706 bt",
+    "newsgoth bt",
+    "newsgoth lt bt",
+    "niagara engraved",
+    "niagara solid",
+    "nirmala text",
+    "nirmala text semilight",
+    "nirmala ui",
+    "nirmala ui semilight",
+    "nsimsun",
+    "ocr a extended",
+    "ocr-a bt",
+    "ocr-b 10 bt",
+    "old english text mt",
+    "onyx",
+    "palace script mt",
+    "palatino linotype",
+    "papyrus",
+    "parchment",
+    "perpetua",
+    "perpetua titling mt",
+    "playbill",
+    "pmingliu-extb",
+    "poor richard",
+    "pristina",
+    "rage italic",
+    "ravie",
+    "rockwell",
+    "rockwell condensed",
+    "rockwell extra bold",
+    "sans serif collection",
+    "schadow bt",
+    "script mt bold",
+    "segoe fluent icons",
+    "segoe mdl2 assets",
+    "segoe print",
+    "segoe script",
+    "segoe ui",
+    "segoe ui black",
+    "segoe ui emoji",
+    "segoe ui historic",
+    "segoe ui light",
+    "segoe ui semibold",
+    "segoe ui semilight",
+    "segoe ui symbol",
+    "segoe ui variable",
+    "showcard gothic",
+    "simsun",
+    "simsun-extb",
+    "simsun-extg",
+    "sitka",
+    "sitka text",
+    "snap itc",
+    "square721 bt",
+    "square721 cn bt",
+    "stencil",
+    "swis721 blk bt",
+    "swis721 blkcn bt",
+    "swis721 bt",
+    "swis721 cn bt",
+    "swis721 hv bt",
+    "swis721 lt bt",
+    "swis721 ltex bt",
+    "swis721 wgl4 bt",
+    "sylfaen",
+    "symbol",
+    "tahoma",
+    "tempus sans itc",
+    "times new roman",
+    "trebuchet ms",
+    "tw cen mt",
+    "tw cen mt condensed",
+    "tw cen mt condensed extra bold",
+    "typoupright bt",
+    "ubuntu mono",
+    "verdana",
+    "viner hand itc",
+    "vivaldi",
+    "vladimir script",
+    "webdings",
+    "wide latin",
+    "wingdings",
+    "wingdings 2",
+    "wingdings 3",
+    "yu gothic",
+    "yu gothic light",
+    "yu gothic medium",
+    "yu gothic ui",
+    "yu gothic ui light",
+    "yu gothic ui semibold",
+    "yu gothic ui semilight",
+    "zwadobef",
+    "\u5b8b\u4f53",
+    "\u5fae\u8edf\u6b63\u9ed1\u9ad4",
+    "\u5fae\u8edf\u6b63\u9ed1\u9ad4 light",
+    "\u5fae\u8f6f\u96c5\u9ed1",
+    "\u5fae\u8f6f\u96c5\u9ed1 light",
+    "\u65b0\u5b8b\u4f53",
+    "\u65b0\u7d30\u660e\u9ad4-extb",
+    "\u6e38\u30b4\u30b7\u30c3\u30af",
+    "\u6e38\u30b4\u30b7\u30c3\u30af light",
+    "\u6e38\u30b4\u30b7\u30c3\u30af medium",
+    "\u7d30\u660e\u9ad4-extb",
+    "\u7d30\u660e\u9ad4_hkscs-extb",
+    "\u7d30\u660e\u9ad4_mscs-extb",
+    "\ub9d1\uc740 \uace0\ub515",
+    "\ub9d1\uc740 \uace0\ub515 semilight",
+    "\uff4d\uff53 \u30b4\u30b7\u30c3\u30af",
+    "\uff4d\uff53 \uff50\u30b4\u30b7\u30c3\u30af"
+  ],
+  "installed_font_ranges": {
+    "barlow": [
+      [
+        0,
+        0
+      ],
+      [
+        13,
+        13
+      ],
+      [
+        32,
+        126
+      ],
+      [
+        160,
+        275
+      ],
+      [
+        278,
+        299
+      ],
+      [
+        301,
+        305
+      ],
+      [
+        307,
+        311
+      ],
+      [
+        313,
+        318
+      ],
+      [
+        320,
+        328
+      ],
+      [
+        330,
+        333
+      ],
+      [
+        335,
+        382
+      ],
+      [
+        399,
+        399
+      ],
+      [
+        402,
+        402
+      ],
+      [
+        416,
+        417
+      ],
+      [
+        431,
+        432
+      ],
+      [
+        461,
+        462
+      ],
+      [
+        468,
+        468
+      ],
+      [
+        485,
+        485
+      ],
+      [
+        487,
+        487
+      ],
+      [
+        489,
+        489
+      ],
+      [
+        495,
+        495
+      ],
+      [
+        511,
+        511
+      ],
+      [
+        536,
+        539
+      ],
+      [
+        543,
+        543
+      ],
+      [
+        552,
+        553
+      ],
+      [
+        567,
+        567
+      ],
+      [
+        601,
+        601
+      ],
+      [
+        658,
+        658
+      ],
+      [
+        699,
+        700
+      ],
+      [
+        710,
+        711
+      ],
+      [
+        713,
+        713
+      ],
+      [
+        728,
+        733
+      ],
+      [
+        768,
+        772
+      ],
+      [
+        774,
+        780
+      ],
+      [
+        786,
+        787
+      ],
+      [
+        795,
+        795
+      ],
+      [
+        803,
+        803
+      ],
+      [
+        806,
+        808
+      ],
+      [
+        821,
+        824
+      ],
+      [
+        916,
+        916
+      ],
+      [
+        937,
+        937
+      ],
+      [
+        956,
+        956
+      ],
+      [
+        960,
+        960
+      ],
+      [
+        7808,
+        7813
+      ],
+      [
+        7840,
+        7929
+      ],
+      [
+        8208,
+        8208
+      ],
+      [
+        8211,
+        8212
+      ],
+      [
+        8216,
+        8218
+      ],
+      [
+        8220,
+        8222
+      ],
+      [
+        8224,
+        8226
+      ],
+      [
+        8230,
+        8230
+      ],
+      [
+        8240,
+        8240
+      ],
+      [
+        8242,
+        8243
+      ],
+      [
+        8249,
+        8250
+      ],
+      [
+        8260,
+        8260
+      ],
+      [
+        8308,
+        8313
+      ],
+      [
+        8355,
+        8355
+      ],
+      [
+        8364,
+        8364
+      ],
+      [
+        8378,
+        8378
+      ],
+      [
+        8381,
+        8381
+      ],
+      [
+        8467,
+        8467
+      ],
+      [
+        8482,
+        8482
+      ],
+      [
+        8486,
+        8486
+      ],
+      [
+        8494,
+        8494
+      ],
+      [
+        8539,
+        8542
+      ],
+      [
+        8706,
+        8706
+      ],
+      [
+        8710,
+        8710
+      ],
+      [
+        8719,
+        8719
+      ],
+      [
+        8721,
+        8722
+      ],
+      [
+        8725,
+        8725
+      ],
+      [
+        8729,
+        8730
+      ],
+      [
+        8734,
+        8734
+      ],
+      [
+        8747,
+        8747
+      ],
+      [
+        8776,
+        8776
+      ],
+      [
+        8800,
+        8800
+      ],
+      [
+        8804,
+        8805
+      ],
+      [
+        9674,
+        9674
+      ],
+      [
+        10217,
+        10217
+      ],
+      [
+        64257,
+        64258
+      ]
+    ]
+  },
+  "cases": [
+    {
+      "id": "button-Normal-Dark",
+      "control": "button",
+      "xaml_control": "Button",
+      "theme": "Dark",
+      "scale": 1,
+      "host_rasterization_scale": 1,
+      "effective_rasterization_scale": 1,
+      "scale_mode": "native-1x",
+      "flow_direction": "LeftToRight",
+      "logical_width": 160,
+      "logical_height": 64,
+      "file": "button-Normal-Dark.bgra",
+      "width": 160,
+      "height": 64,
+      "state": "Normal",
+      "storyboard_awaited": false,
+      "layout": {
+        "Type": "Grid",
+        "Name": "",
+        "Visibility": "Visible",
+        "IsText": false,
+        "IsIcon": false,
+        "Rect": {
+          "X": 0,
+          "Y": 0,
+          "Width": 160,
+          "Height": 64
+        },
+        "Children": [
+          {
+            "Type": "Button",
+            "Name": "TargetButton",
+            "Visibility": "Visible",
+            "IsText": false,
+            "IsIcon": false,
+            "Rect": {
+              "X": 20,
+              "Y": 16,
+              "Width": 120,
+              "Height": 32
+            },
+            "Children": [
+              {
+                "Type": "ContentPresenter",
+                "Name": "ContentPresenter",
+                "Visibility": "Visible",
+                "IsText": false,
+                "IsIcon": false,
+                "Rect": {
+                  "X": 20,
+                  "Y": 16,
+                  "Width": 120,
+                  "Height": 32
+                },
+                "Children": []
+              }
+            ]
+          }
+        ]
+      },
+      "automation": {
+        "ControlType": "Button",
+        "Name": "",
+        "AutomationId": "TargetButton",
+        "IsEnabled": true,
+        "HasKeyboardFocus": false,
+        "Patterns": [
+          "Invoke"
+        ],
+        "Rect": {
+          "X": 20,
+          "Y": 16,
+          "Width": 120,
+          "Height": 32
+        },
+        "Children": []
+      },
+      "rendered_text": [],
+      "sha256": "bc4a6006f3a87477be6f537f3bbebb91766fc5af74678920304d93986196a927",
+      "raw_sha256": "aec1c0e8302d1011f3720d444776ecdfaaeb14f1d126f7c8c13192ae9ae866a3",
+      "case_sha256": "23f331fd98bec33915f3f7e2266bbfb0f51077ab859de08bb432d2080644a4b2"
+    },
+    {
+      "id": "button-PointerOver-Dark",
+      "control": "button",
+      "xaml_control": "Button",
+      "theme": "Dark",
+      "scale": 1,
+      "host_rasterization_scale": 1,
+      "effective_rasterization_scale": 1,
+      "scale_mode": "native-1x",
+      "flow_direction": "LeftToRight",
+      "logical_width": 160,
+      "logical_height": 64,
+      "file": "button-PointerOver-Dark.bgra",
+      "width": 160,
+      "height": 64,
+      "state": "PointerOver",
+      "storyboard_awaited": true,
+      "layout": {
+        "Type": "Grid",
+        "Name": "",
+        "Visibility": "Visible",
+        "IsText": false,
+        "IsIcon": false,
+        "Rect": {
+          "X": 0,
+          "Y": 0,
+          "Width": 160,
+          "Height": 64
+        },
+        "Children": [
+          {
+            "Type": "Button",
+            "Name": "",
+            "Visibility": "Visible",
+            "IsText": false,
+            "IsIcon": false,
+            "Rect": {
+              "X": 20,
+              "Y": 16,
+              "Width": 120,
+              "Height": 32
+            },
+            "Children": [
+              {
+                "Type": "ContentPresenter",
+                "Name": "ContentPresenter",
+                "Visibility": "Visible",
+                "IsText": false,
+                "IsIcon": false,
+                "Rect": {
+                  "X": 20,
+                  "Y": 16,
+                  "Width": 120,
+                  "Height": 32
+                },
+                "Children": []
+              }
+            ]
+          }
+        ]
+      },
+      "automation": {
+        "ControlType": "Button",
+        "Name": "",
+        "AutomationId": "",
+        "IsEnabled": true,
+        "HasKeyboardFocus": false,
+        "Patterns": [
+          "Invoke"
+        ],
+        "Rect": {
+          "X": 20,
+          "Y": 16,
+          "Width": 120,
+          "Height": 32
+        },
+        "Children": []
+      },
+      "rendered_text": [],
+      "sha256": "bcd368aee9ccfa7731ddae481df9f0cbf5a0a5d8e0bec0c10bceabc9980d3160",
+      "raw_sha256": "2a8e66108a564dfda93ee1a00dba566c26ab1b34f5f51af9de8c33d122a71312",
+      "case_sha256": "dc8db49d3b55d42a83bcde6a9928ffa18117e2bed102dc251b7a88bbb5994c0a"
+    },
+    {
+      "id": "button-Pressed-Dark",
+      "control": "button",
+      "xaml_control": "Button",
+      "theme": "Dark",
+      "scale": 1,
+      "host_rasterization_scale": 1,
+      "effective_rasterization_scale": 1,
+      "scale_mode": "native-1x",
+      "flow_direction": "LeftToRight",
+      "logical_width": 160,
+      "logical_height": 64,
+      "file": "button-Pressed-Dark.bgra",
+      "width": 160,
+      "height": 64,
+      "state": "Pressed",
+      "storyboard_awaited": true,
+      "layout": {
+        "Type": "Grid",
+        "Name": "",
+        "Visibility": "Visible",
+        "IsText": false,
+        "IsIcon": false,
+        "Rect": {
+          "X": 0,
+          "Y": 0,
+          "Width": 160,
+          "Height": 64
+        },
+        "Children": [
+          {
+            "Type": "Button",
+            "Name": "",
+            "Visibility": "Visible",
+            "IsText": false,
+            "IsIcon": false,
+            "Rect": {
+              "X": 20,
+              "Y": 16,
+              "Width": 120,
+              "Height": 32
+            },
+            "Children": [
+              {
+                "Type": "ContentPresenter",
+                "Name": "ContentPresenter",
+                "Visibility": "Visible",
+                "IsText": false,
+                "IsIcon": false,
+                "Rect": {
+                  "X": 20,
+                  "Y": 16,
+                  "Width": 120,
+                  "Height": 32
+                },
+                "Children": []
+              }
+            ]
+          }
+        ]
+      },
+      "automation": {
+        "ControlType": "Button",
+        "Name": "",
+        "AutomationId": "",
+        "IsEnabled": true,
+        "HasKeyboardFocus": false,
+        "Patterns": [
+          "Invoke"
+        ],
+        "Rect": {
+          "X": 20,
+          "Y": 16,
+          "Width": 120,
+          "Height": 32
+        },
+        "Children": []
+      },
+      "rendered_text": [],
+      "sha256": "4d1279477800a24a38d0408a6cf48e3b39ee7c40dc7e7d56d1c84475730ffa41",
+      "raw_sha256": "8abcfa44edb2b3b34b9a295730c8cea895aac3c8981132a51781c88cab05f579",
+      "case_sha256": "a7a03a9d74b0b28b301d5f498bb3976b0f9ef5acdd3860607586bf11f34755e9"
+    },
+    {
+      "id": "button-Disabled-Dark",
+      "control": "button",
+      "xaml_control": "Button",
+      "theme": "Dark",
+      "scale": 1,
+      "host_rasterization_scale": 1,
+      "effective_rasterization_scale": 1,
+      "scale_mode": "native-1x",
+      "flow_direction": "LeftToRight",
+      "logical_width": 160,
+      "logical_height": 64,
+      "file": "button-Disabled-Dark.bgra",
+      "width": 160,
+      "height": 64,
+      "state": "Disabled",
+      "storyboard_awaited": true,
+      "layout": {
+        "Type": "Grid",
+        "Name": "",
+        "Visibility": "Visible",
+        "IsText": false,
+        "IsIcon": false,
+        "Rect": {
+          "X": 0,
+          "Y": 0,
+          "Width": 160,
+          "Height": 64
+        },
+        "Children": [
+          {
+            "Type": "Button",
+            "Name": "",
+            "Visibility": "Visible",
+            "IsText": false,
+            "IsIcon": false,
+            "Rect": {
+              "X": 20,
+              "Y": 16,
+              "Width": 120,
+              "Height": 32
+            },
+            "Children": [
+              {
+                "Type": "ContentPresenter",
+                "Name": "ContentPresenter",
+                "Visibility": "Visible",
+                "IsText": false,
+                "IsIcon": false,
+                "Rect": {
+                  "X": 20,
+                  "Y": 16,
+                  "Width": 120,
+                  "Height": 32
+                },
+                "Children": []
+              }
+            ]
+          }
+        ]
+      },
+      "automation": {
+        "ControlType": "Button",
+        "Name": "",
+        "AutomationId": "",
+        "IsEnabled": true,
+        "HasKeyboardFocus": false,
+        "Patterns": [
+          "Invoke"
+        ],
+        "Rect": {
+          "X": 20,
+          "Y": 16,
+          "Width": 120,
+          "Height": 32
+        },
+        "Children": []
+      },
+      "rendered_text": [],
+      "sha256": "2b5fa6edb33da3a73f6dd9377feae0daad3e33434cdac1c1132145c8c8a0d55a",
+      "raw_sha256": "c1b75cf811dd24cf8edfb41c3e0a2ac583e57fafa6ca1859826f1f8e1b8ccfc8",
+      "case_sha256": "ba80d865492a1d581d49672db723a424e0fdc2d83b6f1fca51067eb17e8cea6d"
+    },
+    {
+      "id": "accent-Normal-Dark",
+      "control": "accent",
+      "xaml_control": "Button",
+      "theme": "Dark",
+      "scale": 1,
+      "host_rasterization_scale": 1,
+      "effective_rasterization_scale": 1,
+      "scale_mode": "native-1x",
+      "flow_direction": "LeftToRight",
+      "logical_width": 160,
+      "logical_height": 64,
+      "file": "accent-Normal-Dark.bgra",
+      "width": 160,
+      "height": 64,
+      "state": "Normal",
+      "storyboard_awaited": false,
+      "layout": {
+        "Type": "Grid",
+        "Name": "",
+        "Visibility": "Visible",
+        "IsText": false,
+        "IsIcon": false,
+        "Rect": {
+          "X": 0,
+          "Y": 0,
+          "Width": 160,
+          "Height": 64
+        },
+        "Children": [
+          {
+            "Type": "Button",
+            "Name": "",
+            "Visibility": "Visible",
+            "IsText": false,
+            "IsIcon": false,
+            "Rect": {
+              "X": 20,
+              "Y": 16,
+              "Width": 120,
+              "Height": 32
+            },
+            "Children": [
+              {
+                "Type": "ContentPresenter",
+                "Name": "ContentPresenter",
+                "Visibility": "Visible",
+                "IsText": false,
+                "IsIcon": false,
+                "Rect": {
+                  "X": 20,
+                  "Y": 16,
+                  "Width": 120,
+                  "Height": 32
+                },
+                "Children": []
+              }
+            ]
+          }
+        ]
+      },
+      "automation": {
+        "ControlType": "Button",
+        "Name": "",
+        "AutomationId": "",
+        "IsEnabled": true,
+        "HasKeyboardFocus": false,
+        "Patterns": [
+          "Invoke"
+        ],
+        "Rect": {
+          "X": 20,
+          "Y": 16,
+          "Width": 120,
+          "Height": 32
+        },
+        "Children": []
+      },
+      "rendered_text": [],
+      "sha256": "1f240cfeb01a85de7d6e5c189b122797b7a7f0b44e4dbbe16059c92d15df4454",
+      "raw_sha256": "37a62dcac461941006e44417f14abe825f1df987ce918bcfaa4b25947ecaa331",
+      "case_sha256": "feaf7d79caea6cf193476c7302ff0cf88fc7acc90dd6783512c0b3d9745bc807"
+    },
+    {
+      "id": "accent-PointerOver-Dark",
+      "control": "accent",
+      "xaml_control": "Button",
+      "theme": "Dark",
+      "scale": 1,
+      "host_rasterization_scale": 1,
+      "effective_rasterization_scale": 1,
+      "scale_mode": "native-1x",
+      "flow_direction": "LeftToRight",
+      "logical_width": 160,
+      "logical_height": 64,
+      "file": "accent-PointerOver-Dark.bgra",
+      "width": 160,
+      "height": 64,
+      "state": "PointerOver",
+      "storyboard_awaited": true,
+      "layout": {
+        "Type": "Grid",
+        "Name": "",
+        "Visibility": "Visible",
+        "IsText": false,
+        "IsIcon": false,
+        "Rect": {
+          "X": 0,
+          "Y": 0,
+          "Width": 160,
+          "Height": 64
+        },
+        "Children": [
+          {
+            "Type": "Button",
+            "Name": "",
+            "Visibility": "Visible",
+            "IsText": false,
+            "IsIcon": false,
+            "Rect": {
+              "X": 20,
+              "Y": 16,
+              "Width": 120,
+              "Height": 32
+            },
+            "Children": [
+              {
+                "Type": "ContentPresenter",
+                "Name": "ContentPresenter",
+                "Visibility": "Visible",
+                "IsText": false,
+                "IsIcon": false,
+                "Rect": {
+                  "X": 20,
+                  "Y": 16,
+                  "Width": 120,
+                  "Height": 32
+                },
+                "Children": []
+              }
+            ]
+          }
+        ]
+      },
+      "automation": {
+        "ControlType": "Button",
+        "Name": "",
+        "AutomationId": "",
+        "IsEnabled": true,
+        "HasKeyboardFocus": false,
+        "Patterns": [
+          "Invoke"
+        ],
+        "Rect": {
+          "X": 20,
+          "Y": 16,
+          "Width": 120,
+          "Height": 32
+        },
+        "Children": []
+      },
+      "rendered_text": [],
+      "sha256": "af3b3af0e7b9ab136cc5f65f90d0349e086a08c65e24ebb4b5c263a1fbafae56",
+      "raw_sha256": "6ddcf3ce54b8074687fefbb4385522393b1cd0f0b6a0d85c0c7c9209e06f52d8",
+      "case_sha256": "8e5c27be89bccdc7322de116c3f6a9c63a6591f7e3f0da17848c8492af600079"
+    },
+    {
+      "id": "accent-Pressed-Dark",
+      "control": "accent",
+      "xaml_control": "Button",
+      "theme": "Dark",
+      "scale": 1,
+      "host_rasterization_scale": 1,
+      "effective_rasterization_scale": 1,
+      "scale_mode": "native-1x",
+      "flow_direction": "LeftToRight",
+      "logical_width": 160,
+      "logical_height": 64,
+      "file": "accent-Pressed-Dark.bgra",
+      "width": 160,
+      "height": 64,
+      "state": "Pressed",
+      "storyboard_awaited": true,
+      "layout": {
+        "Type": "Grid",
+        "Name": "",
+        "Visibility": "Visible",
+        "IsText": false,
+        "IsIcon": false,
+        "Rect": {
+          "X": 0,
+          "Y": 0,
+          "Width": 160,
+          "Height": 64
+        },
+        "Children": [
+          {
+            "Type": "Button",
+            "Name": "",
+            "Visibility": "Visible",
+            "IsText": false,
+            "IsIcon": false,
+            "Rect": {
+              "X": 20,
+              "Y": 16,
+              "Width": 120,
+              "Height": 32
+            },
+            "Children": [
+              {
+                "Type": "ContentPresenter",
+                "Name": "ContentPresenter",
+                "Visibility": "Visible",
+                "IsText": false,
+                "IsIcon": false,
+                "Rect": {
+                  "X": 20,
+                  "Y": 16,
+                  "Width": 120,
+                  "Height": 32
+                },
+                "Children": []
+              }
+            ]
+          }
+        ]
+      },
+      "automation": {
+        "ControlType": "Button",
+        "Name": "",
+        "AutomationId": "",
+        "IsEnabled": true,
+        "HasKeyboardFocus": false,
+        "Patterns": [
+          "Invoke"
+        ],
+        "Rect": {
+          "X": 20,
+          "Y": 16,
+          "Width": 120,
+          "Height": 32
+        },
+        "Children": []
+      },
+      "rendered_text": [],
+      "sha256": "47ff7cea1528b5af3bc0971be1a2fcb0305b591d82d5a4bb80db09a06f1e4b82",
+      "raw_sha256": "72de0974f8ed254965d3e2cbd807966fd1a01a7c460dd227ca91529b75f3ba86",
+      "case_sha256": "115b9516bca560e2765e45633785695ad92d8a44459f85f2fbad200af552f622"
+    },
+    {
+      "id": "accent-Disabled-Dark",
+      "control": "accent",
+      "xaml_control": "Button",
+      "theme": "Dark",
+      "scale": 1,
+      "host_rasterization_scale": 1,
+      "effective_rasterization_scale": 1,
+      "scale_mode": "native-1x",
+      "flow_direction": "LeftToRight",
+      "logical_width": 160,
+      "logical_height": 64,
+      "file": "accent-Disabled-Dark.bgra",
+      "width": 160,
+      "height": 64,
+      "state": "Disabled",
+      "storyboard_awaited": true,
+      "layout": {
+        "Type": "Grid",
+        "Name": "",
+        "Visibility": "Visible",
+        "IsText": false,
+        "IsIcon": false,
+        "Rect": {
+          "X": 0,
+          "Y": 0,
+          "Width": 160,
+          "Height": 64
+        },
+        "Children": [
+          {
+            "Type": "Button",
+            "Name": "",
+            "Visibility": "Visible",
+            "IsText": false,
+            "IsIcon": false,
+            "Rect": {
+              "X": 20,
+              "Y": 16,
+              "Width": 120,
+              "Height": 32
+            },
+            "Children": [
+              {
+                "Type": "ContentPresenter",
+                "Name": "ContentPresenter",
+                "Visibility": "Visible",
+                "IsText": false,
+                "IsIcon": false,
+                "Rect": {
+                  "X": 20,
+                  "Y": 16,
+                  "Width": 120,
+                  "Height": 32
+                },
+                "Children": []
+              }
+            ]
+          }
+        ]
+      },
+      "automation": {
+        "ControlType": "Button",
+        "Name": "",
+        "AutomationId": "",
+        "IsEnabled": true,
+        "HasKeyboardFocus": false,
+        "Patterns": [
+          "Invoke"
+        ],
+        "Rect": {
+          "X": 20,
+          "Y": 16,
+          "Width": 120,
+          "Height": 32
+        },
+        "Children": []
+      },
+      "rendered_text": [],
+      "sha256": "41145f4f315251c5be140fd9741c368918e2af58df8db4a5463b067b94c9ef37",
+      "raw_sha256": "61d7831d8f918d3a2b41750d0e20efdc6ed400b2af8dff91edfa82656f7c3b7b",
+      "case_sha256": "e6a4bb5d89a752dd8d613e513b02ec4b7492d276d9efcdc9dc47c53b3f4f1efc"
+    },
+    {
+      "id": "button-Normal-Light",
+      "control": "button",
+      "xaml_control": "Button",
+      "theme": "Light",
+      "scale": 1,
+      "host_rasterization_scale": 1,
+      "effective_rasterization_scale": 1,
+      "scale_mode": "native-1x",
+      "flow_direction": "LeftToRight",
+      "logical_width": 160,
+      "logical_height": 64,
+      "file": "button-Normal-Light.bgra",
+      "width": 160,
+      "height": 64,
+      "state": "Normal",
+      "storyboard_awaited": false,
+      "layout": {
+        "Type": "Grid",
+        "Name": "",
+        "Visibility": "Visible",
+        "IsText": false,
+        "IsIcon": false,
+        "Rect": {
+          "X": 0,
+          "Y": 0,
+          "Width": 160,
+          "Height": 64
+        },
+        "Children": [
+          {
+            "Type": "Button",
+            "Name": "",
+            "Visibility": "Visible",
+            "IsText": false,
+            "IsIcon": false,
+            "Rect": {
+              "X": 20,
+              "Y": 16,
+              "Width": 120,
+              "Height": 32
+            },
+            "Children": [
+              {
+                "Type": "ContentPresenter",
+                "Name": "ContentPresenter",
+                "Visibility": "Visible",
+                "IsText": false,
+                "IsIcon": false,
+                "Rect": {
+                  "X": 20,
+                  "Y": 16,
+                  "Width": 120,
+                  "Height": 32
+                },
+                "Children": []
+              }
+            ]
+          }
+        ]
+      },
+      "automation": {
+        "ControlType": "Button",
+        "Name": "",
+        "AutomationId": "",
+        "IsEnabled": true,
+        "HasKeyboardFocus": false,
+        "Patterns": [
+          "Invoke"
+        ],
+        "Rect": {
+          "X": 20,
+          "Y": 16,
+          "Width": 120,
+          "Height": 32
+        },
+        "Children": []
+      },
+      "rendered_text": [],
+      "sha256": "76f17658e2360ef2b6a7ea9dcf031781ef1cb32297c5179ee026a9c357fdccc9",
+      "raw_sha256": "a05bf84cc3d0905802aefcbc7c280bbfe31f59aecc30236ebffe42685a498423",
+      "case_sha256": "7662dc361e7efac4843733fa33be490223f0bf4a5ecf6c9e5982fe76892fa784"
+    },
+    {
+      "id": "button-PointerOver-Light",
+      "control": "button",
+      "xaml_control": "Button",
+      "theme": "Light",
+      "scale": 1,
+      "host_rasterization_scale": 1,
+      "effective_rasterization_scale": 1,
+      "scale_mode": "native-1x",
+      "flow_direction": "LeftToRight",
+      "logical_width": 160,
+      "logical_height": 64,
+      "file": "button-PointerOver-Light.bgra",
+      "width": 160,
+      "height": 64,
+      "state": "PointerOver",
+      "storyboard_awaited": true,
+      "layout": {
+        "Type": "Grid",
+        "Name": "",
+        "Visibility": "Visible",
+        "IsText": false,
+        "IsIcon": false,
+        "Rect": {
+          "X": 0,
+          "Y": 0,
+          "Width": 160,
+          "Height": 64
+        },
+        "Children": [
+          {
+            "Type": "Button",
+            "Name": "",
+            "Visibility": "Visible",
+            "IsText": false,
+            "IsIcon": false,
+            "Rect": {
+              "X": 20,
+              "Y": 16,
+              "Width": 120,
+              "Height": 32
+            },
+            "Children": [
+              {
+                "Type": "ContentPresenter",
+                "Name": "ContentPresenter",
+                "Visibility": "Visible",
+                "IsText": false,
+                "IsIcon": false,
+                "Rect": {
+                  "X": 20,
+                  "Y": 16,
+                  "Width": 120,
+                  "Height": 32
+                },
+                "Children": []
+              }
+            ]
+          }
+        ]
+      },
+      "automation": {
+        "ControlType": "Button",
+        "Name": "",
+        "AutomationId": "",
+        "IsEnabled": true,
+        "HasKeyboardFocus": false,
+        "Patterns": [
+          "Invoke"
+        ],
+        "Rect": {
+          "X": 20,
+          "Y": 16,
+          "Width": 120,
+          "Height": 32
+        },
+        "Children": []
+      },
+      "rendered_text": [],
+      "sha256": "32542c1b0426351ac48c96db6e1dd1a6dbf11e447ebb90a2ffa94fe8f0b60bb9",
+      "raw_sha256": "76abef6dfef5b96c32c7d25eb7f4694f69f4f13fdd06c7beb8f11284efb412ec",
+      "case_sha256": "03d57ba2b2414b596ff58cafd9f05c03cda8db379c136d8a194b2df6f6e4bed9"
+    },
+    {
+      "id": "button-Pressed-Light",
+      "control": "button",
+      "xaml_control": "Button",
+      "theme": "Light",
+      "scale": 1,
+      "host_rasterization_scale": 1,
+      "effective_rasterization_scale": 1,
+      "scale_mode": "native-1x",
+      "flow_direction": "LeftToRight",
+      "logical_width": 160,
+      "logical_height": 64,
+      "file": "button-Pressed-Light.bgra",
+      "width": 160,
+      "height": 64,
+      "state": "Pressed",
+      "storyboard_awaited": true,
+      "layout": {
+        "Type": "Grid",
+        "Name": "",
+        "Visibility": "Visible",
+        "IsText": false,
+        "IsIcon": false,
+        "Rect": {
+          "X": 0,
+          "Y": 0,
+          "Width": 160,
+          "Height": 64
+        },
+        "Children": [
+          {
+            "Type": "Button",
+            "Name": "",
+            "Visibility": "Visible",
+            "IsText": false,
+            "IsIcon": false,
+            "Rect": {
+              "X": 20,
+              "Y": 16,
+              "Width": 120,
+              "Height": 32
+            },
+            "Children": [
+              {
+                "Type": "ContentPresenter",
+                "Name": "ContentPresenter",
+                "Visibility": "Visible",
+                "IsText": false,
+                "IsIcon": false,
+                "Rect": {
+                  "X": 20,
+                  "Y": 16,
+                  "Width": 120,
+                  "Height": 32
+                },
+                "Children": []
+              }
+            ]
+          }
+        ]
+      },
+      "automation": {
+        "ControlType": "Button",
+        "Name": "",
+        "AutomationId": "",
+        "IsEnabled": true,
+        "HasKeyboardFocus": false,
+        "Patterns": [
+          "Invoke"
+        ],
+        "Rect": {
+          "X": 20,
+          "Y": 16,
+          "Width": 120,
+          "Height": 32
+        },
+        "Children": []
+      },
+      "rendered_text": [],
+      "sha256": "32b6d41d4ad45fdcef1d77243d503838530ebba707787afc07583315d0afbd02",
+      "raw_sha256": "eac8161132f6237693589ed25eaa2387af36b1ebab08791fd487f067bd45506a",
+      "case_sha256": "eeca6dc5f4dedb19bf36eb90510e1b3fc171e2049557f87238d57906f3f265c1"
+    },
+    {
+      "id": "button-Disabled-Light",
+      "control": "button",
+      "xaml_control": "Button",
+      "theme": "Light",
+      "scale": 1,
+      "host_rasterization_scale": 1,
+      "effective_rasterization_scale": 1,
+      "scale_mode": "native-1x",
+      "flow_direction": "LeftToRight",
+      "logical_width": 160,
+      "logical_height": 64,
+      "file": "button-Disabled-Light.bgra",
+      "width": 160,
+      "height": 64,
+      "state": "Disabled",
+      "storyboard_awaited": true,
+      "layout": {
+        "Type": "Grid",
+        "Name": "",
+        "Visibility": "Visible",
+        "IsText": false,
+        "IsIcon": false,
+        "Rect": {
+          "X": 0,
+          "Y": 0,
+          "Width": 160,
+          "Height": 64
+        },
+        "Children": [
+          {
+            "Type": "Button",
+            "Name": "",
+            "Visibility": "Visible",
+            "IsText": false,
+            "IsIcon": false,
+            "Rect": {
+              "X": 20,
+              "Y": 16,
+              "Width": 120,
+              "Height": 32
+            },
+            "Children": [
+              {
+                "Type": "ContentPresenter",
+                "Name": "ContentPresenter",
+                "Visibility": "Visible",
+                "IsText": false,
+                "IsIcon": false,
+                "Rect": {
+                  "X": 20,
+                  "Y": 16,
+                  "Width": 120,
+                  "Height": 32
+                },
+                "Children": []
+              }
+            ]
+          }
+        ]
+      },
+      "automation": {
+        "ControlType": "Button",
+        "Name": "",
+        "AutomationId": "",
+        "IsEnabled": true,
+        "HasKeyboardFocus": false,
+        "Patterns": [
+          "Invoke"
+        ],
+        "Rect": {
+          "X": 20,
+          "Y": 16,
+          "Width": 120,
+          "Height": 32
+        },
+        "Children": []
+      },
+      "rendered_text": [],
+      "sha256": "32b6d41d4ad45fdcef1d77243d503838530ebba707787afc07583315d0afbd02",
+      "raw_sha256": "eac8161132f6237693589ed25eaa2387af36b1ebab08791fd487f067bd45506a",
+      "case_sha256": "9b752878e1a9608cd6fff8ea7f82bef27162e81edc6a843eeeccdc59884e39e4"
+    },
+    {
+      "id": "accent-Normal-Light",
+      "control": "accent",
+      "xaml_control": "Button",
+      "theme": "Light",
+      "scale": 1,
+      "host_rasterization_scale": 1,
+      "effective_rasterization_scale": 1,
+      "scale_mode": "native-1x",
+      "flow_direction": "LeftToRight",
+      "logical_width": 160,
+      "logical_height": 64,
+      "file": "accent-Normal-Light.bgra",
+      "width": 160,
+      "height": 64,
+      "state": "Normal",
+      "storyboard_awaited": false,
+      "layout": {
+        "Type": "Grid",
+        "Name": "",
+        "Visibility": "Visible",
+        "IsText": false,
+        "IsIcon": false,
+        "Rect": {
+          "X": 0,
+          "Y": 0,
+          "Width": 160,
+          "Height": 64
+        },
+        "Children": [
+          {
+            "Type": "Button",
+            "Name": "",
+            "Visibility": "Visible",
+            "IsText": false,
+            "IsIcon": false,
+            "Rect": {
+              "X": 20,
+              "Y": 16,
+              "Width": 120,
+              "Height": 32
+            },
+            "Children": [
+              {
+                "Type": "ContentPresenter",
+                "Name": "ContentPresenter",
+                "Visibility": "Visible",
+                "IsText": false,
+                "IsIcon": false,
+                "Rect": {
+                  "X": 20,
+                  "Y": 16,
+                  "Width": 120,
+                  "Height": 32
+                },
+                "Children": []
+              }
+            ]
+          }
+        ]
+      },
+      "automation": {
+        "ControlType": "Button",
+        "Name": "",
+        "AutomationId": "",
+        "IsEnabled": true,
+        "HasKeyboardFocus": false,
+        "Patterns": [
+          "Invoke"
+        ],
+        "Rect": {
+          "X": 20,
+          "Y": 16,
+          "Width": 120,
+          "Height": 32
+        },
+        "Children": []
+      },
+      "rendered_text": [],
+      "sha256": "b90a53b681a21d4d136889420a91a1199870f8437f7ef29c78351d1d70ef49ea",
+      "raw_sha256": "41c345473c14cf52dfbedc7ab44da355de5d58e503d86d545c67ca248049cf6e",
+      "case_sha256": "fc643c3342a815b6ab37df33081c69e181dc0d1ceb4b1f4d04f9108cc7a3e5e7"
+    },
+    {
+      "id": "accent-PointerOver-Light",
+      "control": "accent",
+      "xaml_control": "Button",
+      "theme": "Light",
+      "scale": 1,
+      "host_rasterization_scale": 1,
+      "effective_rasterization_scale": 1,
+      "scale_mode": "native-1x",
+      "flow_direction": "LeftToRight",
+      "logical_width": 160,
+      "logical_height": 64,
+      "file": "accent-PointerOver-Light.bgra",
+      "width": 160,
+      "height": 64,
+      "state": "PointerOver",
+      "storyboard_awaited": true,
+      "layout": {
+        "Type": "Grid",
+        "Name": "",
+        "Visibility": "Visible",
+        "IsText": false,
+        "IsIcon": false,
+        "Rect": {
+          "X": 0,
+          "Y": 0,
+          "Width": 160,
+          "Height": 64
+        },
+        "Children": [
+          {
+            "Type": "Button",
+            "Name": "",
+            "Visibility": "Visible",
+            "IsText": false,
+            "IsIcon": false,
+            "Rect": {
+              "X": 20,
+              "Y": 16,
+              "Width": 120,
+              "Height": 32
+            },
+            "Children": [
+              {
+                "Type": "ContentPresenter",
+                "Name": "ContentPresenter",
+                "Visibility": "Visible",
+                "IsText": false,
+                "IsIcon": false,
+                "Rect": {
+                  "X": 20,
+                  "Y": 16,
+                  "Width": 120,
+                  "Height": 32
+                },
+                "Children": []
+              }
+            ]
+          }
+        ]
+      },
+      "automation": {
+        "ControlType": "Button",
+        "Name": "",
+        "AutomationId": "",
+        "IsEnabled": true,
+        "HasKeyboardFocus": false,
+        "Patterns": [
+          "Invoke"
+        ],
+        "Rect": {
+          "X": 20,
+          "Y": 16,
+          "Width": 120,
+          "Height": 32
+        },
+        "Children": []
+      },
+      "rendered_text": [],
+      "sha256": "7a10910bbe62decfe0bddb68cde35a22aac5e35da63f1be312f9b74627dc1e6b",
+      "raw_sha256": "90a2023216755694f580dc115b7fa80ec66a3a59a7ae5e16d67c765e9338e5b4",
+      "case_sha256": "7ec15f9bcb2fa01d4bc0965aeb1343402bf496b91d0adbb136d418aadda6b1f0"
+    },
+    {
+      "id": "accent-Pressed-Light",
+      "control": "accent",
+      "xaml_control": "Button",
+      "theme": "Light",
+      "scale": 1,
+      "host_rasterization_scale": 1,
+      "effective_rasterization_scale": 1,
+      "scale_mode": "native-1x",
+      "flow_direction": "LeftToRight",
+      "logical_width": 160,
+      "logical_height": 64,
+      "file": "accent-Pressed-Light.bgra",
+      "width": 160,
+      "height": 64,
+      "state": "Pressed",
+      "storyboard_awaited": true,
+      "layout": {
+        "Type": "Grid",
+        "Name": "",
+        "Visibility": "Visible",
+        "IsText": false,
+        "IsIcon": false,
+        "Rect": {
+          "X": 0,
+          "Y": 0,
+          "Width": 160,
+          "Height": 64
+        },
+        "Children": [
+          {
+            "Type": "Button",
+            "Name": "",
+            "Visibility": "Visible",
+            "IsText": false,
+            "IsIcon": false,
+            "Rect": {
+              "X": 20,
+              "Y": 16,
+              "Width": 120,
+              "Height": 32
+            },
+            "Children": [
+              {
+                "Type": "ContentPresenter",
+                "Name": "ContentPresenter",
+                "Visibility": "Visible",
+                "IsText": false,
+                "IsIcon": false,
+                "Rect": {
+                  "X": 20,
+                  "Y": 16,
+                  "Width": 120,
+                  "Height": 32
+                },
+                "Children": []
+              }
+            ]
+          }
+        ]
+      },
+      "automation": {
+        "ControlType": "Button",
+        "Name": "",
+        "AutomationId": "",
+        "IsEnabled": true,
+        "HasKeyboardFocus": false,
+        "Patterns": [
+          "Invoke"
+        ],
+        "Rect": {
+          "X": 20,
+          "Y": 16,
+          "Width": 120,
+          "Height": 32
+        },
+        "Children": []
+      },
+      "rendered_text": [],
+      "sha256": "164e635134baf55191a378b5abb90c35a53f7d76d3ca6641c7544cb0bc1f4aab",
+      "raw_sha256": "50ee32803d905e35bdf1686bf1182626b9f0ff9ba008f4f3a59fb71fea73bf05",
+      "case_sha256": "4c0f2be2fc8726d5c947b4d0e7086b1d0806586b0f78a61afd1e2f4f5fb28e66"
+    },
+    {
+      "id": "accent-Disabled-Light",
+      "control": "accent",
+      "xaml_control": "Button",
+      "theme": "Light",
+      "scale": 1,
+      "host_rasterization_scale": 1,
+      "effective_rasterization_scale": 1,
+      "scale_mode": "native-1x",
+      "flow_direction": "LeftToRight",
+      "logical_width": 160,
+      "logical_height": 64,
+      "file": "accent-Disabled-Light.bgra",
+      "width": 160,
+      "height": 64,
+      "state": "Disabled",
+      "storyboard_awaited": true,
+      "layout": {
+        "Type": "Grid",
+        "Name": "",
+        "Visibility": "Visible",
+        "IsText": false,
+        "IsIcon": false,
+        "Rect": {
+          "X": 0,
+          "Y": 0,
+          "Width": 160,
+          "Height": 64
+        },
+        "Children": [
+          {
+            "Type": "Button",
+            "Name": "",
+            "Visibility": "Visible",
+            "IsText": false,
+            "IsIcon": false,
+            "Rect": {
+              "X": 20,
+              "Y": 16,
+              "Width": 120,
+              "Height": 32
+            },
+            "Children": [
+              {
+                "Type": "ContentPresenter",
+                "Name": "ContentPresenter",
+                "Visibility": "Visible",
+                "IsText": false,
+                "IsIcon": false,
+                "Rect": {
+                  "X": 20,
+                  "Y": 16,
+                  "Width": 120,
+                  "Height": 32
+                },
+                "Children": []
+              }
+            ]
+          }
+        ]
+      },
+      "automation": {
+        "ControlType": "Button",
+        "Name": "",
+        "AutomationId": "",
+        "IsEnabled": true,
+        "HasKeyboardFocus": false,
+        "Patterns": [
+          "Invoke"
+        ],
+        "Rect": {
+          "X": 20,
+          "Y": 16,
+          "Width": 120,
+          "Height": 32
+        },
+        "Children": []
+      },
+      "rendered_text": [],
+      "sha256": "aa06c6e207630bb9ebfa3fe7a14464bd5c961a9cc4741c79e700dbc34eb97ae7",
+      "raw_sha256": "6485614102226136da4db6dbbe64e876cca96912bfb6313ce86a10ba946f4c83",
+      "case_sha256": "1d7f037f733ded9c71fb36f879bc7c2974ca7d51e18e4b50c2db89478c29133d"
+    },
+    {
+      "id": "button-Normal-Dark-s150",
+      "control": "button-scaled",
+      "xaml_control": "Button",
+      "theme": "Dark",
+      "scale": 1.5,
+      "host_rasterization_scale": 1,
+      "effective_rasterization_scale": 1,
+      "scale_mode": "viewbox-vector",
+      "flow_direction": "LeftToRight",
+      "logical_width": 160,
+      "logical_height": 64,
+      "file": "button-Normal-Dark-s150.bgra",
+      "width": 240,
+      "height": 96,
+      "state": "Normal",
+      "storyboard_awaited": false,
+      "layout": {
+        "Type": "Grid",
+        "Name": "",
+        "Visibility": "Visible",
+        "IsText": false,
+        "IsIcon": false,
+        "Rect": {
+          "X": 0,
+          "Y": 0,
+          "Width": 160,
+          "Height": 64
+        },
+        "Children": [
+          {
+            "Type": "Button",
+            "Name": "",
+            "Visibility": "Visible",
+            "IsText": false,
+            "IsIcon": false,
+            "Rect": {
+              "X": 20,
+              "Y": 16,
+              "Width": 120,
+              "Height": 32
+            },
+            "Children": [
+              {
+                "Type": "ContentPresenter",
+                "Name": "ContentPresenter",
+                "Visibility": "Visible",
+                "IsText": false,
+                "IsIcon": false,
+                "Rect": {
+                  "X": 20,
+                  "Y": 16,
+                  "Width": 120,
+                  "Height": 32
+                },
+                "Children": []
+              }
+            ]
+          }
+        ]
+      },
+      "automation": {
+        "ControlType": "Button",
+        "Name": "",
+        "AutomationId": "",
+        "IsEnabled": true,
+        "HasKeyboardFocus": false,
+        "Patterns": [
+          "Invoke"
+        ],
+        "Rect": {
+          "X": 20,
+          "Y": 16,
+          "Width": 120,
+          "Height": 32
+        },
+        "Children": []
+      },
+      "rendered_text": [],
+      "sha256": "e92cbfb005f88fe4eb5472d27e92f145291f5ac288ca348478a9d4ef64c49a74",
+      "raw_sha256": "556ab5015386f309a080db2e47f2fed949fcd54b993a065adb424d8ef982d3a1",
+      "case_sha256": "efb0fceb0c71df31162b0bda58d7fd6b606bd531f0673cd37d28ed79e7c73f24"
+    },
+    {
+      "id": "button-Normal-Dark-s200",
+      "control": "button-scaled",
+      "xaml_control": "Button",
+      "theme": "Dark",
+      "scale": 2,
+      "host_rasterization_scale": 1,
+      "effective_rasterization_scale": 1,
+      "scale_mode": "viewbox-vector",
+      "flow_direction": "LeftToRight",
+      "logical_width": 160,
+      "logical_height": 64,
+      "file": "button-Normal-Dark-s200.bgra",
+      "width": 320,
+      "height": 128,
+      "state": "Normal",
+      "storyboard_awaited": false,
+      "layout": {
+        "Type": "Grid",
+        "Name": "",
+        "Visibility": "Visible",
+        "IsText": false,
+        "IsIcon": false,
+        "Rect": {
+          "X": 0,
+          "Y": 0,
+          "Width": 160,
+          "Height": 64
+        },
+        "Children": [
+          {
+            "Type": "Button",
+            "Name": "",
+            "Visibility": "Visible",
+            "IsText": false,
+            "IsIcon": false,
+            "Rect": {
+              "X": 20,
+              "Y": 16,
+              "Width": 120,
+              "Height": 32
+            },
+            "Children": [
+              {
+                "Type": "ContentPresenter",
+                "Name": "ContentPresenter",
+                "Visibility": "Visible",
+                "IsText": false,
+                "IsIcon": false,
+                "Rect": {
+                  "X": 20,
+                  "Y": 16,
+                  "Width": 120,
+                  "Height": 32
+                },
+                "Children": []
+              }
+            ]
+          }
+        ]
+      },
+      "automation": {
+        "ControlType": "Button",
+        "Name": "",
+        "AutomationId": "",
+        "IsEnabled": true,
+        "HasKeyboardFocus": false,
+        "Patterns": [
+          "Invoke"
+        ],
+        "Rect": {
+          "X": 20,
+          "Y": 16,
+          "Width": 120,
+          "Height": 32
+        },
+        "Children": []
+      },
+      "rendered_text": [],
+      "sha256": "3fa640e655fa10a2cebfd4b9ec55310832b1338f47923994457dd05165da3fa9",
+      "raw_sha256": "b8139a54422da0bbf4ac03df31d820191f949a8bb4fe64ef041d0a7573112773",
+      "case_sha256": "eb6290fd4735b36c5cc090d77fdd05a00d2ef37c6a1892d24010d1074695a9b1"
+    },
+    {
+      "id": "button-Normal-Dark-s300",
+      "control": "button-scaled",
+      "xaml_control": "Button",
+      "theme": "Dark",
+      "scale": 3,
+      "host_rasterization_scale": 1,
+      "effective_rasterization_scale": 1,
+      "scale_mode": "viewbox-vector",
+      "flow_direction": "LeftToRight",
+      "logical_width": 160,
+      "logical_height": 64,
+      "file": "button-Normal-Dark-s300.bgra",
+      "width": 480,
+      "height": 192,
+      "state": "Normal",
+      "storyboard_awaited": false,
+      "layout": {
+        "Type": "Grid",
+        "Name": "",
+        "Visibility": "Visible",
+        "IsText": false,
+        "IsIcon": false,
+        "Rect": {
+          "X": 0,
+          "Y": 0,
+          "Width": 160,
+          "Height": 64
+        },
+        "Children": [
+          {
+            "Type": "Button",
+            "Name": "",
+            "Visibility": "Visible",
+            "IsText": false,
+            "IsIcon": false,
+            "Rect": {
+              "X": 20,
+              "Y": 16,
+              "Width": 120,
+              "Height": 32
+            },
+            "Children": [
+              {
+                "Type": "ContentPresenter",
+                "Name": "ContentPresenter",
+                "Visibility": "Visible",
+                "IsText": false,
+                "IsIcon": false,
+                "Rect": {
+                  "X": 20,
+                  "Y": 16,
+                  "Width": 120,
+                  "Height": 32
+                },
+                "Children": []
+              }
+            ]
+          }
+        ]
+      },
+      "automation": {
+        "ControlType": "Button",
+        "Name": "",
+        "AutomationId": "",
+        "IsEnabled": true,
+        "HasKeyboardFocus": false,
+        "Patterns": [
+          "Invoke"
+        ],
+        "Rect": {
+          "X": 20,
+          "Y": 16,
+          "Width": 120,
+          "Height": 32
+        },
+        "Children": []
+      },
+      "rendered_text": [],
+      "sha256": "ac2cea7e63fb3534e200ed56d2d856154b1554aea9883a4c5ec5c37236dae151",
+      "raw_sha256": "0893ec0deb65147f9208851a8a925027e25ae020e0d74b3a60ba7f08b5b912f2",
+      "case_sha256": "19678839be4a96374d94a43d7a43c9974547d1fbadc770bebb5e33328d7c6e22"
+    },
+    {
+      "id": "button-Normal-Light-s150",
+      "control": "button-scaled",
+      "xaml_control": "Button",
+      "theme": "Light",
+      "scale": 1.5,
+      "host_rasterization_scale": 1,
+      "effective_rasterization_scale": 1,
+      "scale_mode": "viewbox-vector",
+      "flow_direction": "LeftToRight",
+      "logical_width": 160,
+      "logical_height": 64,
+      "file": "button-Normal-Light-s150.bgra",
+      "width": 240,
+      "height": 96,
+      "state": "Normal",
+      "storyboard_awaited": false,
+      "layout": {
+        "Type": "Grid",
+        "Name": "",
+        "Visibility": "Visible",
+        "IsText": false,
+        "IsIcon": false,
+        "Rect": {
+          "X": 0,
+          "Y": 0,
+          "Width": 160,
+          "Height": 64
+        },
+        "Children": [
+          {
+            "Type": "Button",
+            "Name": "",
+            "Visibility": "Visible",
+            "IsText": false,
+            "IsIcon": false,
+            "Rect": {
+              "X": 20,
+              "Y": 16,
+              "Width": 120,
+              "Height": 32
+            },
+            "Children": [
+              {
+                "Type": "ContentPresenter",
+                "Name": "ContentPresenter",
+                "Visibility": "Visible",
+                "IsText": false,
+                "IsIcon": false,
+                "Rect": {
+                  "X": 20,
+                  "Y": 16,
+                  "Width": 120,
+                  "Height": 32
+                },
+                "Children": []
+              }
+            ]
+          }
+        ]
+      },
+      "automation": {
+        "ControlType": "Button",
+        "Name": "",
+        "AutomationId": "",
+        "IsEnabled": true,
+        "HasKeyboardFocus": false,
+        "Patterns": [
+          "Invoke"
+        ],
+        "Rect": {
+          "X": 20,
+          "Y": 16,
+          "Width": 120,
+          "Height": 32
+        },
+        "Children": []
+      },
+      "rendered_text": [],
+      "sha256": "187d72ff01882c7132d7bdc2bd4a2756f147221ee4854c2cf6d03dce45c41697",
+      "raw_sha256": "bdc86e3990758172cc0949e6c3c915352115270413fe1caf2c3a6ec3d09c3d08",
+      "case_sha256": "9275dffce76108db2a8beeeecc12eeb52baa85f22d5a718f1e213fde742625a3"
+    },
+    {
+      "id": "button-Normal-Light-s200",
+      "control": "button-scaled",
+      "xaml_control": "Button",
+      "theme": "Light",
+      "scale": 2,
+      "host_rasterization_scale": 1,
+      "effective_rasterization_scale": 1,
+      "scale_mode": "viewbox-vector",
+      "flow_direction": "LeftToRight",
+      "logical_width": 160,
+      "logical_height": 64,
+      "file": "button-Normal-Light-s200.bgra",
+      "width": 320,
+      "height": 128,
+      "state": "Normal",
+      "storyboard_awaited": false,
+      "layout": {
+        "Type": "Grid",
+        "Name": "",
+        "Visibility": "Visible",
+        "IsText": false,
+        "IsIcon": false,
+        "Rect": {
+          "X": 0,
+          "Y": 0,
+          "Width": 160,
+          "Height": 64
+        },
+        "Children": [
+          {
+            "Type": "Button",
+            "Name": "",
+            "Visibility": "Visible",
+            "IsText": false,
+            "IsIcon": false,
+            "Rect": {
+              "X": 20,
+              "Y": 16,
+              "Width": 120,
+              "Height": 32
+            },
+            "Children": [
+              {
+                "Type": "ContentPresenter",
+                "Name": "ContentPresenter",
+                "Visibility": "Visible",
+                "IsText": false,
+                "IsIcon": false,
+                "Rect": {
+                  "X": 20,
+                  "Y": 16,
+                  "Width": 120,
+                  "Height": 32
+                },
+                "Children": []
+              }
+            ]
+          }
+        ]
+      },
+      "automation": {
+        "ControlType": "Button",
+        "Name": "",
+        "AutomationId": "",
+        "IsEnabled": true,
+        "HasKeyboardFocus": false,
+        "Patterns": [
+          "Invoke"
+        ],
+        "Rect": {
+          "X": 20,
+          "Y": 16,
+          "Width": 120,
+          "Height": 32
+        },
+        "Children": []
+      },
+      "rendered_text": [],
+      "sha256": "cb0f4d9d1673ed256727c7a67210c9adf5dfbaa03d698290c2bb91f54d063dc1",
+      "raw_sha256": "e7e9ec43069fc6de01ac898cf86dcb0a4552e02997d6b3327f5ce838a6a42f49",
+      "case_sha256": "4c0654b44bb12b559fa6299cf4a6d7e659d49ce679413eee8b75ce79dda3f66c"
+    },
+    {
+      "id": "button-Normal-Light-s300",
+      "control": "button-scaled",
+      "xaml_control": "Button",
+      "theme": "Light",
+      "scale": 3,
+      "host_rasterization_scale": 1,
+      "effective_rasterization_scale": 1,
+      "scale_mode": "viewbox-vector",
+      "flow_direction": "LeftToRight",
+      "logical_width": 160,
+      "logical_height": 64,
+      "file": "button-Normal-Light-s300.bgra",
+      "width": 480,
+      "height": 192,
+      "state": "Normal",
+      "storyboard_awaited": false,
+      "layout": {
+        "Type": "Grid",
+        "Name": "",
+        "Visibility": "Visible",
+        "IsText": false,
+        "IsIcon": false,
+        "Rect": {
+          "X": 0,
+          "Y": 0,
+          "Width": 160,
+          "Height": 64
+        },
+        "Children": [
+          {
+            "Type": "Button",
+            "Name": "",
+            "Visibility": "Visible",
+            "IsText": false,
+            "IsIcon": false,
+            "Rect": {
+              "X": 20,
+              "Y": 16,
+              "Width": 120,
+              "Height": 32
+            },
+            "Children": [
+              {
+                "Type": "ContentPresenter",
+                "Name": "ContentPresenter",
+                "Visibility": "Visible",
+                "IsText": false,
+                "IsIcon": false,
+                "Rect": {
+                  "X": 20,
+                  "Y": 16,
+                  "Width": 120,
+                  "Height": 32
+                },
+                "Children": []
+              }
+            ]
+          }
+        ]
+      },
+      "automation": {
+        "ControlType": "Button",
+        "Name": "",
+        "AutomationId": "",
+        "IsEnabled": true,
+        "HasKeyboardFocus": false,
+        "Patterns": [
+          "Invoke"
+        ],
+        "Rect": {
+          "X": 20,
+          "Y": 16,
+          "Width": 120,
+          "Height": 32
+        },
+        "Children": []
+      },
+      "rendered_text": [],
+      "sha256": "49a2b5f8b90d7e9a221e9f1e1804b8fc5d09e72aa80b05f597834fab0b58ca4a",
+      "raw_sha256": "62a9a77f1c696b13a56c08dde73e2258f30a9c13682a3b64f91eae48db1c58db",
+      "case_sha256": "a7f6c32e0be3db34df77b060778508ad20bf580a0ddefaca59710ff7a93c7511"
+    },
+    {
+      "id": "button-ReallyDisabled-Dark",
+      "control": "button-disabled-prop",
+      "xaml_control": "Button",
+      "theme": "Dark",
+      "scale": 1,
+      "host_rasterization_scale": 1,
+      "effective_rasterization_scale": 1,
+      "scale_mode": "native-1x",
+      "flow_direction": "LeftToRight",
+      "logical_width": 160,
+      "logical_height": 64,
+      "file": "button-ReallyDisabled-Dark.bgra",
+      "width": 160,
+      "height": 64,
+      "layout": {
+        "Type": "Grid",
+        "Name": "",
+        "Visibility": "Visible",
+        "IsText": false,
+        "IsIcon": false,
+        "Rect": {
+          "X": 0,
+          "Y": 0,
+          "Width": 160,
+          "Height": 64
+        },
+        "Children": [
+          {
+            "Type": "Button",
+            "Name": "DisabledButton",
+            "Visibility": "Visible",
+            "IsText": false,
+            "IsIcon": false,
+            "Rect": {
+              "X": 20,
+              "Y": 16,
+              "Width": 120,
+              "Height": 32
+            },
+            "Children": [
+              {
+                "Type": "ContentPresenter",
+                "Name": "ContentPresenter",
+                "Visibility": "Visible",
+                "IsText": false,
+                "IsIcon": false,
+                "Rect": {
+                  "X": 20,
+                  "Y": 16,
+                  "Width": 120,
+                  "Height": 32
+                },
+                "Children": []
+              }
+            ]
+          }
+        ]
+      },
+      "automation": {
+        "ControlType": "Button",
+        "Name": "",
+        "AutomationId": "DisabledButton",
+        "IsEnabled": false,
+        "HasKeyboardFocus": false,
+        "Patterns": [
+          "Invoke"
+        ],
+        "Rect": {
+          "X": 20,
+          "Y": 16,
+          "Width": 120,
+          "Height": 32
+        },
+        "Children": []
+      },
+      "rendered_text": [],
+      "sha256": "2b5fa6edb33da3a73f6dd9377feae0daad3e33434cdac1c1132145c8c8a0d55a",
+      "raw_sha256": "c1b75cf811dd24cf8edfb41c3e0a2ac583e57fafa6ca1859826f1f8e1b8ccfc8",
+      "case_sha256": "fd12b56ea0c5c16182cf1b169af7192597edfe7c86fc7c36414af31b382fb6cf"
+    },
+    {
+      "id": "button-Normal-Dark-RTL",
+      "control": "button-rtl",
+      "xaml_control": "Button",
+      "theme": "Dark",
+      "scale": 1,
+      "host_rasterization_scale": 1,
+      "effective_rasterization_scale": 1,
+      "scale_mode": "native-1x",
+      "flow_direction": "RightToLeft",
+      "logical_width": 160,
+      "logical_height": 64,
+      "file": "button-Normal-Dark-RTL.bgra",
+      "width": 160,
+      "height": 64,
+      "state": "Normal",
+      "storyboard_awaited": false,
+      "layout": {
+        "Type": "Grid",
+        "Name": "",
+        "Visibility": "Visible",
+        "IsText": false,
+        "IsIcon": false,
+        "Rect": {
+          "X": 0,
+          "Y": 0,
+          "Width": 160,
+          "Height": 64
+        },
+        "Children": [
+          {
+            "Type": "Button",
+            "Name": "RtlButton",
+            "Visibility": "Visible",
+            "IsText": false,
+            "IsIcon": false,
+            "Rect": {
+              "X": 0,
+              "Y": 16,
+              "Width": 120,
+              "Height": 32
+            },
+            "Children": [
+              {
+                "Type": "ContentPresenter",
+                "Name": "ContentPresenter",
+                "Visibility": "Visible",
+                "IsText": false,
+                "IsIcon": false,
+                "Rect": {
+                  "X": 0,
+                  "Y": 16,
+                  "Width": 120,
+                  "Height": 32
+                },
+                "Children": []
+              }
+            ]
+          }
+        ]
+      },
+      "automation": {
+        "ControlType": "Button",
+        "Name": "",
+        "AutomationId": "RtlButton",
+        "IsEnabled": true,
+        "HasKeyboardFocus": false,
+        "Patterns": [
+          "Invoke"
+        ],
+        "Rect": {
+          "X": 0,
+          "Y": 16,
+          "Width": 120,
+          "Height": 32
+        },
+        "Children": []
+      },
+      "rendered_text": [],
+      "sha256": "1967927970b165ebd668f5f468432718ada7c828385ee028389fd7d11adb0c56",
+      "raw_sha256": "6ac5d2ef55d816880d06fa4ba4545ab1b4a7f8bc840cbdea118724696ec7256c",
+      "case_sha256": "baa0b9f84ef6f242edfd74847a84737baec58d64db02dd214b023b5e643ec2da"
+    },
+    {
+      "id": "button-Icon-Dark-s150",
+      "control": "button-icon",
+      "xaml_control": "Button",
+      "theme": "Dark",
+      "scale": 1.5,
+      "host_rasterization_scale": 1,
+      "effective_rasterization_scale": 1,
+      "scale_mode": "viewbox-vector",
+      "flow_direction": "LeftToRight",
+      "logical_width": 160,
+      "logical_height": 64,
+      "file": "button-Icon-Dark-s150.bgra",
+      "width": 240,
+      "height": 96,
+      "state": "Normal",
+      "storyboard_awaited": false,
+      "layout": {
+        "Type": "Grid",
+        "Name": "",
+        "Visibility": "Visible",
+        "IsText": false,
+        "IsIcon": false,
+        "Rect": {
+          "X": 0,
+          "Y": 0,
+          "Width": 160,
+          "Height": 64
+        },
+        "Children": [
+          {
+            "Type": "Button",
+            "Name": "IconButton",
+            "Visibility": "Visible",
+            "IsText": false,
+            "IsIcon": false,
+            "Rect": {
+              "X": 20,
+              "Y": 16,
+              "Width": 120,
+              "Height": 32
+            },
+            "Children": [
+              {
+                "Type": "ContentPresenter",
+                "Name": "ContentPresenter",
+                "Visibility": "Visible",
+                "IsText": false,
+                "IsIcon": false,
+                "Rect": {
+                  "X": 20,
+                  "Y": 16,
+                  "Width": 120,
+                  "Height": 32
+                },
+                "Children": [
+                  {
+                    "Type": "PathIcon",
+                    "Name": "SdkIcon",
+                    "Visibility": "Visible",
+                    "IsText": false,
+                    "IsIcon": true,
+                    "Rect": {
+                      "X": 74,
+                      "Y": 26,
+                      "Width": 12,
+                      "Height": 12
+                    },
+                    "Children": [
+                      {
+                        "Type": "Grid",
+                        "Name": "",
+                        "Visibility": "Visible",
+                        "IsText": false,
+                        "IsIcon": false,
+                        "Rect": {
+                          "X": 74,
+                          "Y": 26,
+                          "Width": 12,
+                          "Height": 12
+                        },
+                        "Children": [
+                          {
+                            "Type": "Path",
+                            "Name": "",
+                            "Visibility": "Visible",
+                            "IsText": false,
+                            "IsIcon": false,
+                            "Rect": {
+                              "X": 74,
+                              "Y": 26,
+                              "Width": 12,
+                              "Height": 12
+                            },
+                            "Children": []
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "automation": {
+        "ControlType": "Button",
+        "Name": "",
+        "AutomationId": "IconButton",
+        "IsEnabled": true,
+        "HasKeyboardFocus": false,
+        "Patterns": [
+          "Invoke"
+        ],
+        "Rect": {
+          "X": 20,
+          "Y": 16,
+          "Width": 120,
+          "Height": 32
+        },
+        "Children": []
+      },
+      "rendered_text": [],
+      "sha256": "0b41ba9dd5f5a592003356879d1f5752222c1df50181779d5acf68c7e499e14e",
+      "raw_sha256": "2df723c79282d24f2af7bc4a66ebf461539a90de9c43fd362b3dadd9e63d67c7",
+      "case_sha256": "599936f9fafc3acf1a868f84252e709c14eacde139b84d2c2028dbb39ea37996"
+    },
+    {
+      "id": "button-Script-Dark",
+      "control": "button-script",
+      "xaml_control": "Button",
+      "theme": "Dark",
+      "scale": 1,
+      "host_rasterization_scale": 1,
+      "effective_rasterization_scale": 1,
+      "scale_mode": "native-1x",
+      "flow_direction": "LeftToRight",
+      "logical_width": 160,
+      "logical_height": 64,
+      "file": "button-Script-Dark.bgra",
+      "width": 160,
+      "height": 64,
+      "layout": {
+        "Type": "Grid",
+        "Name": "",
+        "Visibility": "Visible",
+        "IsText": false,
+        "IsIcon": false,
+        "Rect": {
+          "X": 0,
+          "Y": 0,
+          "Width": 160,
+          "Height": 64
+        },
+        "Children": [
+          {
+            "Type": "Button",
+            "Name": "ScriptedButton",
+            "Visibility": "Visible",
+            "IsText": false,
+            "IsIcon": false,
+            "Rect": {
+              "X": 20,
+              "Y": 16,
+              "Width": 120,
+              "Height": 32
+            },
+            "Children": [
+              {
+                "Type": "ContentPresenter",
+                "Name": "ContentPresenter",
+                "Visibility": "Visible",
+                "IsText": false,
+                "IsIcon": false,
+                "Rect": {
+                  "X": 20,
+                  "Y": 16,
+                  "Width": 120,
+                  "Height": 32
+                },
+                "Children": []
+              }
+            ]
+          }
+        ]
+      },
+      "automation": {
+        "ControlType": "Button",
+        "Name": "",
+        "AutomationId": "ScriptedButton",
+        "IsEnabled": true,
+        "HasKeyboardFocus": true,
+        "Patterns": [
+          "Invoke"
+        ],
+        "Rect": {
+          "X": 20,
+          "Y": 16,
+          "Width": 120,
+          "Height": 32
+        },
+        "Children": []
+      },
+      "rendered_text": [],
+      "script_log": {
+        "Events": [
+          {
+            "Step": "0:pointer_click",
+            "Event": "PointerEntered",
+            "PointerType": "Mouse",
+            "Target": "ContentPresenter:ContentPresenter",
+            "Focused": "none",
+            "State": ""
+          },
+          {
+            "Step": "0:pointer_click",
+            "Event": "PointerPressed",
+            "PointerType": "Mouse",
+            "Target": "ContentPresenter:ContentPresenter",
+            "Focused": "Button:ScriptedButton",
+            "State": ""
+          },
+          {
+            "Step": "0:pointer_click",
+            "Event": "GotFocus",
+            "PointerType": "",
+            "Target": "Button:ScriptedButton",
+            "Focused": "Button:ScriptedButton",
+            "State": "Clicks=0"
+          },
+          {
+            "Step": "0:pointer_click",
+            "Event": "Click",
+            "PointerType": "",
+            "Target": "Button:ScriptedButton",
+            "Focused": "Button:ScriptedButton",
+            "State": "Clicks=1"
+          },
+          {
+            "Step": "0:pointer_click",
+            "Event": "PointerReleased",
+            "PointerType": "Mouse",
+            "Target": "ContentPresenter:ContentPresenter",
+            "Focused": "Button:ScriptedButton",
+            "State": ""
+          },
+          {
+            "Step": "0:pointer_click",
+            "Event": "Tapped",
+            "PointerType": "Mouse",
+            "Target": "ContentPresenter:ContentPresenter",
+            "Focused": "Button:ScriptedButton",
+            "State": ""
+          },
+          {
+            "Step": "0:pointer_click",
+            "Event": "PointerExited",
+            "PointerType": "Mouse",
+            "Target": "Grid",
+            "Focused": "Button:ScriptedButton",
+            "State": ""
+          },
+          {
+            "Step": "1:focus",
+            "Event": "GotFocus",
+            "PointerType": "",
+            "Target": "Button:ScriptedButton",
+            "Focused": "Button:ScriptedButton",
+            "State": "Clicks=1"
+          },
+          {
+            "Step": "2:key_press",
+            "Event": "KeyDown:Space",
+            "PointerType": "",
+            "Target": "Button:ScriptedButton",
+            "Focused": "Button:ScriptedButton",
+            "State": "Clicks=1"
+          },
+          {
+            "Step": "2:key_press",
+            "Event": "Click",
+            "PointerType": "",
+            "Target": "Button:ScriptedButton",
+            "Focused": "Button:ScriptedButton",
+            "State": "Clicks=2"
+          },
+          {
+            "Step": "2:key_press",
+            "Event": "KeyUp:Space",
+            "PointerType": "",
+            "Target": "Button:ScriptedButton",
+            "Focused": "Button:ScriptedButton",
+            "State": "Clicks=2"
+          },
+          {
+            "Step": "3:touch_tap",
+            "Event": "PointerEntered",
+            "PointerType": "Touch",
+            "Target": "ContentPresenter:ContentPresenter",
+            "Focused": "Button:ScriptedButton",
+            "State": ""
+          },
+          {
+            "Step": "3:touch_tap",
+            "Event": "PointerPressed",
+            "PointerType": "Touch",
+            "Target": "ContentPresenter:ContentPresenter",
+            "Focused": "Button:ScriptedButton",
+            "State": ""
+          },
+          {
+            "Step": "3:touch_tap",
+            "Event": "GotFocus",
+            "PointerType": "",
+            "Target": "Button:ScriptedButton",
+            "Focused": "Button:ScriptedButton",
+            "State": "Clicks=2"
+          },
+          {
+            "Step": "3:touch_tap",
+            "Event": "Click",
+            "PointerType": "",
+            "Target": "Button:ScriptedButton",
+            "Focused": "Button:ScriptedButton",
+            "State": "Clicks=3"
+          },
+          {
+            "Step": "3:touch_tap",
+            "Event": "PointerReleased",
+            "PointerType": "Touch",
+            "Target": "ContentPresenter:ContentPresenter",
+            "Focused": "Button:ScriptedButton",
+            "State": ""
+          },
+          {
+            "Step": "3:touch_tap",
+            "Event": "Tapped",
+            "PointerType": "Touch",
+            "Target": "ContentPresenter:ContentPresenter",
+            "Focused": "Button:ScriptedButton",
+            "State": ""
+          },
+          {
+            "Step": "3:touch_tap",
+            "Event": "PointerExited",
+            "PointerType": "Touch",
+            "Target": "ContentPresenter:ContentPresenter",
+            "Focused": "Button:ScriptedButton",
+            "State": ""
+          }
+        ],
+        "FinalState": {
+          "focused": "Button:ScriptedButton",
+          "clicks": 3
+        },
+        "CleanupReleases": []
+      },
+      "sha256": "bc4a6006f3a87477be6f537f3bbebb91766fc5af74678920304d93986196a927",
+      "raw_sha256": "aec1c0e8302d1011f3720d444776ecdfaaeb14f1d126f7c8c13192ae9ae866a3",
+      "case_sha256": "da7fb48d68df6c288006c3145ce87aa5577b9a820409ba9352161f7a054ae982"
+    },
+    {
+      "id": "probe-r4-s1",
+      "control": "probe",
+      "xaml_control": "Border",
+      "theme": "Dark",
+      "scale": 1,
+      "host_rasterization_scale": 1,
+      "effective_rasterization_scale": 1,
+      "scale_mode": "native-dpi",
+      "flow_direction": "LeftToRight",
+      "logical_width": 64,
+      "logical_height": 64,
+      "file": "probe-r4-s1.bgra",
+      "width": 64,
+      "height": 64,
+      "name": "probe-r4-s1",
+      "box_width": 48,
+      "box_height": 48,
+      "radii": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "layout": {
+        "Type": "Grid",
+        "Name": "",
+        "Visibility": "Visible",
+        "IsText": false,
+        "IsIcon": false,
+        "Rect": {
+          "X": 0,
+          "Y": 0,
+          "Width": 64,
+          "Height": 64
+        },
+        "Children": [
+          {
+            "Type": "Border",
+            "Name": "",
+            "Visibility": "Visible",
+            "IsText": false,
+            "IsIcon": false,
+            "Rect": {
+              "X": 8,
+              "Y": 8,
+              "Width": 48,
+              "Height": 48
+            },
+            "Children": []
+          }
+        ]
+      },
+      "automation": {
+        "ControlType": "Border",
+        "Name": "",
+        "AutomationId": "",
+        "IsEnabled": true,
+        "HasKeyboardFocus": false,
+        "Patterns": [],
+        "Rect": {
+          "X": 8,
+          "Y": 8,
+          "Width": 48,
+          "Height": 48
+        },
+        "Children": []
+      },
+      "rendered_text": [],
+      "sha256": "de346a3c0a17ee378d5eb90362cc8d7ed9ed59852675b683ec595362ca1ac563",
+      "raw_sha256": "a2009e315c17585cf9d473300c44953a3111689dbd7da72f319b39303229776d",
+      "case_sha256": "fb44f1c73d84c3acd536956c96ea5870c13aa9e867c8e03ecbd956f727c9da7e"
+    },
+    {
+      "id": "probe-r4-s15",
+      "control": "probe",
+      "xaml_control": "Border",
+      "theme": "Dark",
+      "scale": 1.5,
+      "host_rasterization_scale": 1,
+      "effective_rasterization_scale": 1,
+      "scale_mode": "probe-dip",
+      "flow_direction": "LeftToRight",
+      "logical_width": 64,
+      "logical_height": 64,
+      "file": "probe-r4-s15.bgra",
+      "width": 96,
+      "height": 96,
+      "name": "probe-r4-s15",
+      "box_width": 48,
+      "box_height": 48,
+      "radii": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "layout": {
+        "Type": "Grid",
+        "Name": "",
+        "Visibility": "Visible",
+        "IsText": false,
+        "IsIcon": false,
+        "Rect": {
+          "X": 0,
+          "Y": 0,
+          "Width": 64,
+          "Height": 64
+        },
+        "Children": [
+          {
+            "Type": "Border",
+            "Name": "",
+            "Visibility": "Visible",
+            "IsText": false,
+            "IsIcon": false,
+            "Rect": {
+              "X": 8,
+              "Y": 8,
+              "Width": 48,
+              "Height": 48
+            },
+            "Children": []
+          }
+        ]
+      },
+      "automation": {
+        "ControlType": "Border",
+        "Name": "",
+        "AutomationId": "",
+        "IsEnabled": true,
+        "HasKeyboardFocus": false,
+        "Patterns": [],
+        "Rect": {
+          "X": 8,
+          "Y": 8,
+          "Width": 48,
+          "Height": 48
+        },
+        "Children": []
+      },
+      "rendered_text": [],
+      "sha256": "648f50d897e49893b1467ca31c26f0c2d068150c539fb401df3de2c952d03c0c",
+      "raw_sha256": "284a816910610fa99244fd52b52d10ace9bfc6e640fb64323fb05770527a7cc1",
+      "case_sha256": "8b715e64987c2fa1cbddd5d1e6813e2b96d40b59723b6ef76e0067bbc613c508"
+    },
+    {
+      "id": "probe-r4-s2",
+      "control": "probe",
+      "xaml_control": "Border",
+      "theme": "Dark",
+      "scale": 2,
+      "host_rasterization_scale": 1,
+      "effective_rasterization_scale": 1,
+      "scale_mode": "probe-dip",
+      "flow_direction": "LeftToRight",
+      "logical_width": 64,
+      "logical_height": 64,
+      "file": "probe-r4-s2.bgra",
+      "width": 128,
+      "height": 128,
+      "name": "probe-r4-s2",
+      "box_width": 48,
+      "box_height": 48,
+      "radii": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "layout": {
+        "Type": "Grid",
+        "Name": "",
+        "Visibility": "Visible",
+        "IsText": false,
+        "IsIcon": false,
+        "Rect": {
+          "X": 0,
+          "Y": 0,
+          "Width": 64,
+          "Height": 64
+        },
+        "Children": [
+          {
+            "Type": "Border",
+            "Name": "",
+            "Visibility": "Visible",
+            "IsText": false,
+            "IsIcon": false,
+            "Rect": {
+              "X": 8,
+              "Y": 8,
+              "Width": 48,
+              "Height": 48
+            },
+            "Children": []
+          }
+        ]
+      },
+      "automation": {
+        "ControlType": "Border",
+        "Name": "",
+        "AutomationId": "",
+        "IsEnabled": true,
+        "HasKeyboardFocus": false,
+        "Patterns": [],
+        "Rect": {
+          "X": 8,
+          "Y": 8,
+          "Width": 48,
+          "Height": 48
+        },
+        "Children": []
+      },
+      "rendered_text": [],
+      "sha256": "768ce7b933bb6f191177f77e3c53f562e8bac3845211aa687e2a86ff68a3b498",
+      "raw_sha256": "ab02d5f1b27636e5afa3044faccef5299fd9e6961d0e91983b0d6f615c5a87f3",
+      "case_sha256": "2ba3ac589476608c7f72a2acf101d251fd47b02540e8d4ed97b13251b0d810bd"
+    },
+    {
+      "id": "probe-r8-s1",
+      "control": "probe",
+      "xaml_control": "Border",
+      "theme": "Dark",
+      "scale": 1,
+      "host_rasterization_scale": 1,
+      "effective_rasterization_scale": 1,
+      "scale_mode": "native-dpi",
+      "flow_direction": "LeftToRight",
+      "logical_width": 64,
+      "logical_height": 64,
+      "file": "probe-r8-s1.bgra",
+      "width": 64,
+      "height": 64,
+      "name": "probe-r8-s1",
+      "box_width": 48,
+      "box_height": 48,
+      "radii": [
+        8,
+        8,
+        8,
+        8
+      ],
+      "layout": {
+        "Type": "Grid",
+        "Name": "",
+        "Visibility": "Visible",
+        "IsText": false,
+        "IsIcon": false,
+        "Rect": {
+          "X": 0,
+          "Y": 0,
+          "Width": 64,
+          "Height": 64
+        },
+        "Children": [
+          {
+            "Type": "Border",
+            "Name": "",
+            "Visibility": "Visible",
+            "IsText": false,
+            "IsIcon": false,
+            "Rect": {
+              "X": 8,
+              "Y": 8,
+              "Width": 48,
+              "Height": 48
+            },
+            "Children": []
+          }
+        ]
+      },
+      "automation": {
+        "ControlType": "Border",
+        "Name": "",
+        "AutomationId": "",
+        "IsEnabled": true,
+        "HasKeyboardFocus": false,
+        "Patterns": [],
+        "Rect": {
+          "X": 8,
+          "Y": 8,
+          "Width": 48,
+          "Height": 48
+        },
+        "Children": []
+      },
+      "rendered_text": [],
+      "sha256": "6f2766787504b8437bb45993ef03ad4336713008997b318484a00a7715d03d65",
+      "raw_sha256": "43838839618589c83baf64739d99f0c3f04ede023af003e3e574bfc8be7bdd9d",
+      "case_sha256": "c15ee936496561586d8f62cd80ac8bc0cbbb969d9d86a8a85cd5f7a26902e001"
+    },
+    {
+      "id": "probe-r8-s15",
+      "control": "probe",
+      "xaml_control": "Border",
+      "theme": "Dark",
+      "scale": 1.5,
+      "host_rasterization_scale": 1,
+      "effective_rasterization_scale": 1,
+      "scale_mode": "probe-dip",
+      "flow_direction": "LeftToRight",
+      "logical_width": 64,
+      "logical_height": 64,
+      "file": "probe-r8-s15.bgra",
+      "width": 96,
+      "height": 96,
+      "name": "probe-r8-s15",
+      "box_width": 48,
+      "box_height": 48,
+      "radii": [
+        8,
+        8,
+        8,
+        8
+      ],
+      "layout": {
+        "Type": "Grid",
+        "Name": "",
+        "Visibility": "Visible",
+        "IsText": false,
+        "IsIcon": false,
+        "Rect": {
+          "X": 0,
+          "Y": 0,
+          "Width": 64,
+          "Height": 64
+        },
+        "Children": [
+          {
+            "Type": "Border",
+            "Name": "",
+            "Visibility": "Visible",
+            "IsText": false,
+            "IsIcon": false,
+            "Rect": {
+              "X": 8,
+              "Y": 8,
+              "Width": 48,
+              "Height": 48
+            },
+            "Children": []
+          }
+        ]
+      },
+      "automation": {
+        "ControlType": "Border",
+        "Name": "",
+        "AutomationId": "",
+        "IsEnabled": true,
+        "HasKeyboardFocus": false,
+        "Patterns": [],
+        "Rect": {
+          "X": 8,
+          "Y": 8,
+          "Width": 48,
+          "Height": 48
+        },
+        "Children": []
+      },
+      "rendered_text": [],
+      "sha256": "c097dbd7df69f63fd3e6e59a308189342df893a5070387aa22924da655854b9e",
+      "raw_sha256": "f3a06a34352fcbd3be8f0c2c1ba029eb501945566e6425afa6a0ea68382f9897",
+      "case_sha256": "78c00c7e4816b836450c4532192316f4446667246608af5cb951392cdddaaf9a"
+    },
+    {
+      "id": "probe-r8-s2",
+      "control": "probe",
+      "xaml_control": "Border",
+      "theme": "Dark",
+      "scale": 2,
+      "host_rasterization_scale": 1,
+      "effective_rasterization_scale": 1,
+      "scale_mode": "probe-dip",
+      "flow_direction": "LeftToRight",
+      "logical_width": 64,
+      "logical_height": 64,
+      "file": "probe-r8-s2.bgra",
+      "width": 128,
+      "height": 128,
+      "name": "probe-r8-s2",
+      "box_width": 48,
+      "box_height": 48,
+      "radii": [
+        8,
+        8,
+        8,
+        8
+      ],
+      "layout": {
+        "Type": "Grid",
+        "Name": "",
+        "Visibility": "Visible",
+        "IsText": false,
+        "IsIcon": false,
+        "Rect": {
+          "X": 0,
+          "Y": 0,
+          "Width": 64,
+          "Height": 64
+        },
+        "Children": [
+          {
+            "Type": "Border",
+            "Name": "",
+            "Visibility": "Visible",
+            "IsText": false,
+            "IsIcon": false,
+            "Rect": {
+              "X": 8,
+              "Y": 8,
+              "Width": 48,
+              "Height": 48
+            },
+            "Children": []
+          }
+        ]
+      },
+      "automation": {
+        "ControlType": "Border",
+        "Name": "",
+        "AutomationId": "",
+        "IsEnabled": true,
+        "HasKeyboardFocus": false,
+        "Patterns": [],
+        "Rect": {
+          "X": 8,
+          "Y": 8,
+          "Width": 48,
+          "Height": 48
+        },
+        "Children": []
+      },
+      "rendered_text": [],
+      "sha256": "846de5f32631ca929c95f4acbaf598e0b1a46ca89a298be84203b68921c4fe30",
+      "raw_sha256": "9d35b03b19be278f2f5af443426c00216881b08cefa76b88943debe3906c3dff",
+      "case_sha256": "2c3d0b0aae989c1428a034f850c5a2d01d4b19a29affad56082887dd4ebdb55f"
+    },
+    {
+      "id": "probe-r16-s1",
+      "control": "probe",
+      "xaml_control": "Border",
+      "theme": "Dark",
+      "scale": 1,
+      "host_rasterization_scale": 1,
+      "effective_rasterization_scale": 1,
+      "scale_mode": "native-dpi",
+      "flow_direction": "LeftToRight",
+      "logical_width": 64,
+      "logical_height": 64,
+      "file": "probe-r16-s1.bgra",
+      "width": 64,
+      "height": 64,
+      "name": "probe-r16-s1",
+      "box_width": 48,
+      "box_height": 48,
+      "radii": [
+        16,
+        16,
+        16,
+        16
+      ],
+      "layout": {
+        "Type": "Grid",
+        "Name": "",
+        "Visibility": "Visible",
+        "IsText": false,
+        "IsIcon": false,
+        "Rect": {
+          "X": 0,
+          "Y": 0,
+          "Width": 64,
+          "Height": 64
+        },
+        "Children": [
+          {
+            "Type": "Border",
+            "Name": "",
+            "Visibility": "Visible",
+            "IsText": false,
+            "IsIcon": false,
+            "Rect": {
+              "X": 8,
+              "Y": 8,
+              "Width": 48,
+              "Height": 48
+            },
+            "Children": []
+          }
+        ]
+      },
+      "automation": {
+        "ControlType": "Border",
+        "Name": "",
+        "AutomationId": "",
+        "IsEnabled": true,
+        "HasKeyboardFocus": false,
+        "Patterns": [],
+        "Rect": {
+          "X": 8,
+          "Y": 8,
+          "Width": 48,
+          "Height": 48
+        },
+        "Children": []
+      },
+      "rendered_text": [],
+      "sha256": "dae95284b85804768c749f52ca21454872c67f8bc187922e57e660a7a0c0dd76",
+      "raw_sha256": "571e7bfe461b548b016eba0599f96b490c98a310db0e03af2492f6fffda4a4a0",
+      "case_sha256": "c318d9ce5d6a98f1c911dde758b35e2d69ae1688b72b90fb861e343caf0d3d23"
+    },
+    {
+      "id": "probe-r16-s15",
+      "control": "probe",
+      "xaml_control": "Border",
+      "theme": "Dark",
+      "scale": 1.5,
+      "host_rasterization_scale": 1,
+      "effective_rasterization_scale": 1,
+      "scale_mode": "probe-dip",
+      "flow_direction": "LeftToRight",
+      "logical_width": 64,
+      "logical_height": 64,
+      "file": "probe-r16-s15.bgra",
+      "width": 96,
+      "height": 96,
+      "name": "probe-r16-s15",
+      "box_width": 48,
+      "box_height": 48,
+      "radii": [
+        16,
+        16,
+        16,
+        16
+      ],
+      "layout": {
+        "Type": "Grid",
+        "Name": "",
+        "Visibility": "Visible",
+        "IsText": false,
+        "IsIcon": false,
+        "Rect": {
+          "X": 0,
+          "Y": 0,
+          "Width": 64,
+          "Height": 64
+        },
+        "Children": [
+          {
+            "Type": "Border",
+            "Name": "",
+            "Visibility": "Visible",
+            "IsText": false,
+            "IsIcon": false,
+            "Rect": {
+              "X": 8,
+              "Y": 8,
+              "Width": 48,
+              "Height": 48
+            },
+            "Children": []
+          }
+        ]
+      },
+      "automation": {
+        "ControlType": "Border",
+        "Name": "",
+        "AutomationId": "",
+        "IsEnabled": true,
+        "HasKeyboardFocus": false,
+        "Patterns": [],
+        "Rect": {
+          "X": 8,
+          "Y": 8,
+          "Width": 48,
+          "Height": 48
+        },
+        "Children": []
+      },
+      "rendered_text": [],
+      "sha256": "4d5ea43144503ef566f0289b65cb71b9b10933ea1f1bc375da2a314848bb646a",
+      "raw_sha256": "2050c92ed008bd545554635983f8f59375bf8ebc1af05c3b504327027f336808",
+      "case_sha256": "34bdfe09fdba07de1084766ca6eb4866f670b7a6432de6f907c55dec6827a363"
+    },
+    {
+      "id": "probe-r16-s2",
+      "control": "probe",
+      "xaml_control": "Border",
+      "theme": "Dark",
+      "scale": 2,
+      "host_rasterization_scale": 1,
+      "effective_rasterization_scale": 1,
+      "scale_mode": "probe-dip",
+      "flow_direction": "LeftToRight",
+      "logical_width": 64,
+      "logical_height": 64,
+      "file": "probe-r16-s2.bgra",
+      "width": 128,
+      "height": 128,
+      "name": "probe-r16-s2",
+      "box_width": 48,
+      "box_height": 48,
+      "radii": [
+        16,
+        16,
+        16,
+        16
+      ],
+      "layout": {
+        "Type": "Grid",
+        "Name": "",
+        "Visibility": "Visible",
+        "IsText": false,
+        "IsIcon": false,
+        "Rect": {
+          "X": 0,
+          "Y": 0,
+          "Width": 64,
+          "Height": 64
+        },
+        "Children": [
+          {
+            "Type": "Border",
+            "Name": "",
+            "Visibility": "Visible",
+            "IsText": false,
+            "IsIcon": false,
+            "Rect": {
+              "X": 8,
+              "Y": 8,
+              "Width": 48,
+              "Height": 48
+            },
+            "Children": []
+          }
+        ]
+      },
+      "automation": {
+        "ControlType": "Border",
+        "Name": "",
+        "AutomationId": "",
+        "IsEnabled": true,
+        "HasKeyboardFocus": false,
+        "Patterns": [],
+        "Rect": {
+          "X": 8,
+          "Y": 8,
+          "Width": 48,
+          "Height": 48
+        },
+        "Children": []
+      },
+      "rendered_text": [],
+      "sha256": "660a6ddd280eae25468c92ddfe7de9921658f4814fa1f9498fb6e807fa6d6c5e",
+      "raw_sha256": "47017785d7532dda5413866703e4b80b71e7854ca255bf59fcac36a3af81db28",
+      "case_sha256": "2cebf5a80202f5945de02e991203358b34ed7db7617bcf49da48e51c2c879641"
+    },
+    {
+      "id": "probe-asym-s1",
+      "control": "probe",
+      "xaml_control": "Border",
+      "theme": "Dark",
+      "scale": 1,
+      "host_rasterization_scale": 1,
+      "effective_rasterization_scale": 1,
+      "scale_mode": "native-dpi",
+      "flow_direction": "LeftToRight",
+      "logical_width": 64,
+      "logical_height": 64,
+      "file": "probe-asym-s1.bgra",
+      "width": 64,
+      "height": 64,
+      "name": "probe-asym-s1",
+      "box_width": 40,
+      "box_height": 20,
+      "radii": [
+        16,
+        0,
+        0,
+        0
+      ],
+      "layout": {
+        "Type": "Grid",
+        "Name": "",
+        "Visibility": "Visible",
+        "IsText": false,
+        "IsIcon": false,
+        "Rect": {
+          "X": 0,
+          "Y": 0,
+          "Width": 64,
+          "Height": 64
+        },
+        "Children": [
+          {
+            "Type": "Border",
+            "Name": "",
+            "Visibility": "Visible",
+            "IsText": false,
+            "IsIcon": false,
+            "Rect": {
+              "X": 12,
+              "Y": 22,
+              "Width": 40,
+              "Height": 20
+            },
+            "Children": []
+          }
+        ]
+      },
+      "automation": {
+        "ControlType": "Border",
+        "Name": "",
+        "AutomationId": "",
+        "IsEnabled": true,
+        "HasKeyboardFocus": false,
+        "Patterns": [],
+        "Rect": {
+          "X": 12,
+          "Y": 22,
+          "Width": 40,
+          "Height": 20
+        },
+        "Children": []
+      },
+      "rendered_text": [],
+      "sha256": "65535c69973ded413f6048d63499efaa4305cdcd84e9ae52492073b76597bc3d",
+      "raw_sha256": "426b0f392afe93ae03581e17822ca9168ec34d82d952eb52ace68591314860f2",
+      "case_sha256": "ade99fde0642bacdff1d1e24b8fe50d471f53c6327ef1e61fa32dbde1f750188"
+    }
+  ],
+  "provenance": {
+    "version": "1.8.260921001",
+    "winui_component": {
+      "name": "Microsoft.WindowsAppSDK.WinUI",
+      "version": "1.8.260803003",
+      "content_hash": "yQFFlQ6IQj4dpDqGvMghRUQMAYlnu+hhf1unvkf4ymtdWDww+UotPi+MPTJyDc7x+xEyBXfXnlXZVk0NG0eMrA==",
+      "dll_file_version": "3.1.8.2608"
+    },
+    "package_source_commit": "b497e527e22752d08aabb176820923028f16f003",
+    "package_sha256": "d07b2b78a9a367ad508db36a64d038b603e32fdb0e14c2f905e371e390709781",
+    "pin_sha256": "089167a2197df8d90590c5afc5eb39e3a2684306f4ee767bec4e1f11c4525ae3",
+    "template_data_sha256": "c18952d256feffe7f332bd013b6da88ba4c4bbfc52c26855d90fa2ec2c2811e1",
+    "templates_sha256": "b01bcd2083710ea4950a700aaaa6a2ebc46c6e9e334e61843f75f1e09e1b74ee"
+  }
+}

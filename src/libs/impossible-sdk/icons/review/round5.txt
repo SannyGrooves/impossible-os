@@ -1,0 +1,111 @@
+ChevronDown      gates: OK
+ChevronUp        gates: OK
+ChevronLeft      gates: OK
+ChevronRight     gates: OK
+FavoriteStar     gates: OK
+FavoriteStarFill gates: OK
+Calendar         gates: OK
+AspectRatio      gates: OK
+Picture          gates: OK
+FastForward      gates: OK
+Rewind           gates: OK
+MiracastLogoSmall gates: OK
+PlaybackRate1x   gates: OK
+ScrollUpDown     gates: OK
+SkipBack10       gates: OK
+SkipForward30    gates: OK
+Pin              gates: OK
+NewWindow        gates: OK
+OpenInNewWindow  gates: OK
+TaskView         gates: OK
+Delete           gates: OK
+Edit             gates: OK
+Save             gates: OK
+SaveAs           gates: OK
+Cut              gates: OK
+Paste            gates: OK
+Rename           gates: OK
+Share            gates: OK
+Sync             gates: OK
+Refresh          gates: OK
+Filter           gates: OK
+Print            gates: OK
+Send             gates: OK
+Tag              gates: OK
+HeartFill        gates: OK
+Like             gates: OK
+Hide             gates: OK
+Lock             gates: OK
+Unlock           gates: OK
+Help             gates: OK
+Warning          gates: OK
+Important        gates: OK
+History          gates: OK
+ChevronDown      Astra: PASS
+ChevronUp        Astra: PASS
+ChevronLeft      Astra: PASS
+ChevronRight     Astra: PASS
+FavoriteStar     Astra: PASS
+FavoriteStarFill Astra: FIX
+    - Regular, 16 px and 20 px: the star spans about 12.8 px and 16 px respectively, short of the required 14 px and 18 px live widths. Scale the whole silhouette uniformly at each size so the left and right tips reach x=1 and x=15 at 16 px, and x=1 and x=19 at 20 px. Keep the apex horizontally centred.
+Calendar         Astra: FIX
+    - In Filled at both 16 px and 20 px, the horizontal header cutout has half-pixel top and bottom edges, leaving only one fully clear pixel row. Snap both straight edges to whole-pixel boundaries at each size so the cutout has two fully clear rows through its straight section. Keep the ends rounded.
+AspectRatio      Astra: PASS
+Picture          Astra: FIX
+    - At 16 and 20 px, the Filled mountain floats inside the frame. In Regular and Accent, its slopes meet the left and bottom edges and define a landscape. Extend the Filled knockout along those same slopes to the frame’s inner edges, preserving the 1 px outer rim.
+FastForward      Astra: FIX
+    - Both triangles together span only 13 px at 16 px and 17 px at 20 px in Regular and Filled. The rear edge has a 1 px left margin, while the leading tip leaves 2 px on the right. Move the second triangle 1 px right at each size. This fills the required width, keeps the triangles identical and preserves their vertical apex alignment.
+Rewind           Astra: FIX
+    - At 16 and 20 px in both Regular and Filled, the triangle pair falls 1 px short of the live area in both dimensions, leaving extra space at the left and bottom. Expand the pair to span 1..15 at 16 px and 1..19 at 20 px, preserving equal triangles, crisp vertical backs and at least 1 px of clear space between them.
+MiracastLogoSmall Astra: FIX
+    - At 16 px in Regular and Accent, the screen’s bottom edge touches the antialiased fringe of the outer broadcast arc. Trim the left end of that edge by 1 px in the 16 px drawing so a full clear pixel separates the two, as it does at 20 px.
+PlaybackRate1x   Astra: PASS
+ScrollUpDown     Astra: PASS
+SkipBack10       Astra: FIX
+    - At 16 px in Regular and Accent, the lower arm of the arrowhead ends less than 1 px above the upper-left curve of the 0. Shorten that arm until its round cap clears the 0 by a full pixel.
+SkipForward30    Astra: FIX
+    - At 16 px and 20 px in both Regular and Accent, the left end of the 3’s top bar touches the upper-left arc. The shapes merge in Regular, and only the colour change separates them in Accent. Cut back the arc locally to leave at least 1 clear pixel around the bar at both sizes.
+Pin              Astra: FIX
+    - At 16 px and 20 px in Regular, Filled and Accent, the head reads as a lampshade on a stem. Give the pushpin a shallow top lip that projects beyond a narrower neck, keeping the flared lower shoulder. Carry that silhouette through all three styles so the pin is recognizable even in Filled.
+NewWindow        Astra: FIX
+    - At 16 px and 20 px in Regular, Filled and Accent, the square body has no window-specific detail. The plus reads as “new,” but the object could just as easily be a tile. Add a crisp 1 px title-bar divider below the plus, keeping at least 1 px clear of it. Knock the divider out in Filled and keep only the plus coloured in Accent.
+OpenInNewWindow  Astra: PASS
+TaskView         Astra: PASS
+Delete           Astra: FIX
+    - In Filled at both 16 px and 20 px, the two vertical cutouts have grey fringes along their straight sides, leaving only one fully clear pixel across each slot. Snap the sidewalls to whole-pixel boundaries at each size so each slot has at least two fully clear columns through its straight section. Keep the rounded ends and equal spacing.
+Edit             Astra: FIX
+    - At 16 px in Regular and Accent, the counter inside the sharpened tip collapses to one clear pixel, making the point look blunt. Move the diagonal tip divider one grid step toward the eraser to open a counter at least 2 px wide. Align the Filled knockout with the revised divider.
+    - At 16 and 20 px in Accent, blue marks only the divider across the pencil, while the writing point stays black. Apply the accent to the complete nib outline and keep the barrel and eraser neutral.
+Save             Astra: PASS
+SaveAs           Astra: FIX
+    - In Regular and Accent at 16 px, the pencil’s barrel ends short of its diagonal crossbar on both sides. The crossbar and detached nib break into specks where the disk’s bottom edge resumes. Join the barrel sides to the crossbar and simplify the nib into one clean point. Preserve the 1 px cutback in the disk around the pencil. Carry the same pencil contour through at 20 px.
+Cut              Astra: FIX
+    - At 16 px and 20 px in both Regular and Accent, the rear blade loses its break at the crossing. The two diagonals read as a continuous X. Cut back both ends of the rear blade at the crossing until a clear 1 px gap survives rasterization on each side of the foreground blade.
+Paste            Astra: PASS
+Rename           Astra: PASS
+Share            Astra: PASS
+Sync             Astra: FIX
+    - Accent at 16 px and 20 px colours both arrowheads. Keep the upper-right arrowhead blue and return the lower-left arrowhead to the arc colour so only one part carries the accent.
+Refresh          Astra: FIX
+    - At 16 px and 20 px in both Regular and Accent, the loop sits half a pixel left of centre. Its right margin is a full pixel wider than its left, and the opening at the upper right adds to the leftward bias. Move the whole glyph 0.5 px right in each size-specific drawing.
+Filter           Astra: FIX
+    - In Regular and Filled at both 16 px and 20 px, the top rim starts on grid line 2 while the stem tip reaches the lower live-area boundary. Raise the rim to line 1 and extend the shoulders to meet it, keeping the rim one pixel thick in Regular. This fills the live height and gives both styles equal top and bottom margins.
+Print            Astra: PASS
+Send             Astra: FIX
+    - At 16 and 20 px in all three styles, the rounded tail corners and nose fall short of the horizontal live-area guides. Extend the outer contour to x=1 and x=15 at 16 px and x=1 and x=19 at 20 px, preserving the 1-unit outline.
+    - In Filled at 16 and 20 px, the rounded left end of the knocked-out fold meets the rear notch at a single point. Open the fold directly into the notch with a full 1 px of clearance, keeping the inner end round.
+Tag              Astra: PASS
+HeartFill        Astra: FIX
+    - In the regular style at 16 px and 20 px, the shallow centre notch nearly disappears at true size, so the two lobes read as one broad crown. Deepen the notch by about 1 grid unit and ease both inner curves into it, preserving the outer width and centred tip.
+Like             Astra: PASS
+Hide             Astra: FIX
+    - In Filled at 16 px, the slash clearance leaves two tiny pupil fragments that read as grey specks. They remain weak at 20 px. Enlarge the filled pupil and its surrounding knockout together until both fragments read clearly, preserving the 1 px clearance along the slash and the existing outer eye silhouette.
+Lock             Astra: PASS
+Unlock           Astra: PASS
+Help             Astra: PASS
+Warning          Astra: FIX
+    - The triangle is undersized in both Regular and Filled. Its outer contour spans about 12.4 units at 16 px and 17 px at 20 px, short of the 14 px and 18 px live spans. Enlarge the shared triangle contour proportionally at each size, keeping the base on a whole-pixel edge, the exclamation mark on its current centre column and the Regular outline 1 px thick.
+Important        Astra: PASS
+History          Astra: FIX
+    - In Regular and Accent at both 16 and 20 px, the arrowhead’s left tip extends past the live area and its right arm merges visually with the returning arc. At 16 px the head reads as a dark knot on the clock rim. Move the turn slightly inward and open the angle between the right arm and the arc so the counterclockwise arrow reads clearly in one colour.
+done

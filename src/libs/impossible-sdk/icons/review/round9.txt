@@ -1,0 +1,51 @@
+Document         gates: OK
+OpenFolderHorizontal gates: OK
+NewFolder        gates: OK
+MoveToFolder     gates: OK
+ZipFolder        gates: OK
+MusicNote        gates: OK
+Library          gates: OK
+USB              gates: OK
+Network          gates: OK
+Cloud            gates: OK
+GridView         gates: OK
+Home             gates: OK
+Play             gates: OK
+Stop             gates: OK
+RepeatAll        gates: OK
+Shuffle          gates: OK
+FontSize         gates: OK
+Highlight        gates: OK
+Document         Astra: PASS
+OpenFolderHorizontal Astra: PASS
+NewFolder        Astra: FIX
+    - Filled, 16 px and 20 px: the folder fill leaves a detached dark fleck at the lower right of the plus. Extend the cutback to remove that corner remnant at both sizes, preserving the 1 px clear gap around the plus.
+MoveToFolder     Astra: FIX
+    - Filled, 16 and 20 px: The arrow knockout leaves a detached strip of folder below the shaft at the lower left. It reads as a second dash at true size. Remove that strip so the folder base resumes only to the right of the arrowhead, as it does in Regular.
+ZipFolder        Astra: FIX
+    - At 16 px in all three styles, the top zipper tooth touches the vertical edge of the page fold. In Filled, the two cutouts merge. Shift the tooth 1 px left and adjust the other teeth to preserve their stagger and leave 1 clear px beside the fold.
+    - At 16 px in Regular and Accent, the bottom of the zipper pull touches the page baseline. Shorten the pull by raising its bottom edge 1 px, keeping the top fixed. This preserves a 2 px counter and gives the pull the clearance visible at 20 px.
+MusicNote        Astra: PASS
+Library          Astra: FIX
+    - Filled, 16 px and 20 px: the label cutouts on all three spines are only 1 px high. At 20 px their ends also render grey, making the labels read as pinholes. Give each cutout a clear 2 by 2 px opening and align it to whole pixels at each size, preserving the outer book silhouettes.
+USB              Astra: PASS
+Network          Astra: FIX
+    - At 20 px in Regular, Filled and Accent, the nodes stay 5 by 5 px while the stem above the crossbar grows from 1 to 4 px. This makes the nodes look undersized and the upper stem disproportionately long. Enlarge the three nodes equally and move the crossbar up so the upper stem is shorter than the two lower stems, as it is at 16 px.
+Cloud            Astra: FIX
+    - At 16 px, the flat base falls halfway between pixel rows in both styles. The regular stroke splits across two gray rows, and the filled silhouette ends in a gray fringe. Snap the shared bottom edge to y=13 and the regular inner edge to y=12, blending the lower curves into the base. Preserve the crisp 20 px base.
+GridView         Astra: PASS
+Home             Astra: PASS
+Play             Astra: FIX
+    - At 16 px in both Regular and Filled, the rounded upper-left and lower-left corners extend past the 1..15 live area, leaving faint pixels in the first and last rows. Pull both corners inward vertically until their outer extrema land at y=1 and y=15. Keep the apex at y=8 and use the same corrected silhouette for both styles.
+Stop             Astra: PASS
+RepeatAll        Astra: FIX
+    - At 16 and 20 px in Regular and Accent, the arrow pair has 2 px clear above and 3 px below. Move the lower arrow down 1 px at each size to centre the pair while keeping both shafts crisp.
+    - At 16 and 20 px in Accent, both arrowheads are blue. Keep the upper right-pointing head blue and return the lower left-pointing head to the foreground colour so the accent identifies one part.
+Shuffle          Astra: FIX
+    - At 16 px and 20 px in both regular and accent, the descending branch closes up against the rising shaft, turning the crossover into a continuous X. Cut back both ends of the descending branch in each raster size until a 1 px clear gap survives on both sides of the rising shaft, as it does in the vector.
+FontSize         Astra: FIX
+    - At 16 px in Regular and Accent, the small A’s counter has only one clear pixel row before the crossbar. Lower its crossbar by one pixel so the counter has a clear 2 × 2 px opening.
+Highlight        Astra: FIX
+    - At 16 and 20 px in all three styles, the pointed triangular nib reads as a pencil. Give the marker a short, flat chisel edge and bring that edge within one clear pixel of the swatch so the two read as a single action.
+    - At 16 px in Regular and Accent, the triangular nib counter collapses to a single clear pixel surrounded by grey. Reshape the nib so its opening retains at least two clear pixels across at 16 px, and carry that contour through to 20 px.
+done

@@ -1,0 +1,186 @@
+FavoriteStarFill gates: OK
+Calendar         gates: OK
+Picture          gates: OK
+FastForward      gates: OK
+Rewind           gates: OK
+MiracastLogoSmall gates: OK
+SkipBack10       gates: OK
+SkipForward30    gates: OK
+Pin              gates: OK
+NewWindow        gates: OK
+Delete           gates: OK
+Edit             gates: OK
+SaveAs           gates: OK
+Cut              gates: OK
+Sync             gates: OK
+Refresh          gates: OK
+Filter           gates: OK
+Send             gates: OK
+HeartFill        gates: OK
+Hide             gates: OK
+Warning          gates: OK
+History          gates: OK
+System           gates: OK
+TVMonitor        gates: OK
+Devices          gates: OK
+Personalize      gates: OK
+AllApps          gates: OK
+TimeLanguage     gates: OK
+Game             gates: OK
+EaseOfAccess     gates: OK
+UpdateRestore    gates: OK
+Bluetooth        gates: OK
+Wifi             gates: OK
+Battery10        gates: OK
+BatteryCharging9 gates: OK
+PowerButton      gates: OK
+Brightness       gates: OK
+Volume           gates: OK
+Volume0          gates: OK
+Volume1          gates: OK
+Mute             gates: OK
+Airplane         gates: OK
+QuietHours       gates: OK
+MapPin           gates: OK
+Microphone       gates: OK
+Camera           gates: OK
+Speakers         gates: OK
+Headphone        gates: OK
+KeyboardClassic  gates: OK
+Mouse            gates: OK
+Project          gates: OK
+Ringer           gates: OK
+ActionCenter     gates: OK
+Feedback         gates: OK
+Lightbulb        gates: OK
+Color            gates: OK
+Font             gates: OK
+Emoji            gates: OK
+LocaleLanguage   gates: OK
+Globe            gates: OK
+DeveloperTools   gates: OK
+Shop             gates: OK
+SignOut          gates: OK
+Diagnostic       gates: OK
+Calculator       gates: OK
+Repair           gates: OK
+FavoriteStarFill Astra: FIX
+    - The Regular star’s rounded side tips stop short of the 1..15 live-area guides on the 16-unit master. Widen the star uniformly about its centre until the visible tips reach both guides, and preserve the 1..19 span at 20 px.
+Calendar         Astra: FIX
+    - At 16 and 20 px, the Filled header reads as a calculator display. The narrow pill sits below a heavy solid band, while the Regular header has a full-width divider. Knock out the Regular header opening in the same position, keeping its 1 px frame and divider. Preserve the outer silhouette and the five date knockouts.
+Picture          Astra: PASS
+FastForward      Astra: PASS
+Rewind           Astra: PASS
+MiracastLogoSmall Astra: PASS
+SkipBack10       Astra: FIX
+    - At 16 px in Regular and Accent, the arrowhead’s lower arm runs too close to the returning arc. The two merge into a dark wedge, weakening the backward cue. Angle the lower arm farther downward so a clear pixel opens between its free end and the arc.
+    - At 16 px in both styles, the upper arrowhead cap starts about half a unit inside the top live-area guide while the loop reaches the bottom guide. Extend the upper arm to the top guide so the glyph spans the full 14-unit live height.
+SkipForward30    Astra: FIX
+    - At 16 px in Regular and Accent, the lower bowl of the 3 comes within half a pixel of the 0, so the digits run together. Pull the right side of the 3 inward until a full clear pixel separates the digits, preserving the 1 px stroke and the 0’s counter.
+    - At 16 px in both styles, the lower-right curve of the 0 sits less than 1 px from the return arc. Shift the numeral pair slightly left to give the 0 a full pixel of clearance.
+Pin              Astra: PASS
+NewWindow        Astra: FIX
+    - In Filled at 16 px and 20 px, the horizontal knockout inside the window is only 1 px high, below the 2 px minimum for an enclosed counter. Extend it downward by 1 px at each size, keeping its rounded ends and the outer silhouette intact.
+Delete           Astra: PASS
+Edit             Astra: FIX
+    - At 16 px in Regular and Accent, the triangular pencil tip has only one clear interior pixel. Move the diagonal tip divider one pixel toward the eraser so the opening spans at least two clear pixels, while keeping the point and outer silhouette fixed.
+SaveAs           Astra: FIX
+    - At 16 and 20 px in Regular and Accent, the pencil reads as an open chevron and a detached triangle. Filled makes the same split look like a diamond and a pointer. Join the barrel to the nib with continuous outer edges in all three styles, keeping the 1 px clearance around the pencil where it overlaps the disk.
+    - At 16 and 20 px in Regular and Accent, the triangular nib counter closes into gray pixels and makes the tip look blunt. Use a solid tapered nib and keep the barrel counter at least 2 px wide.
+Cut              Astra: FIX
+    - In Regular and Accent at 16 px and 20 px, the front blade ends just short of the right finger loop, and the loop has a notch at its upper left. Close the loop and join the blade to its rim, as on the left handle. Keep the 1 px clearance at the blade crossing.
+Sync             Astra: PASS
+Refresh          Astra: PASS
+Filter           Astra: PASS
+Send             Astra: FIX
+    - At 16 px and 20 px in all three styles, the rounded nose spills into the right margin, leaving a grey pixel in the last column. The rear corners also extend slightly past the left live-area guide. Inset the rear corners and pull the nose back until the outer silhouette meets both live-area guides. Apply the same contour to all three styles.
+HeartFill        Astra: PASS
+Hide             Astra: PASS
+Warning          Astra: PASS
+History          Astra: PASS
+System           Astra: FIX
+    - In Regular and Filled at both 16 px and 20 px, the monitor has 2 px above the screen and only 1 px below the stand. Move the stand up 1 px. This centres the silhouette vertically and leaves a clear gap of 1 px at 16 px and 2 px at 20 px.
+TVMonitor        Astra: PASS
+Devices          Astra: PASS
+Personalize      Astra: FIX
+    - At 16 and 20 px in all styles, the circular silhouette and square paint dabs read as a perforated disc. Shape the lower-right edge into a palette grip and round the three dabs into paint wells. Use the same outer contour in all styles.
+    - At both sizes in Regular and Accent, the thumbhole ring touches the right paint dab above and merges with the outer rim below-right. In Filled, the dab and thumbhole meet at a corner. Reposition or resize them to leave at least 1 px of clear separation in Regular and Accent and a 1 px solid bridge in Filled. Keep the thumbhole opening at least 2 px wide.
+AllApps          Astra: PASS
+TimeLanguage     Astra: FIX
+    - At 16 px in Regular and Accent, the clock hands touch the rim at 12 and 3 o’clock. Shorten both hands so 1 clear pixel separates each tip from the rim.
+    - At 20 px in all three styles, the combined silhouette spans 17 px and sits low and right, with 2 px of margin at the top and left and 1 px at the bottom and right. Refit the globe to the top and left live-area guides while preserving its circular shape and the 1 px gap around the clock.
+Game             Astra: FIX
+    - At 16 px in Regular and Accent, the square button touches the sloping right rim at its upper-right corner. Move the button 1 px left so a full clear pixel separates it from the rim. Apply the same shift to the Filled knockout to keep the controls aligned across states.
+EaseOfAccess     Astra: PASS
+UpdateRestore    Astra: FIX
+    - In Regular and Accent at 16 and 20 px, the lower wing of the circular arrow nearly follows the arc beneath it. The two merge into a dark wedge, so the outer arrow loses its direction at true size. Adjust the arc’s approach so it enters the arrowhead horizontally, with a clear pixel of white space between the lower wing and the arc before they join at the tip.
+Bluetooth        Astra: PASS
+Wifi             Astra: FIX
+    - At 16 px in Regular and Accent, the outer arc’s round ends extend about 0.25 px past each live-area guide. Bring each endpoint inward by 0.25 px so the visible caps land on x=1 and x=15.
+    - At 16 and 20 px, Accent colours both the dot and the innermost arc. Keep the dot in accent and return the innermost arc to the foreground colour so only one part is highlighted.
+Battery10        Astra: FIX
+    - Filled, 16 and 20 px: the knockout removes the entire charge bar. The heavy rim reads as an empty battery, reversing the meaning when selected. Keep the outer silhouette and retain a solid charge bar with a 1 px clear gap around it and a slightly wider gap at the terminal end.
+    - Regular, 16 and 20 px: the charge bar has equal clearance at both ends, so it reads as fully charged. Shorten it by 1 px at the terminal end to show a small reserve of empty space.
+BatteryCharging9 Astra: FIX
+    - At 16 px in all three styles, the charging bolt reads as a bent arrow. Its upper and lower tips land in the same column, and the lower diagonal is too short to establish the lightning shape. Redraw the bolt with the upper tip to the right of the lower tip and enough diagonal run on both sides of the middle bar to read at true size. Carry that shape through the 20 px drawing, the Filled knockout and the Accent detail.
+PowerButton      Astra: FIX
+    - In Regular and Accent at 16 px, the arc bottoms out at y=14.5, half a unit short of the y=15 live-area boundary. Extend the lower curve to y=15 while preserving its smooth tangent and 1-unit stroke. Keep the 20 px bottom at y=19.
+Brightness       Astra: FIX
+    - In all three styles, the right and bottom cardinal rays stop at grid line 14 at 16 px and 18 at 20 px, one pixel inside the live boundary. Extend those two rays outward by 1 px at each size. Keep their 1 px thickness, their existing centre axes and the clear gap around the sun.
+Volume           Astra: FIX
+    - At 16 px in regular, filled and accent, the inner sound wave’s round tips sit only half a pixel from the speaker’s right edge. The tips also crowd that edge at 20 px. Move the tips right just enough to leave one full clear pixel at both sizes, preserving the smooth arc and the speaker’s left alignment.
+Volume0          Astra: PASS
+Volume1          Astra: FIX
+    - At 16 px and 20 px in Regular, Filled and Accent, the wave’s rounded tips sit too close to the speaker’s right edge. Move the wave right by 1 px at each size so a full background pixel separates both tips from the speaker.
+Mute             Astra: PASS
+Airplane         Astra: FIX
+    - At 16 and 20 px in both styles, the airplane sits half a pixel left of centre. The left wingtip has a 1 px margin and the right has 2 px. Centre the fuselage on the true midpoint and mirror the wings and tail about that axis.
+    - At 16 and 20 px in Regular, the parallel fuselage strokes leave only 1 px of clear space between them, both ahead of and behind the wings. Widen the fuselage to 4 px across so its two 1 px strokes enclose a 2 px channel. Carry the revised outer contour into Filled.
+QuietHours       Astra: PASS
+MapPin           Astra: PASS
+Microphone       Astra: PASS
+Camera           Astra: PASS
+Speakers         Astra: PASS
+Headphone        Astra: FIX
+    - The headphones sit low in both Regular and Filled. At 16 px the band starts about 2.5 px from the top and the cups end 1 px from the bottom. At 20 px the margins are 2 px above and 1 px below. Centre each size vertically by raising the band crown and cup bottoms, keeping the cup bottoms on whole pixels and preserving the shared silhouette.
+KeyboardClassic  Astra: FIX
+    - At 16 px and 20 px in all three styles, both rows of square keys have 2 px of clearance on the left and 3 px on the right. Rebalance the rows around the centred space bar while keeping key edges on whole pixels.
+    - At 16 px and 20 px in Filled, each key is a 1 × 1 px enclosed counter, and the space bar is only 1 px high. Rework the interior layout so each knockout is at least 2 px across its narrow dimension, with at least 1 px of solid fill between knockouts.
+Mouse            Astra: FIX
+    - In Filled at 16 px and 20 px, the vertical button divider cuts through the crown, splitting the top edge into two tips. Start the knockout 1 px below the crown to preserve the Regular silhouette.
+Project          Astra: FIX
+    - At 16 px in Regular and Accent, the top of the lens touches the housing’s upper stroke, so the lens reads as attached to the frame. Move the lens and the horizontal slot down 1 px to preserve their shared axis and leave 1 px clear above the lens. Apply the same shift to the 16 px Filled knockouts so the details stay in place when selected.
+Ringer           Astra: FIX
+    - At 16 px in all three styles, the crown starts at y=2.5 and the clapper ends at y=15. This leaves excess space above the bell and makes it sit low. Raise the crown to y=1, keeping the arch smooth and the clapper at y=15.
+    - At 16 and 20 px in all three styles, the clapper loop meets the rim and its counter is too shallow to resolve. At true size it reads as a smudge under the bell. Draw the clapper as a solid rounded piece with 1 px of clear space below the rim, and colour only that piece in Accent.
+ActionCenter     Astra: PASS
+Feedback         Astra: FIX
+    - At 16 and 20 px in all three styles, the exclamation mark makes the bubble read as a message alert. Replace it with a compact writing cue, such as a pencil, to convey giving feedback. Knock that cue out in Filled and colour only the cue in Accent.
+    - At 20 px in Accent, the stem starts three pixel rows lower than in Regular while the dot stays in place. Use the same interior geometry across all three styles so applying the accent changes only the colour.
+    - At 16 and 20 px in all three styles, both dimensions fall one pixel short of the required live-area span. Raise the bubble’s top edge from grid line 2 to 1, keeping the tail tip at 15 and 19 respectively and preserving the 1 px outline and corner radius.
+Lightbulb        Astra: FIX
+    - At 16 and 20 px in all three styles, the globe and both base bars sit half a pixel left of centre. The bulb has no single centre stroke or pointed apex. Centre the globe and use even pixel widths for both bars so their ends stay crisp.
+    - At 20 px in all three styles, the bulb leaves 1 px above the crown and 2 px below the base. Extend the lower globe by 1 px and move both bars down 1 px to fill the 1..19 live area while preserving the clear gaps.
+Color            Astra: FIX
+    - At 16 px and 20 px in all three styles, the drop sits half a pixel left of centre, leaving one extra pixel of margin on the right. Shift the entire silhouette right by 0.5 px at each size so the tip and bowl share the canvas centreline.
+Font             Astra: PASS
+Emoji            Astra: FIX
+    - Filled, 16 px and 20 px: each eye is an enclosed knockout only 1 px wide. Widen each eye to 2 px on whole-pixel edges, keeping the pair symmetric.
+LocaleLanguage   Astra: PASS
+Globe            Astra: FIX
+    - At 16 and 20 px in both styles, the globe sits one pixel short of the right and bottom live-area guides. Expand the outer circle from 13 to 14 px at 16 px and from 17 to 18 px at 20 px. Centre the circle and meridian while keeping the equator on the crisp row above centre.
+    - At 16 and 20 px in Filled, the knocked-out meridian cuts through the rim at both poles. Inset its top and bottom by 1 px so the selected globe retains the continuous circular silhouette of Regular.
+DeveloperTools   Astra: FIX
+    - In all three styles, the chevron apex sits one row too low, at y=8.5 at 16 px and y=10.5 at 20 px. Move the chevron and underscore up 1 px together at each size to place the apex at y=7.5 and y=9.5 while preserving their baseline alignment.
+Shop             Astra: FIX
+    - In Regular and Filled, the bag sits low at both 16 px and 20 px. It leaves two rows above the handle and one below the base. Raise the handle crown by 1 px and redraw the arc smoothly into the existing attachment points. Keep the body on its current pixel boundaries and use the revised arc in both styles.
+SignOut          Astra: PASS
+Diagnostic       Astra: FIX
+    - At 16 px and 20 px in Regular and Accent, both horizontal ends of the pulse touch the side walls. In Accent, the blue tips cover the black frame. Shorten both ends to leave at least 1 clear pixel between each tip and the inner wall, matching the inset pulse in Filled.
+Calculator       Astra: FIX
+    - At 16 px in Regular and Accent, the display counter is only 1 px tall. Move the display’s lower edge down 1 px to give it a 2 px opening while preserving the 1 px frame and clearance above the keys.
+    - At 16 and 20 px in Filled, a solid bar runs through the knocked-out display, leaving only 1 px of clear space above and below it. Remove the bar so the display reads as one open window.
+Repair           Astra: FIX
+    - Regular, 16 and 20 px: The head reads as a C-shaped loop on a handle. The arc ends mark the jaw tips, but there are no inward-facing gripping edges. Draw a deep, open notch with two opposing flats so the head reads as a wrench at 16 px.
+    - Filled, 16 and 20 px: A straight diagonal bridges the jaw tips and closes the mouth, turning the head into a solid paddle. Build Filled from the corrected Regular silhouette and keep the jaw notch open to the background.
+done

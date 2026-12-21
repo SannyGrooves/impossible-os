@@ -1,0 +1,148 @@
+{
+  "about": "Pinned open-source fonts bundled with Impossible SDK. Verified by tools/bootstrap.py.",
+  "licenses": [
+    {
+      "file": "licenses/Selawik.txt",
+      "copy": "fonts/LICENSE-Selawik.txt",
+      "sha256": "77b7c2506d4efb22e09c8ccf10159f4956eab3ef7c007fef95de136bcf45300c"
+    },
+    {
+      "file": "licenses/CascadiaCode.txt",
+      "copy": "fonts/LICENSE-CascadiaCode.txt",
+      "sha256": "82c05d6c53dfa0c9025985c19e371810020b74ed2c61d51d370f2a8ab2506d52"
+    },
+    {
+      "file": "licenses/Lato-Liberation.txt",
+      "copy": "fonts/LICENSE-Lato-Liberation.txt",
+      "sha256": "49b7ab226061b9ed51edb55be4c19b92c4fd6af7973c2102f94c9ae5d8d2d0c0"
+    }
+  ],
+  "fonts": [
+    {
+      "file": "selawk.ttf",
+      "family": "Selawik",
+      "version": "1.01",
+      "license": "licenses/Selawik.txt",
+      "source_url": "https://github.com/microsoft/Selawik/releases/download/1.01/Selawik_Release.zip",
+      "sha256": "e9d98518d8ac2817782a9a382430463a2e0793ea68350b695bb727d9a830ee1c",
+      "bytes": 44224
+    },
+    {
+      "file": "selawkb.ttf",
+      "family": "Selawik",
+      "version": "1.01",
+      "license": "licenses/Selawik.txt",
+      "source_url": "https://github.com/microsoft/Selawik/releases/download/1.01/Selawik_Release.zip",
+      "sha256": "f0db5e174a90e0956ad7d2844bdca1d5e6da92ec65b2c04e57ba9b180668c904",
+      "bytes": 44068
+    },
+    {
+      "file": "selawkl.ttf",
+      "family": "Selawik",
+      "version": "1.01",
+      "license": "licenses/Selawik.txt",
+      "source_url": "https://github.com/microsoft/Selawik/releases/download/1.01/Selawik_Release.zip",
+      "sha256": "8e19d073091a1e869b5b0d48b925e605c0a4c6ece7df7b22a364fb065314c4c5",
+      "bytes": 44232
+    },
+    {
+      "file": "selawksb.ttf",
+      "family": "Selawik",
+      "version": "1.01",
+      "license": "licenses/Selawik.txt",
+      "source_url": "https://github.com/microsoft/Selawik/releases/download/1.01/Selawik_Release.zip",
+      "sha256": "0a9e9d0549a10f24bef9b3a29e06fe6e0b5c21e7a784c503b048a307841a7783",
+      "bytes": 44192
+    },
+    {
+      "file": "selawksl.ttf",
+      "family": "Selawik",
+      "version": "1.01",
+      "license": "licenses/Selawik.txt",
+      "source_url": "https://github.com/microsoft/Selawik/releases/download/1.01/Selawik_Release.zip",
+      "sha256": "8620960344f12093482cded984a1aafa5a57d24cbf7e9299da125ccf0e9d4102",
+      "bytes": 44260
+    },
+    {
+      "file": "CascadiaCode-Regular.ttf",
+      "family": "Cascadia Code",
+      "version": "2407.24",
+      "license": "licenses/CascadiaCode.txt",
+      "source_url": "https://github.com/microsoft/cascadia-code/releases/download/v2407.24/CascadiaCode-2407.24.zip",
+      "sha256": "c33ef522cdfeff99907fb54f3e97152bb18bfb9b56ec2fef4d4ceec51c8974a4",
+      "bytes": 598060
+    },
+    {
+      "file": "CascadiaCode-Italic.ttf",
+      "family": "Cascadia Code",
+      "version": "2407.24",
+      "license": "licenses/CascadiaCode.txt",
+      "source_url": "https://github.com/microsoft/cascadia-code/releases/download/v2407.24/CascadiaCode-2407.24.zip",
+      "sha256": "1f0676937792fe550effeafb7f4622080c2a5d62715d1245d471258fa1a23b8c",
+      "bytes": 453184
+    },
+    {
+      "file": "CascadiaCode-SemiBold.ttf",
+      "family": "Cascadia Code",
+      "version": "2407.24",
+      "license": "licenses/CascadiaCode.txt",
+      "source_url": "https://github.com/microsoft/cascadia-code/releases/download/v2407.24/CascadiaCode-2407.24.zip",
+      "sha256": "152f369a2a568eda3281f8f280b907dd7a90cc2d4235677d0d7ded4daea324ec",
+      "bytes": 601640
+    },
+    {
+      "file": "CascadiaCode-Bold.ttf",
+      "family": "Cascadia Code",
+      "version": "2407.24",
+      "license": "licenses/CascadiaCode.txt",
+      "source_url": "https://github.com/microsoft/cascadia-code/releases/download/v2407.24/CascadiaCode-2407.24.zip",
+      "sha256": "58197c5c3ba2967d4780b0ef8aee72d0cbbfa42885ddede9ec96fa7a1df5aead",
+      "bytes": 604696
+    },
+    {
+      "file": "CascadiaCode-BoldItalic.ttf",
+      "family": "Cascadia Code",
+      "version": "2407.24",
+      "license": "licenses/CascadiaCode.txt",
+      "source_url": "https://github.com/microsoft/cascadia-code/releases/download/v2407.24/CascadiaCode-2407.24.zip",
+      "sha256": "aff1984cbbdd990137691ae9567b87e7b1190f6a4e146017c6a0893ca4b000e7",
+      "bytes": 458632
+    },
+    {
+      "file": "Lato-Regular.ttf",
+      "family": "Lato",
+      "version": "2.015",
+      "license": "licenses/Lato-Liberation.txt",
+      "source_url": "https://www.latofonts.com/lato-free-fonts/",
+      "sha256": "6f6940be0835c3ddec9199e5fc42be4cbc61ebcfd58c623fdf719366253f1780",
+      "bytes": 657212
+    },
+    {
+      "file": "Lato-Semibold.ttf",
+      "family": "Lato",
+      "version": "2.015",
+      "license": "licenses/Lato-Liberation.txt",
+      "source_url": "https://www.latofonts.com/lato-free-fonts/",
+      "sha256": "2dc5d31e2cf1e29f3430eb2dfa1ba9911e08ee401b61dd12f40e0acb047a17a3",
+      "bytes": 669228
+    },
+    {
+      "file": "Lato-Bold.ttf",
+      "family": "Lato",
+      "version": "2.015",
+      "license": "licenses/Lato-Liberation.txt",
+      "source_url": "https://www.latofonts.com/lato-free-fonts/",
+      "sha256": "bf1b8130069b44b9148eeece35e5423bedac49777ba746615b826b8276574a7b",
+      "bytes": 657188
+    },
+    {
+      "file": "LiberationSans-Bold.ttf",
+      "family": "Liberation Sans",
+      "version": "2.1.5",
+      "license": "licenses/Lato-Liberation.txt",
+      "source_url": "https://github.com/liberationfonts/liberation-fonts",
+      "sha256": "3973aa5054fb467dd5627245d3dc82e37bf16fe075756156a570455871351582",
+      "bytes": 414568
+    }
+  ]
+}

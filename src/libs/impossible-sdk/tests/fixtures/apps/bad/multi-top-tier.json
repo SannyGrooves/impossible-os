@@ -1,0 +1,15 @@
+{
+  "name": "Recto",
+  "label": "Recto",
+  "version": "0.1.0",
+  "tier": 1,
+  "opens": [],
+  "needs": [],
+  "programs": [
+    {
+      "name": "Recto",
+      "entry": "Recto.exe",
+      "tier": 1
+    }
+  ]
+}

@@ -1,0 +1,504 @@
+Add              gates: OK
+Cancel           gates: OK
+ChevronDown      gates: OK
+Back             gates: OK
+Search           gates: OK
+Settings         gates: OK
+Folder           gates: OK
+Copy             gates: OK
+ChevronUp        gates: OK
+ChevronLeft      gates: OK
+ChevronRight     gates: OK
+ChevronDownMed   gates: OK
+ChevronUpMed     gates: OK
+ChevronLeftMed   gates: OK
+ChevronRightMed  gates: OK
+ChevronDownSmall gates: OK
+ChevronUpSmall   gates: OK
+ChevronLeftSmall gates: OK
+ChevronRightSmall gates: OK
+CaretLeftSolid8  gates: OK
+CaretRightSolid8 gates: OK
+CaretUpSolid8    gates: OK
+CaretDownSolid8  gates: OK
+Forward          gates: OK
+Up               gates: OK
+Down             gates: OK
+GlobalNavButton  gates: OK
+More             gates: OK
+CheckMark        gates: OK
+Accept           gates: OK
+CheckboxIndeterminate gates: OK
+RadioBullet      gates: OK
+CircleFill       gates: OK
+DashKey          gates: OK
+Asterisk         gates: OK
+Clear            gates: OK
+Contact          gates: OK
+People           gates: OK
+FavoriteStar     gates: OK
+FavoriteStarFill gates: OK
+Calendar         gates: OK
+AspectRatio      gates: OK
+Previous         gates: OK
+Next             gates: OK
+Picture          gates: OK
+Characters       gates: OK
+Info             gates: OK
+Unknown          gates: OK
+FastForward      gates: OK
+Rewind           gates: OK
+MiracastLogoSmall gates: OK
+PlaybackRate1x   gates: OK
+ScrollUpDown     gates: OK
+Subtitles        gates: OK
+SubtitlesAudio   gates: OK
+SkipBack10       gates: OK
+SkipForward30    gates: OK
+StatusCircleOuter gates: OK
+StatusCircleExclamation gates: OK
+StatusCircleErrorX gates: OK
+StatusCircleCheckmark gates: OK
+StatusCircleInfo gates: OK
+PlaySolid        gates: OK
+PauseBold        gates: OK
+BackSolidBold    gates: OK
+ForwardSolidBold gates: OK
+RevealPasswordMedium gates: OK
+ChromeClose      gates: OK
+ChromeMinimize   gates: OK
+ChromeMaximize   gates: OK
+ChromeRestore    gates: OK
+ChromeBack       gates: OK
+FullScreen       gates: OK
+BackToWindow     gates: OK
+Pin              gates: OK
+Unpin            gates: OK
+NewWindow        gates: OK
+OpenInNewWindow  gates: OK
+TaskView         gates: OK
+Remove           gates: OK
+Delete           gates: OK
+Edit             gates: OK
+Save             gates: OK
+SaveAs           gates: OK
+Cut              gates: OK
+Paste            gates: OK
+Undo             gates: OK
+Redo             gates: OK
+Rename           gates: OK
+Share            gates: OK
+Sync             gates: OK
+Refresh          gates: OK
+Download         gates: OK
+Upload           gates: OK
+Filter           gates: OK
+Sort             gates: OK
+ZoomIn           gates: OK
+ZoomOut          gates: OK
+Print            gates: OK
+Send             gates: OK
+Link             gates: OK
+Attach           gates: OK
+Tag              gates: OK
+Flag             gates: OK
+Heart            gates: OK
+HeartFill        gates: OK
+Like             gates: OK
+View             gates: OK
+Hide             gates: OK
+SelectAll        gates: OK
+ClearSelection   gates: OK
+Lock             gates: OK
+Unlock           gates: OK
+Shield           gates: OK
+Permissions      gates: OK
+Help             gates: OK
+Warning          gates: OK
+Error            gates: OK
+Completed        gates: OK
+Important        gates: OK
+Clock            gates: OK
+History          gates: OK
+System           gates: OK
+TVMonitor        gates: OK
+Devices          gates: OK
+Personalize      gates: OK
+AllApps          gates: OK
+TimeLanguage     gates: OK
+Game             gates: OK
+EaseOfAccess     gates: OK
+UpdateRestore    gates: OK
+Bluetooth        gates: OK
+Wifi             gates: OK
+Battery10        gates: OK
+BatteryCharging9 gates: OK
+PowerButton      gates: OK
+Brightness       gates: OK
+Volume           gates: OK
+Volume0          gates: OK
+Volume1          gates: OK
+Mute             gates: OK
+Airplane         gates: OK
+QuietHours       gates: OK
+MapPin           gates: OK
+Microphone       gates: OK
+Camera           gates: OK
+Speakers         gates: OK
+Headphone        gates: OK
+KeyboardClassic  gates: OK
+Mouse            gates: OK
+Project          gates: OK
+Ringer           gates: OK
+ActionCenter     gates: OK
+Feedback         gates: OK
+Lightbulb        gates: OK
+Color            gates: OK
+Font             gates: OK
+Emoji            gates: OK
+LocaleLanguage   gates: OK
+Globe            gates: OK
+DeveloperTools   gates: OK
+Shop             gates: OK
+SignOut          gates: OK
+Diagnostic       gates: OK
+Calculator       gates: OK
+Repair           gates: OK
+Document         gates: OK
+Page             gates: OK
+OpenFolderHorizontal gates: OK
+NewFolder        gates: OK
+MoveToFolder     gates: OK
+ZipFolder        gates: OK
+Video            gates: OK
+MusicNote        gates: OK
+Library          gates: OK
+HardDrive        gates: OK
+USB              gates: OK
+Network          gates: OK
+Cloud            gates: OK
+Mail             gates: OK
+CellPhone        gates: OK
+List             gates: OK
+BulletedList     gates: OK
+ViewAll          gates: OK
+GridView         gates: OK
+Tiles            gates: OK
+PreviewLink      gates: OK
+OpenWith         gates: OK
+Recent           gates: OK
+Home             gates: OK
+Play             gates: OK
+Pause            gates: OK
+Stop             gates: OK
+RepeatAll        gates: OK
+Shuffle          gates: OK
+Bold             gates: OK
+Italic           gates: OK
+Underline        gates: OK
+AlignLeft        gates: OK
+AlignCenter      gates: OK
+AlignRight       gates: OK
+FontSize         gates: OK
+Highlight        gates: OK
+Add              Astra: PASS
+Cancel           Astra: PASS
+ChevronDown      Astra: PASS
+Back             Astra: FIX
+    - Regular, 16 px and 20 px: both arrowhead arm endpoints and the right shaft endpoint are slightly lighter than the solid stroke. Fully ink all three terminal pixels while preserving the existing geometry.
+Search           Astra: FIX
+    - In both Regular and Filled at 16 px and 20 px, the handle's terminal pixel is slightly grey. Adjust the round cap so the final diagonal pixel receives full ink coverage.
+Settings         Astra: PASS
+Folder           Astra: PASS
+Copy             Astra: PASS
+ChevronUp        Astra: PASS
+ChevronLeft      Astra: FIX
+    - Regular, 16 px and 20 px: both arm ends have visibly lighter terminal pixels. Adjust the cap geometry or pixel coverage so all four terminal pixels are fully inked, preserving the equal 45-degree arms and single-pixel apex.
+ChevronRight     Astra: PASS
+ChevronDownMed   Astra: FIX
+    - Regular, 16 px and 20 px: both outer arm endpoints are slightly grey compared with the solid interior pixels. Fully ink both terminal pixels while preserving the equal 45-degree arms and single-pixel apex.
+ChevronUpMed     Astra: FIX
+    - Regular, 16 px and 20 px: both lower arm endpoints are slightly grey. Fully ink each terminal pixel to match the solid interior pixels while preserving the equal 45-degree arms.
+ChevronLeftMed   Astra: FIX
+    - Regular, 16 px and 20 px: both right-hand terminal pixels are slightly grey. Fully ink both endpoints to match the solid black arm pixels, preserving the equal 45-degree arms and single-pixel apex.
+ChevronRightMed  Astra: PASS
+ChevronDownSmall Astra: PASS
+ChevronUpSmall   Astra: FIX
+    - Regular, 20 px: the right arm's final pixel is slightly grey. Fully ink it to match the left endpoint and the rest of the stroke.
+ChevronLeftSmall Astra: PASS
+ChevronRightSmall Astra: PASS
+CaretLeftSolid8  Astra: PASS
+CaretRightSolid8 Astra: PASS
+CaretUpSolid8    Astra: PASS
+CaretDownSolid8  Astra: PASS
+Forward          Astra: PASS
+Up               Astra: FIX
+    - Regular, 16 px and 20 px: both outer ends of the arrowhead are slightly lighter than the adjoining diagonal pixels. Fully ink each terminal pixel while preserving the equal 45-degree arms.
+Down             Astra: PASS
+GlobalNavButton  Astra: PASS
+More             Astra: PASS
+CheckMark        Astra: FIX
+    - Regular, 16 px and 20 px: the upper-right endpoint is slightly lighter than the rest of the stroke. Extend the rising arm enough to ink its terminal pixel fully at both sizes, preserving the 45-degree diagonal.
+Accept           Astra: FIX
+    - Regular, 16 px and 20 px: the upper-right endpoint of the long arm is slightly lighter than the stroke. Adjust the cap so the final pixel is fully inked at both sizes.
+CheckboxIndeterminate Astra: FIX
+    - Regular, 16 px and 20 px: both ends of the bar have grey terminal pixels. Adjust the round caps so the last pixel at each end is fully inked, preserving the centred 2 px thickness.
+RadioBullet      Astra: PASS
+CircleFill       Astra: PASS
+DashKey          Astra: PASS
+Asterisk         Astra: FIX
+    - Regular, 16 px and 20 px: all four diagonal arms end in partially inked grey pixels. Adjust the diagonal endpoints so each terminal pixel is fully inked while preserving the six-arm symmetry.
+Clear            Astra: FIX
+    - Regular, 16 px: The upper-right and lower-left ends of the rising diagonal are slightly grey. Fully ink both terminal pixels to match the solid stroke.
+Contact          Astra: PASS
+People           Astra: FIX
+    - Regular, 16 px and 20 px: The rear person's shoulder and baseline terminate in partially inked grey pixels beside the foreground figure. Adjust both cutback endpoints to finish on fully inked pixels while preserving the 1 px separation.
+FavoriteStar     Astra: PASS
+FavoriteStarFill Astra: PASS
+Calendar         Astra: PASS
+AspectRatio      Astra: PASS
+Previous         Astra: PASS
+Next             Astra: PASS
+Picture          Astra: FIX
+    - Filled, 16 px and 20 px: Both ends of the mountain knockout terminate in grey pixels. Make each terminal pixel fully transparent.
+    - Filled, 16 px and 20 px: The mountain apex is grey, weakening the join between the diagonals. Make the apex a single fully transparent pixel.
+Characters       Astra: FIX
+    - Regular and accent, 16 and 20 px: the lowercase a is disproportionately small beside the capital A, reading as a subscript. Increase its height to roughly half the capital height, preserving the shared baseline, open counter and 1 px separation.
+Info             Astra: PASS
+Unknown          Astra: FIX
+    - Regular and filled, 16 px and 20 px: The question mark's lower terminal straddles two pixel columns, leaving a faint, blurred end. Align the descending stroke to the upper-left centre pixel column and fully ink its terminal pixel.
+    - Regular and filled, 16 px: The hook's left terminal is split across two columns and fades into grey. Snap the terminal to a pixel centre so its final pixel has full coverage.
+FastForward      Astra: FIX
+    - Regular, 16 px and 20 px: Both exposed diagonal ends of the rear triangle terminate in grey, partially inked pixels. Adjust the endpoints to fully ink their final pixels while preserving the 1 px clear gap to the front triangle.
+Rewind           Astra: FIX
+    - Regular, 16 px and 20 px: Both exposed diagonal ends of the rear triangle terminate in grey, partially inked pixels. Adjust their endpoints to produce fully inked terminal pixels while preserving the 1 px gap from the front triangle.
+MiracastLogoSmall Astra: FIX
+    - Regular and Accent, 16 px and 20 px: both broadcast arcs have grey, frayed terminals at their left and bottom ends. Align the arc endpoints and adjust the round caps so each terminal fully inks its last pixel while preserving the smooth quarter-circle curves.
+PlaybackRate1x   Astra: PASS
+ScrollUpDown     Astra: FIX
+    - Regular, 16 px and 20 px: All four chevron arm endpoints are slightly under-inked. Extend the round caps just enough to fully ink each terminal pixel while preserving the equal 45-degree arms and single-pixel tips.
+Subtitles        Astra: PASS
+SubtitlesAudio   Astra: PASS
+SkipBack10       Astra: FIX
+    - Regular and Accent, 16 px and 20 px: the free left end of the circular arrow fades into a grey or pale-blue pixel. Align the terminal to the pixel centre and fully ink its last pixel.
+    - Regular and Accent, 20 px: the bottom of the circular arrow stops one pixel short of the live area. Extend the arc to the 19 px boundary while preserving its circular shape and the arrowhead geometry.
+SkipForward30    Astra: FIX
+    - Regular and Accent, 16 px: the zero has a 1 px wide counter. Widen it to at least 2 clear pixels and rebalance the numerals within the arrow.
+    - Regular and Accent, 16 and 20 px: the clockwise arc's right-hand terminal ends in a grey pixel. Align the terminal to the pixel grid and fully ink its final pixel.
+    - Regular and Accent, 16 px: the lower-left terminal of the 3 is grey and crowds the surrounding arc. Fully ink the terminal and restore at least 1 clear pixel between the numeral and the arc.
+StatusCircleOuter Astra: PASS
+StatusCircleExclamation Astra: FIX
+    - Regular, 16 px and 20 px: both ends of the knocked-out exclamation stem render as two grey pixels. Adjust the cap geometry or pixel hinting so both terminal pixels clear fully while retaining the 2 px stem and at least 1 px separation from the dot.
+StatusCircleErrorX Astra: FIX
+    - Regular, 16 px and 20 px: all four ends of the knocked-out X are square-cut and visibly frayed with grey terminal pixels. Round the ends and adjust their placement so each terminates in a fully knocked-out pixel while preserving the 2 px diagonals and centred symmetry.
+StatusCircleCheckmark Astra: PASS
+StatusCircleInfo Astra: FIX
+    - Regular, 16 px and 20 px: the knocked-out i stem has partially grey pixels across both terminal rows. Fully clear both end rows while retaining the centred 2 px width and the gap below the dot.
+PlaySolid        Astra: PASS
+PauseBold        Astra: PASS
+BackSolidBold    Astra: FIX
+    - Regular, 16 px and 20 px: Both chevron arms terminate in grey, frayed pixels. Adjust the diagonal endpoints so each terminal pixel is fully inked, preserving equal 45-degree arms and the 2 px stroke weight.
+    - Regular, 16 px and 20 px: The arrowhead has a flat, two-pixel-high apex. Refine the join to produce a single solid tip pixel while keeping the head square on the shaft.
+    - Regular, 16 px and 20 px: The shaft stops one pixel short of the right live-area boundary. Extend it to x=15 and x=19 respectively.
+ForwardSolidBold Astra: FIX
+    - Regular, 16 and 20 px: The arrowhead ends in two partially inked pixels instead of a single solid tip pixel. Sharpen the apex and align it to a pixel centre while preserving equal 45-degree arms.
+    - Regular, 16 and 20 px: Both chevron arm ends have grey, frayed terminal pixels. Adjust their endpoints so the last pixels are fully inked, retaining the 2 px bold weight.
+RevealPasswordMedium Astra: PASS
+ChromeClose      Astra: FIX
+    - Regular, 16 px: The upper-right and lower-left endpoints are slightly grey. Fully ink both terminal pixels to match the opposite diagonal.
+ChromeMinimize   Astra: PASS
+ChromeMaximize   Astra: PASS
+ChromeRestore    Astra: PASS
+ChromeBack       Astra: FIX
+    - Regular, 16 px and 20 px: the two arrowhead endpoints and the right shaft endpoint are slightly lighter than the stroke interior. Ensure all three terminal pixels receive full ink coverage while preserving the existing geometry.
+FullScreen       Astra: PASS
+BackToWindow     Astra: FIX
+    - Regular, 16 px and 20 px: all four inward-facing corner tips render grey. Make each 90-degree junction a single fully inked pixel while preserving the equal arm lengths and crisp outer ends.
+Pin              Astra: PASS
+Unpin            Astra: FIX
+    - At 16 and 20 px in all three styles, the pin's right shoulder tapers into a thin, frayed diagonal beside the slash. Cut it back cleanly to preserve a full 1 px stroke and 1 px clearance, with a fully inked terminal pixel.
+    - At 16 and 20 px in all three styles, the cut ends of the pin's top and bottom horizontal bars leave grey partial pixels beside the slash. Snap both terminals to fully inked pixels while maintaining the clearance.
+    - At 16 and 20 px in all three styles, the upper end of the lower-left diagonal shoulder fades into grey pixels. Shorten it to a solid terminal pixel with a clean gap from the slash.
+NewWindow        Astra: PASS
+OpenInNewWindow  Astra: PASS
+TaskView         Astra: PASS
+Remove           Astra: PASS
+Delete           Astra: FIX
+    - Filled, 16 px and 20 px: Both vertical cutouts have grey half-pixel bands at their top and bottom edges. Snap these edges to whole pixels so the cutouts are fully clear and crisp at both sizes.
+Edit             Astra: FIX
+    - All styles, 16 and 20 px: The pencil tip ends in a faint grey or pale blue pixel, with a feathered fringe. Sharpen the taper and fully ink the terminal pixel.
+    - All styles, 16 and 20 px: The barrel protrudes on both sides where it meets the sharpened point, creating two awkward shoulders. Join the taper flush to the barrel edges.
+    - Filled, 16 and 20 px: The diagonal eraser separator has blurred grey edges and an uneven knockout. Align it to the pixel centres and preserve a continuous, clean one-pixel gap.
+Save             Astra: PASS
+SaveAs           Astra: FIX
+    - Regular and accent, 16 px and 20 px: the upper and lower horizontal strokes of the floppy disk’s lower label end in partially inked pixels beside the pencil. Snap both cutbacks to whole pixels so their terminal pixels are fully inked while preserving the 1 px clearance.
+    - Regular and accent, 16 px and 20 px: the right outer edge of the disk ends in a grey pixel above the pencil. Adjust the cutback to give the vertical stroke a fully inked final pixel and maintain the 1 px gap.
+Cut              Astra: FIX
+    - At 20 px in both Regular and Accent, both upper blade tips split across two partially inked pixels, producing grey, blunt ends. Align each tip to a pixel centre and fully ink its terminal pixel while preserving blade symmetry.
+Paste            Astra: PASS
+Undo             Astra: PASS
+Redo             Astra: PASS
+Rename           Astra: FIX
+    - Regular and accent, 16-unit vector: the I-beam shaft protrudes slightly above the top bar and below the bottom bar, creating visible bumps. Shorten the shaft so both outer edges are perfectly straight, preserving the crisp 16 px and 20 px rendering.
+Share            Astra: FIX
+    - Regular and accent, 16 px and 20 px: both arrowhead arm endpoints are slightly under-inked. Extend the round caps enough to make each terminal pixel fully opaque while preserving the equal 45-degree arms.
+Sync             Astra: FIX
+    - Regular and accent, 16 px and 20 px: the lower end of the left shaft and upper end of the right shaft terminate in grey pixels. Snap both stroke ends to fully ink their terminal pixels.
+Refresh          Astra: FIX
+    - Regular and accent, 16 px and 20 px: the ring's open right-hand terminal ends in a grey pixel, especially at 20 px. Align the terminal to a pixel centre and fully ink its final pixel while preserving the smooth circular arc.
+Download         Astra: FIX
+    - Regular and Accent, 16 px and 20 px: Both arrowhead arms end in partially inked pixels. Adjust the round caps to fully ink both terminal pixels while preserving the equal 45-degree arms.
+    - Regular and Accent, 16 px and 20 px: The baseline's rightmost pixel is slightly under-inked. Adjust the right cap to match the fully inked left end.
+Upload           Astra: FIX
+    - Regular and Accent, 16 px and 20 px: the right arrowhead arm ends in a slightly lighter pixel than the left. Fully ink its terminal pixel while preserving the equal 45-degree arms and single-pixel apex.
+Filter           Astra: PASS
+Sort             Astra: FIX
+    - Regular, 16 px and 20 px: both arrowheads have slightly grey outer arm endpoints. Fully ink all four terminal pixels while preserving the equal 45-degree arms and solid tips.
+ZoomIn           Astra: FIX
+    - At 16 px and 20 px in all three styles, the handle's lower-right terminal pixel is slightly grey. Adjust the diagonal endpoint so its last pixel is fully inked while preserving the round vector cap.
+ZoomOut          Astra: FIX
+    - The diagonal handle’s terminal pixel is slightly under-inked at both 16 px and 20 px in all three styles. Extend the round cap just enough to give the final pixel full coverage without spilling into adjacent pixels.
+Print            Astra: PASS
+Send             Astra: PASS
+Link             Astra: PASS
+Attach           Astra: PASS
+Tag              Astra: PASS
+Flag             Astra: FIX
+    - Accent, 16 px and 20 px: The upper-left and lower-left corners of the flag render as darker blue pixels where the black pole shows through. Trim the pole to begin below the flag so the entire flag outline renders in a uniform accent colour.
+Heart            Astra: PASS
+HeartFill        Astra: PASS
+Like             Astra: PASS
+View             Astra: PASS
+Hide             Astra: PASS
+SelectAll        Astra: FIX
+    - At 16 and 20 px in Regular and Accent, both ends of the tick have slightly under-inked terminal pixels. Extend the round caps along their 45-degree diagonals until both terminal pixels are fully inked, preserving the tick's alignment and clearance.
+ClearSelection   Astra: FIX
+    - Regular and accent, 16 px and 20 px: the X has partially inked terminal pixels on all four arms. Extend the diagonal strokes equally so each endpoint renders as a fully opaque pixel while preserving the centred, symmetric X.
+Lock             Astra: PASS
+Unlock           Astra: PASS
+Shield           Astra: PASS
+Permissions      Astra: PASS
+Help             Astra: FIX
+    - At 16 px and 20 px in all three styles, the question mark’s left terminal and lower stem end split across adjacent pixels, leaving grey, frayed ends. Snap both terminals to pixel centres and adjust the adjoining curves so each ends in a fully inked pixel.
+Warning          Astra: FIX
+    - At 16 px and 20 px in both Regular and Filled, the exclamation stem has partially covered terminal pixels. Adjust its caps so both ends render fully inked in Regular and fully knocked out in Filled, preserving the 2 px width and clear gap above the dot.
+Error            Astra: PASS
+Completed        Astra: FIX
+    - At 16 px and 20 px in all three styles, the tick’s upper-right terminal pixel is slightly under-inked. Extend the rising arm along its 45-degree axis until the final pixel has full coverage, including a fully knocked-out pixel in Filled.
+Important        Astra: PASS
+Clock            Astra: PASS
+History          Astra: FIX
+    - Regular and accent, 16 px and 20 px: The left terminal of the circular stroke ends in a grey pixel. Adjust the arc endpoint so its final pixel is fully inked while preserving the smooth curve and round cap.
+System           Astra: FIX
+    - Regular and Filled, 16 px and 20 px: both ends of the monitor stand render as grey half-pixels. Align the round caps to pixel centres so both terminal pixels are fully inked, preserving the stand's symmetry.
+TVMonitor        Astra: FIX
+    - The stand's horizontal bar has grey end pixels at both 16 px and 20 px in Regular and Filled. Align both round caps to fully ink the terminal pixels while preserving the centred bar and 1 px stroke.
+Devices          Astra: FIX
+    - Regular, 16 px and 20 px: The screen’s upper-right stroke tapers into a grey terminal pixel above the phone. Shorten it to a whole-pixel endpoint with a fully inked last pixel, preserving the 1 px clearance from the phone.
+Personalize      Astra: PASS
+AllApps          Astra: PASS
+TimeLanguage     Astra: FIX
+    - Regular and Accent, 16 and 20 px: The globe's right meridian leaves a pointed spur below the equator beside the clock. Trim it flush with the equator so the overlap ends cleanly.
+    - Filled, 16 and 20 px: The meridian knockout breaks through the globe's outer silhouette at the poles. Inset the knockout to retain a continuous outer rim and match the Regular silhouette.
+Game             Astra: PASS
+EaseOfAccess     Astra: PASS
+UpdateRestore    Astra: FIX
+    - Regular and accent, 16 px and 20 px: The exposed right-hand end of the circular arrow fades to grey. Align the terminal to the pixel grid and fully ink its last pixel at both sizes.
+Bluetooth        Astra: FIX
+    - Regular, 16 px and 20 px: the vertical spine ends in grey pixels at both the top and bottom. Fully ink the terminal pixels while retaining the live-area bounds.
+    - Regular, 16 px and 20 px: both right-facing points of the Bluetooth loops resolve to grey, softened tips. Align each vertex to a pixel centre and give it a solid tip pixel, preserving the mirrored geometry.
+Wifi             Astra: FIX
+    - Regular and Accent, 16 px and 20 px: all three Wi-Fi arcs end in grey, partially covered pixels on both sides. Adjust the arc endpoints and cap placement at each size so every terminal pixel is fully inked while preserving smooth, symmetrical curves.
+Battery10        Astra: PASS
+BatteryCharging9 Astra: FIX
+    - At 16 px and 20 px in all three styles, the lightning bolt’s horizontal crossbar has partially inked pixels at both bends, softening the zigzag. Snap both junctions to pixel centres and fully ink the corner pixels.
+    - At 16 px and 20 px in all three styles, the lightning bolt’s upper and lower terminal pixels are slightly underfilled. Adjust the diagonal endpoints so both terminal pixels render at full coverage.
+PowerButton      Astra: FIX
+    - Regular and accent, 16 px and 20 px: both upper ends of the power ring fade into grey, partially inked pixels. Adjust the arc endpoints and round caps so each terminates in a fully inked pixel while preserving symmetry and smooth curvature.
+Brightness       Astra: PASS
+Volume           Astra: FIX
+    - Both sound waves have grey, partially inked endpoints at 16 px and 20 px in all three styles. Align the upper and lower terminals to pixel centres and fully ink each terminal pixel while preserving the smooth concentric curves.
+Volume0          Astra: PASS
+Volume1          Astra: FIX
+    - At 16 px and 20 px in all three styles, both ends of the sound wave fade into partially inked pixels. Align the wave endpoints to pixel centres and fully ink each terminal pixel while preserving the smooth arc and speaker clearance.
+Mute             Astra: FIX
+    - The mute cross has partially inked terminal pixels on all four arms at 16 px and 20 px in Regular, Filled and Accent. Extend or snap the diagonal endpoints so every terminal pixel receives full coverage while preserving the equal 45-degree arms.
+Airplane         Astra: PASS
+QuietHours       Astra: PASS
+MapPin           Astra: PASS
+Microphone       Astra: FIX
+    - At 16 px and 20 px in all three styles, both upper ends of the U-shaped support terminate in grey pixels. Extend and align the rounded caps so each terminal pixel is fully inked.
+Camera           Astra: PASS
+Speakers         Astra: PASS
+Headphone        Astra: PASS
+KeyboardClassic  Astra: PASS
+Mouse            Astra: FIX
+    - Filled, 16 px and 20 px: the knocked-out button divider has grey terminal pixels at both horizontal ends and the top of the vertical stem. Extend or pixel-fit all three ends so their final pixels are fully cleared.
+Project          Astra: PASS
+Ringer           Astra: PASS
+ActionCenter     Astra: PASS
+Feedback         Astra: FIX
+    - At 16 px and 20 px in Regular, Filled and Accent, both ends of the smile are partially inked and appear faded. Align the curve endpoints to pixel centres and fully ink each terminal pixel, preserving the smooth, symmetrical arc and clean Filled knockout.
+Lightbulb        Astra: PASS
+Color            Astra: PASS
+Font             Astra: PASS
+Emoji            Astra: FIX
+    - At 16 px and 20 px in regular, filled and accent, both ends of the smile fade into partially covered pixels. Align the terminal caps to pixel centres and fully ink the last pixel at each end, preserving the smooth, symmetrical curve.
+LocaleLanguage   Astra: PASS
+Globe            Astra: FIX
+    - Filled, 16 px: Both ends of the horizontal equator knockout terminate in partially cleared grey pixels. Extend the round caps to fully clear the terminal pixels while preserving the 1 px stroke and equal side margins.
+DeveloperTools   Astra: PASS
+Shop             Astra: PASS
+SignOut          Astra: PASS
+Diagnostic       Astra: FIX
+    - Filled at 16 px: Both horizontal pulse ends are partially knocked out, leaving grey terminal pixels. Extend the round caps to match Regular and Accent so both terminal pixels clear fully.
+Calculator       Astra: FIX
+    - At 20 px, Filled shifts the bottom keypad row 1 px upward relative to Regular and Accent, leaving excessive space below it. Move the three bottom knockouts down 1 px to align all styles.
+Repair           Astra: FIX
+    - Both styles at 16 px fall short of the live area. The handle stops at approximately x=1.6 and y=14.4. Enlarge and reposition the wrench proportionally so its diagonal silhouette reaches the 1..15 bounds, matching the visual scale of the 20 px version.
+Document         Astra: FIX
+    - Filled, 16 px and 20 px: Both ends of the folded-corner knockout are grey, leaving the fold partially bridged to the page. Fully clear the terminal pixels of both arms while preserving the outer diagonal.
+Page             Astra: FIX
+    - Filled, 16 px and 20 px: Both ends of the L-shaped fold knockout are grey. Extend the vertical and horizontal cuts so their terminal pixels are fully transparent, preserving the 1 px width and outer silhouette.
+OpenFolderHorizontal Astra: FIX
+    - At 16 and 20 px in all three styles, the rear folder's left upright tapers to a sharp, grey end pixel. Shorten it to a round, fully inked terminal and maintain a clear 1 px gap from the sloping front flap.
+NewFolder        Astra: PASS
+MoveToFolder     Astra: FIX
+    - At 16 px and 20 px in all three styles, both free ends of the arrowhead are slightly under-inked. Adjust the diagonal arm endpoints so their terminal pixels render at full opacity, preserving the equal 45-degree arms and single-pixel tip.
+ZipFolder        Astra: PASS
+Video            Astra: PASS
+MusicNote        Astra: PASS
+Library          Astra: PASS
+HardDrive        Astra: PASS
+USB              Astra: PASS
+Network          Astra: PASS
+Cloud            Astra: PASS
+Mail             Astra: FIX
+    - Filled, 16 px and 20 px: both ends of the knocked-out envelope flap fade into grey pixels. Align the endpoints to pixel centres and fully clear each terminal pixel so the white cutout ends cleanly and symmetrically.
+CellPhone        Astra: PASS
+List             Astra: PASS
+BulletedList     Astra: PASS
+ViewAll          Astra: PASS
+GridView         Astra: PASS
+Tiles            Astra: PASS
+PreviewLink      Astra: FIX
+    - Filled, 16 px and 20 px: both ends of the knocked-out vertical divider are grey, partially covered pixels. Extend the knockout to give each end a fully clear pixel while retaining 1 px of solid frame above and below.
+OpenWith         Astra: PASS
+Recent           Astra: PASS
+Home             Astra: PASS
+Play             Astra: PASS
+Pause            Astra: PASS
+Stop             Astra: PASS
+RepeatAll        Astra: PASS
+Shuffle          Astra: FIX
+    - Regular and accent, 16 px and 20 px: The interrupted descending shaft has grey, frayed ends at the crossover. Shorten and align both cutbacks so each terminal pixel is fully inked and a full 1 px clear gap separates it from the rising shaft.
+Bold             Astra: FIX
+    - Regular, 16 px and 20 px: the upper-left corner of the B has a square one-pixel notch, inconsistent with the rounded lower-left corner. Replace the stepped join with a continuous 1-unit radius matching the lower-left corner.
+Italic           Astra: PASS
+Underline        Astra: PASS
+AlignLeft        Astra: PASS
+AlignCenter      Astra: PASS
+AlignRight       Astra: PASS
+FontSize         Astra: PASS
+Highlight        Astra: FIX
+    - At 16 px in Regular and Accent, the marker nib's enclosed counter pinches to a single clear pixel and the surrounding edges look muddy. Widen the nib and adjust its taper to preserve a clear 2 × 2 px counter, carrying the revised silhouette through Filled.

@@ -1,0 +1,215 @@
+{
+  "about": "The boundary contract between Impossible UI portable controls (ui/controls/*) and a host engine (this kit's engine on Windows via ui/engine_kit.c, or Impossible OS's own engine there). Every control reaches an engine only through ui/engine.h. Adding, removing, or changing a function or storage layout here means Impossible OS has to update its engine adapter when importing Impossible UI.",
+  "header": "ui/engine.h",
+  "state_storage": {
+    "type": "im_engine_state",
+    "words": 960,
+    "bytes": 7680,
+    "align": 8
+  },
+  "forbidden_control_headers": [
+    "animate.h",
+    "dirty.h",
+    "focus.h",
+    "frame.h",
+    "host.h",
+    "input.h",
+    "layout.h",
+    "resources.h",
+    "states.h",
+    "template.h",
+    "template_data.h",
+    "transition.h",
+    "tree.h"
+  ],
+  "functions": [
+    {
+      "name": "im_engine_state_validate",
+      "category": "state_storage",
+      "return_type": "bool",
+      "params": ["size_t", "size_t"]
+    },
+    {
+      "name": "im_engine_node_configure_focusable",
+      "category": "tree",
+      "return_type": "void",
+      "params": ["im_node *", "bool", "bool"]
+    },
+    {
+      "name": "im_engine_node_set_enabled",
+      "category": "tree",
+      "return_type": "void",
+      "params": ["im_node *", "bool"]
+    },
+    {
+      "name": "im_engine_node_is_effectively_enabled",
+      "category": "tree",
+      "return_type": "bool",
+      "params": ["const im_node *"]
+    },
+    {
+      "name": "im_engine_node_shows_focus_visual",
+      "category": "tree",
+      "return_type": "bool",
+      "params": ["const im_node *"]
+    },
+    {
+      "name": "im_engine_node_is_rtl",
+      "category": "tree",
+      "return_type": "bool",
+      "params": ["const im_node *"]
+    },
+    {
+      "name": "im_engine_focus_set",
+      "category": "focus",
+      "return_type": "bool",
+      "params": ["im_focus_manager *", "im_node *", "im_focus_state"]
+    },
+    {
+      "name": "im_engine_input_draw_focus_visual",
+      "category": "input",
+      "return_type": "bool",
+      "params": ["im_surface *", "const im_node *"]
+    },
+    {
+      "name": "im_engine_input_draw_focus_visual_rect",
+      "category": "input",
+      "return_type": "bool",
+      "params": ["im_surface *", "const im_node *", "im_rect"]
+    },
+    {
+      "name": "im_engine_input_draw_button_focus",
+      "category": "input",
+      "return_type": "bool",
+      "params": ["im_surface *", "im_rect"]
+    },
+    {
+      "name": "im_engine_resources_resolve_value",
+      "category": "resources",
+      "return_type": "void",
+      "params": ["const im_node *", "const im_palette *", "enum im_value_id", "im_fixed *"]
+    },
+    {
+      "name": "im_engine_states_init",
+      "category": "states",
+      "return_type": "void",
+      "params": ["im_engine_state *", "im_engine_template_id", "const im_palette *"]
+    },
+    {
+      "name": "im_engine_states_set_resource_context",
+      "category": "states",
+      "return_type": "void",
+      "params": ["im_engine_state *", "const im_node *", "const im_palette *"]
+    },
+    {
+      "name": "im_engine_states_set_reduced_motion",
+      "category": "states",
+      "return_type": "void",
+      "params": ["im_engine_state *", "bool", "uint32_t"]
+    },
+    {
+      "name": "im_engine_states_go_to",
+      "category": "states",
+      "return_type": "bool",
+      "params": ["im_engine_state *", "const char *", "uint32_t"]
+    },
+    {
+      "name": "im_engine_states_is_animating",
+      "category": "states",
+      "return_type": "bool",
+      "params": ["const im_engine_state *", "uint32_t"]
+    },
+    {
+      "name": "im_engine_states_refresh_theme",
+      "category": "states",
+      "return_type": "bool",
+      "params": ["im_engine_state *", "const im_palette *", "uint32_t"]
+    },
+    {
+      "name": "im_engine_states_sample_color",
+      "category": "states",
+      "return_type": "uint32_t",
+      "params": ["const im_engine_state *", "const char *", "const char *", "uint32_t", "uint32_t"]
+    },
+    {
+      "name": "im_engine_states_sample_fixed",
+      "category": "states",
+      "return_type": "im_fixed",
+      "params": ["const im_engine_state *", "const char *", "const char *", "uint32_t", "im_fixed"]
+    },
+    {
+      "name": "im_engine_states_set_binding_fixed",
+      "category": "states",
+      "return_type": "bool",
+      "params": ["im_engine_state *", "const char *", "im_fixed"]
+    },
+    {
+      "name": "im_engine_states_palette",
+      "category": "states",
+      "return_type": "bool",
+      "params": ["const im_engine_state *", "im_palette *"]
+    },
+    {
+      "name": "im_engine_states_draw_button",
+      "category": "states",
+      "return_type": "void",
+      "params": ["const im_engine_state *", "im_surface *", "im_rect", "uint32_t"]
+    },
+    {
+      "name": "im_engine_template_resolve_nested",
+      "category": "template",
+      "return_type": "bool",
+      "params": ["im_engine_template_id", "const char *", "const char *", "im_engine_template_id *"]
+    },
+    {
+      "name": "im_engine_host_clipboard_get_utf8",
+      "category": "host",
+      "return_type": "im_host_result",
+      "params": ["const im_host *", "char *", "size_t", "size_t *"]
+    },
+    {
+      "name": "im_engine_host_clipboard_set_utf8",
+      "category": "host",
+      "return_type": "im_host_result",
+      "params": ["const im_host *", "const char *", "size_t"]
+    },
+    {
+      "name": "im_engine_host_caret_blink_ms",
+      "category": "host",
+      "return_type": "im_host_result",
+      "params": ["const im_host *", "uint32_t *"]
+    }
+  ],
+  "os_beyond": [
+    {
+      "subsystem": "element_tree",
+      "description": "Node creation, parent/child attachment and detachment, subtree visibility, inherited enabled/RTL/theme propagation, and per-node resource dictionaries.",
+      "kit_reference": ["ui/tree.h", "ui/resources.h"]
+    },
+    {
+      "subsystem": "layout",
+      "description": "Two-pass measure and arrange, layout rounding to device pixels, panel layout (Grid, StackPanel, Border, ScrollViewer), and invalidation propagation.",
+      "kit_reference": ["ui/layout.h", "ui/panels.h"]
+    },
+    {
+      "subsystem": "input_and_focus",
+      "description": "Pointer hit-testing across transforms, per-contact pointer capture, Tab/XYFocus navigation, access keys, keyboard routing, and focus-change notifications.",
+      "kit_reference": ["ui/input.h", "ui/focus.h", "ui/gesture.h"]
+    },
+    {
+      "subsystem": "frame_and_animation",
+      "description": "Dirty-rectangle collection and merging, demand-driven frame scheduling, monotonic animation clock, and reduced-motion preference propagation.",
+      "kit_reference": ["ui/dirty.h", "ui/frame.h", "ui/animate.h", "ui/transition.h"]
+    },
+    {
+      "subsystem": "automation",
+      "description": "Accessibility/automation provider tree, control roles, name/value/toggle/selection/text patterns, and focus or state-change announcements.",
+      "kit_reference": ["todo/07-windows/TODO-01-windows-services.md#8", "todo/09-other/TODO-05-external-toolkits.md#3"]
+    },
+    {
+      "subsystem": "host_services",
+      "description": "Window lifecycle and pop-ups, monotonic clock, system appearance and accent palette snapshots, clipboard ownership, cursors, sounds, and caret blink rate.",
+      "kit_reference": ["ui/host.h", "ui/popup.h"]
+    }
+  ]
+}

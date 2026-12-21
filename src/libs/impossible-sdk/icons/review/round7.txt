@@ -1,0 +1,102 @@
+Document         gates: OK
+Page             gates: OK
+OpenFolderHorizontal gates: OK
+NewFolder        gates: OK
+MoveToFolder     gates: OK
+ZipFolder        gates: OK
+Video            gates: OK
+MusicNote        gates: OK
+Library          gates: OK
+HardDrive        gates: OK
+USB              gates: OK
+Network          gates: OK
+Cloud            gates: OK
+Mail             gates: OK
+CellPhone        gates: OK
+List             gates: OK
+BulletedList     gates: OK
+ViewAll          gates: OK
+GridView         gates: OK
+Tiles            gates: OK
+PreviewLink      gates: OK
+OpenWith         gates: OK
+Recent           gates: OK
+Home             gates: OK
+Play             gates: OK
+Pause            gates: OK
+Stop             gates: OK
+RepeatAll        gates: OK
+Shuffle          gates: OK
+Bold             gates: OK
+Italic           gates: OK
+Underline        gates: OK
+AlignLeft        gates: OK
+AlignCenter      gates: OK
+AlignRight       gates: OK
+FontSize         gates: OK
+Highlight        gates: OK
+Document         Astra: FIX
+    - Accent, 16 px and 20 px: the blue upper text line suggests that one line is selected. Document names an object and has no action to colour. Remove the accent treatment and keep both text lines monochrome.
+Page             Astra: PASS
+OpenFolderHorizontal Astra: FIX
+    - At 16 and 20 px in Regular, Filled and Accent, the rear folder’s right upright touches the top edge of the front flap. Shorten the upright so one clear pixel separates its round end from the flap.
+    - At 16 and 20 px in all three styles, the rear folder’s left upright merges with the flap’s diagonal at the lower-left corner. Cut back the lower end of the upright to leave a 1 px gap from the diagonal while preserving the flap’s outline.
+NewFolder        Astra: FIX
+    - At 16 px and 20 px in all three styles, the folder’s lower-right corner survives the cutback as a detached speck at 16 px and a short dash at 20 px. Remove that corner remnant and end the folder’s bottom and right edges cleanly, keeping 1 px clear around the plus.
+MoveToFolder     Astra: FIX
+    - At 16 and 20 px in all three styles, the arrow points out through the folder’s right edge, so the folder reads as the source. Move the arrow to the left edge and point it into the folder, with the tip clearly inside and 1 px of clearance where it crosses the outline.
+    - At 16 and 20 px in all three styles, the shaft stops short of the chevron, leaving a visible break in the arrow. Join the shaft to the inside of the chevron at its midpoint.
+    - At 16 and 20 px in all three styles, the arrow clearance leaves an isolated fleck of the folder’s lower-right corner. Remove that remnant and terminate the folder edges cleanly at the clearance boundary.
+ZipFolder        Astra: FIX
+    - At 16 and 20 px in Regular and Accent, the upper zipper mark touches the page’s top stroke. Leave one clear pixel above the mark, matching the inset in Filled.
+    - At 16 and 20 px in all three styles, the zipper pull has a one-pixel-wide opening. Widen the pull so the opening is at least two pixels across while keeping its rim one pixel thick.
+    - At 16 and 20 px in all three styles, the two aligned dashes read as a perforation. Stagger the zipper teeth left and right above the pull so the compressed-file metaphor reads at true size.
+Video            Astra: PASS
+MusicNote        Astra: FIX
+    - At 20 px in all three styles, the beam reaches y=1 but the lower notehead stops at y=18, leaving two rows below it. Move that head down 1 px to y=19 and extend its stem to meet it, preserving the head shape and counter.
+Library          Astra: FIX
+    - At 16 px, especially in Filled, the two tall books and the short right book read as chart bars. Their plain spines give Regular and Accent the same ambiguity. Add a single spine band near the top of one tall book at both sizes. Draw it as a 1 px cross-stroke in Regular and Accent and a matching interior knockout in Filled, keeping the outer silhouette intact.
+HardDrive        Astra: PASS
+USB              Astra: FIX
+    - At 16 and 20 px, Regular and Accent read as a padlock. The tall, narrow connector forms a shackle above the body. Widen and shorten it into a USB-A plug with a flatter, squarer tip, and give its face two distinct retention holes. Keep the accent on the plug.
+    - At 16 and 20 px, Filled merges the plug and body into a solid stepped block. Use the revised outer silhouette in all three styles and knock the two plug holes out of Filled. Size each hole to stay at least 2 px wide and high at 16 px, with a solid pixel between them.
+Network          Astra: FIX
+    - At 20 px in Regular, Filled and Accent, the top node is 5 × 6 px and the two lower nodes are 7 × 6 px. The three equal squares at 16 px become visibly different shapes. Use three equal, pixel-aligned squares at 20 px and adjust the connector lengths to retain the full live-area height.
+Cloud            Astra: FIX
+    - At 16 px in both styles, the left lobe reaches x=1, but the right lobe extends half a pixel past x=15. Pull the rightmost point back to x=15 and smooth the adjoining curve so the side margins match.
+    - At 20 px in both styles, the cloud spans approximately x=1 to x=18, leaving twice as much space on the right as on the left. Refit the silhouette to x=1..19 and centre the crown over the revised width.
+    - At 16 px in both styles, the crown starts at y=3 and the base ends at y=14, leaving three pixels above and two below. Raise the flat base to y=13 and blend the lower lobes into it to centre the cloud vertically while keeping the base pixel-aligned.
+Mail             Astra: PASS
+CellPhone        Astra: PASS
+List             Astra: PASS
+BulletedList     Astra: PASS
+ViewAll          Astra: PASS
+GridView         Astra: FIX
+    - At 20 px in both Regular and Filled, the grid leaves 1 px at the top and left but 2 px at the bottom and right. Refit the three rows and columns to span coordinates 1..19 on both axes, keeping the tiles square and the gutters equal.
+Tiles            Astra: PASS
+PreviewLink      Astra: PASS
+OpenWith         Astra: PASS
+Recent           Astra: PASS
+Home             Astra: FIX
+    - In Filled at both 16 px and 20 px, the horizontal edge beneath the triangular roof opening renders as a full row of grey pixels. Snap that edge to a whole-pixel boundary at each size so the opening meets the solid wall cleanly. Preserve the outer silhouette.
+Play             Astra: FIX
+    - In Regular and Filled, the triangle falls short of the vertical live area and sits high. At 16 px its rounded tips reach approximately y=1.3 and y=13.7. At 20 px they reach y=1 and y=18. Fit the visible contour to y=1..15 and y=1..19 respectively, with the right apex at y=8 and y=10. Preserve the proportions, the crisp 1 px vertical stem in Regular, and the shared outer silhouette.
+Pause            Astra: PASS
+Stop             Astra: FIX
+    - The outer square is undersized in both Regular and Filled. It leaves 2 px on each side at 16 px and 3 px at 20 px. Expand both silhouettes to the live bounds of 1..15 and 1..19 respectively, keeping the 1 px Regular outline and 1 px corner radius.
+RepeatAll        Astra: FIX
+    - At 16 px in Regular and Accent, each arrowhead touches the opposite vertical stroke corner-to-corner in the raster. Shorten both vertical strokes by 1 px at their free ends to leave a full pixel of clearance. The 20 px drawing already has that clearance.
+Shuffle          Astra: FIX
+    - At 16 px and 20 px in Regular and Accent, the upper-left to lower-right path loses its break at the crossing and reads as a joined X. Cut back both ends of that rear path until a full pixel of background separates each end from the continuous rising path in both rasters.
+Bold             Astra: PASS
+Italic           Astra: PASS
+Underline        Astra: PASS
+AlignLeft        Astra: PASS
+AlignCenter      Astra: PASS
+AlignRight       Astra: PASS
+FontSize         Astra: FIX
+    - At 16 px and 20 px in both regular and accent, the small A’s triangular counter narrows to a grey pinhole. Widen the small A and lower its crossbar enough to leave a clear 2 px opening above the bar, while preserving the 1 px gap between the letters.
+Highlight        Astra: FIX
+    - At 16 px in Regular and Accent, the diagonal nib seam crowds the lower-left outline, leaving only one clear white pixel inside the nib. Move the seam toward the barrel until the counter has a clear 2 px opening.
+    - At 16 and 20 px in Filled, the nib seam disappears, so the selected marker reads as a solid eraser above a line. Preserve the outer silhouette and knock out a 1 px diagonal seam at the nib-to-barrel joint.
+done

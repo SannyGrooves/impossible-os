@@ -1,0 +1,37 @@
+{
+  "name": "Recto",
+  "label": "Recto",
+  "version": "0.4.0",
+  "icon": "assets/recto.ico",
+  "publisher": "Impossible Software",
+  "opens": [],
+  "needs": [
+    {
+      "id": "recto-print-spool",
+      "what": "Submit vector pages to the OS print spooler without rasterizing."
+    }
+  ],
+  "programs": [
+    {
+      "name": "Recto",
+      "entry": "Recto.exe",
+      "tier": 1,
+      "label": "Recto PDF Reader",
+      "icon": "assets/recto.ico",
+      "opens": [
+        {
+          "ext": ".pdf",
+          "label": "PDF Document",
+          "icon": "assets/pdf.ico"
+        }
+      ]
+    },
+    {
+      "name": "recto-cli",
+      "entry": "recto-cli.exe",
+      "tier": 0,
+      "label": "Recto Command Line",
+      "opens": []
+    }
+  ]
+}

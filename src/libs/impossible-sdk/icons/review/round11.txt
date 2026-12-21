@@ -1,0 +1,63 @@
+Battery10        gates: OK
+Brightness       gates: OK
+Calculator       gates: OK
+Calendar         gates: OK
+Cut              gates: OK
+Edit             gates: OK
+Feedback         gates: OK
+Game             gates: OK
+Highlight        gates: OK
+Library          gates: OK
+MoveToFolder     gates: OK
+Network          gates: OK
+NewFolder        gates: OK
+NewWindow        gates: OK
+Project          gates: OK
+Repair           gates: OK
+SaveAs           gates: OK
+Shuffle          gates: OK
+SkipBack10       gates: OK
+SkipForward30    gates: OK
+TimeLanguage     gates: OK
+UpdateRestore    gates: OK
+Volume1          gates: OK
+ZipFolder        gates: OK
+Battery10        Astra: FIX
+    - At 16 px, Regular and Accent leave 3 px between the charge bar and the right inner wall, against 1 px on the left. The battery reads closer to three-quarters full. Extend the bar 1 px to the right, leaving 2 px clear. At 20 px, extend it 2 px to reduce the corresponding gap from 4 px to 2 px.
+Brightness       Astra: PASS
+Calculator       Astra: PASS
+Calendar         Astra: PASS
+Cut              Astra: FIX
+    - At 16 px and 20 px in Regular and Accent, the rear blade breaks too far from the crossing on both sides. At 16 px its lower segment reads as a detached nub above the left handle. Extend both cut ends toward the foreground blade until each has 1 px of clearance, measured perpendicular to the foreground edge.
+Edit             Astra: FIX
+    - At 16 and 20 px in all three styles, the pencil point stops about half a grid unit inside the left and bottom live-area guides. Extend the point along the pencil axis to (1,15) at 16 px and (1,19) at 20 px, keeping the cap in place.
+    - At 16 and 20 px in Filled, both diagonal knockouts flare at the barrel edges, leaving small hooks and changing the outer contour relative to Regular. Start from the Regular silhouette and subtract two straight, parallel-sided bands with 1 px of clear space across each.
+Feedback         Astra: FIX
+    - At 16 px, the Regular and Accent pencil reads as a hollow diamond with a dark spur. At 20 px the shaft is clearer, but the broad point still projects sideways past the shaft. Narrow the shaft and taper its two sides into a centred graphite point, preserving at least 2 px of clear counter.
+    - At 16 and 20 px, the Filled pencil knockout has a notch on each side where the shaft meets the point. This gives it a tag-like silhouette, especially at 16 px. Carry the corrected shaft edges directly into the taper and use that continuous pencil silhouette for the knockout.
+Game             Astra: PASS
+Highlight        Astra: FIX
+    - At 16 px in Regular and Accent, the outlined nib narrows to a grey point. The same pointed silhouette in Filled makes the tool read more like a pencil than a highlighter. Give the nib a short, flat chisel edge, leave a clear 2 px opening behind it in the outline styles, and carry that silhouette through Filled and the 20 px drawings.
+Library          Astra: PASS
+MoveToFolder     Astra: PASS
+Network          Astra: PASS
+NewFolder        Astra: PASS
+NewWindow        Astra: PASS
+Project          Astra: PASS
+Repair           Astra: FIX
+    - At 16 px in Regular and Filled, the wrench spans about 13.3 units on its longer side, short of the 14-unit live area. Extend the rounded handle end diagonally down-left until the longer side spans 14 units. Preserve the handle width, the 1-unit Regular stroke and the shared outer silhouette.
+SaveAs           Astra: FIX
+    - At 16 and 20 px in all three styles, the pencil has a nearly square barrel and a broad, blunt nib. At true size it reads as a tilted eraser, leaving the floppy to communicate only Save. Narrow the barrel across its diagonal and taper the nib to a distinct lower-left point. Use the same pencil silhouette in every style and retain the 1 px gap around it.
+    - At 16 and 20 px in all three styles, the pencil tip extends below the floppy's bottom edge and outside the live area. Bring the tip up to the floppy's baseline so the combined silhouette stays within the bottom guide.
+Shuffle          Astra: FIX
+    - At 16 px and 20 px, in both regular and accent, the grey edge pixels of the interrupted descending path touch the rising path diagonally. The crossing reads as a joined X at true size. Pull both cut ends of the descending path back until a full pixel of background separates them from the rising path.
+SkipBack10       Astra: PASS
+SkipForward30    Astra: FIX
+    - At 16 px in Regular and Accent, the lower terminal of the 3 runs into the antialiased inner edge of the circular arrow. Pull the terminal one pixel to the right, keeping its round end, so a full background pixel separates the numeral from the arc.
+TimeLanguage     Astra: PASS
+UpdateRestore    Astra: FIX
+    - In Regular and Accent at 16 and 20 px, the circular arrowhead is lopsided. Its upper wing is longer and its lower wing is steeper, so the point appears to aim downward even though the arc ends horizontally. Redraw the wings with equal reach and matching angles above and below the horizontal tangent, keeping 1 px clear of the restore arrow.
+Volume1          Astra: PASS
+ZipFolder        Astra: FIX
+    - Filled, 16 and 20 px: the white fold crease cuts through the top edge and the right shoulder, leaving the folded corner detached at 16 px and breaking the Regular silhouette at both sizes. Shorten both ends of the knockout to leave a 1 px bridge of ink at each junction.
+done

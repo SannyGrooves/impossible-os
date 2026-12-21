@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "default": [
+    "Lato",
+    "Liberation Sans",
+    "Cascadia Code",
+    "Selawik",
+    "Segoe UI",
+    "Segoe UI Symbol",
+    "Cambria Math",
+    "Arial"
+  ],
+  "scripts": {
+    "Latin": [
+      "Lato",
+      "Liberation Sans",
+      "Cascadia Code",
+      "Selawik",
+      "Segoe UI",
+      "Arial"
+    ],
+    "Greek": [
+      "Lato",
+      "Liberation Sans",
+      "Cascadia Code",
+      "Segoe UI",
+      "Cambria Math",
+      "Arial"
+    ],
+    "Cyrillic": [
+      "Lato",
+      "Liberation Sans",
+      "Cascadia Code",
+      "Segoe UI",
+      "Arial"
+    ],
+    "Arabic": [
+      "Segoe UI",
+      "Tahoma",
+      "Arial"
+    ],
+    "Hebrew": [
+      "Segoe UI",
+      "Tahoma",
+      "Arial"
+    ],
+    "Devanagari": [
+      "Nirmala UI",
+      "Mangal"
+    ],
+    "Han": [
+      "Microsoft YaHei UI",
+      "Yu Gothic UI",
+      "Malgun Gothic",
+      "SimSun"
+    ],
+    "Hiragana": [
+      "Yu Gothic UI",
+      "Meiryo UI",
+      "MS Gothic"
+    ],
+    "Katakana": [
+      "Yu Gothic UI",
+      "Meiryo UI",
+      "MS Gothic"
+    ],
+    "Hangul": [
+      "Malgun Gothic",
+      "Gulim"
+    ],
+    "Thai": [
+      "Leelawadee UI",
+      "Tahoma"
+    ],
+    "Common": [
+      "Lato",
+      "Liberation Sans",
+      "Cascadia Code",
+      "Segoe UI Symbol",
+      "Cambria Math",
+      "Segoe UI",
+      "Arial"
+    ]
+  }
+}

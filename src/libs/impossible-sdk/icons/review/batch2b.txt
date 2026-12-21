@@ -1,0 +1,48 @@
+ChevronDown      gates: OK
+ChevronUp        gates: OK
+ChevronLeft      gates: OK
+ChevronRight     gates: OK
+ChevronDownMed   gates: OK
+ChevronUpMed     gates: OK
+ChevronLeftMed   gates: OK
+ChevronRightMed  gates: OK
+ChevronDownSmall gates: OK
+ChevronUpSmall   gates: OK
+ChevronLeftSmall gates: OK
+ChevronRightSmall gates: OK
+CaretLeftSolid8  gates: OK
+CaretRightSolid8 gates: OK
+CaretUpSolid8    gates: OK
+CaretDownSolid8  gates: OK
+Settings         gates: OK
+CheckboxIndeterminate gates: OK
+ChevronDown      Astra: PASS
+ChevronUp        Astra: FIX
+    - Regular, 16 px and 20 px: the apex lands left of centre, and the right tip extends a faint pixel farther out than the left. Align the rasterized arms as mirror images about the vertical centreline so the apex has equal coverage on both sides and the tips end at equal insets.
+ChevronLeft      Astra: PASS
+ChevronRight     Astra: FIX
+    - In Regular at both 16 px and 20 px, the lower-left cap leaves a faint extra pixel below the live area. The upper-left cap has no matching pixel above it, so the lower arm reads longer. Mirror the upper arm’s pixel coverage across the horizontal midline and keep both caps inside the live area.
+ChevronDownMed   Astra: FIX
+    - At 16 px in Regular, both diagonals split their weight across two grey pixel staircases, making the chevron look faint beside the crisp 20 px version. Adjust the 16 px pixel alignment so each arm follows one strong diagonal staircase, preserving the 10-unit span and centred apex.
+ChevronUpMed     Astra: FIX
+    - Regular, 16 px and 20 px: the two arms rasterize unevenly. At 16 px the left tip leaves a faint pixel one row below the right tip. At 20 px the right tip leaves a faint pixel farther out than the left. Align the apex to the pixel grid’s vertical centreline at each size and mirror one arm across it so both tips have matching coverage. Preserve the 10-unit span.
+ChevronLeftMed   Astra: FIX
+    - Regular, 16 px: both diagonal arms split their weight across two equally gray pixel bands, making the chevron look faint beside the 20 px version. Shift the 16 px drawing up half a pixel so both 45-degree centerlines pass through pixel centers. Preserve the 10 px span and round ends.
+ChevronRightMed  Astra: FIX
+    - Regular, 16 px: the upper arm ends in two faint pixels side by side, while the lower arm ends in one darker pixel. Adjust the 16 px grid fit so the arms have mirrored pixel coverage and the round ends carry equal weight. Preserve the intended 10-unit span.
+ChevronDownSmall Astra: PASS
+ChevronUpSmall   Astra: FIX
+    - Regular, 20 px: The apex is darker on the left, and the right tip is heavier than the left. Align the apex with the boundary between the two centre columns and mirror the arms so corresponding pixels match in weight. Preserve the small span.
+ChevronLeftSmall Astra: FIX
+    - Regular, 20 px: Both diagonal arms split their coverage across adjacent pixels for nearly their full length. The larger chevron reads lighter than the 16 px version. Adjust the 20 px grid fit so each arm has a dark diagonal core, preserving the centred tip, 45° angles and compact span.
+ChevronRightSmall Astra: FIX
+    - Regular, 20 px: the upper terminal fades across two pale pixels while the lower terminal ends in a darker pixel farther right. Align both cap centres to the same x coordinate and match their pixel coverage so the arms mirror across the tip.
+    - Regular, 20 px: both diagonals spread into grey pixel pairs, making the larger chevron look lighter than the 16 px version. Adjust the 20 px grid fit so each 45-degree arm retains a dark one-pixel core.
+CaretLeftSolid8  Astra: PASS
+CaretRightSolid8 Astra: PASS
+CaretUpSolid8    Astra: PASS
+CaretDownSolid8  Astra: PASS
+Settings         Astra: FIX
+    - At 20 px in regular, filled and accent, the gear has eight teeth, including teeth at 3 and 9 o’clock. The vector and 16 px versions have six teeth with recesses at those positions. Redraw the 20 px outer contour with the same six-tooth silhouette across all three styles.
+CheckboxIndeterminate Astra: PASS
+done

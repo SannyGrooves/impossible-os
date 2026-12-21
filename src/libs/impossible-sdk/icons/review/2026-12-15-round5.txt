@@ -1,0 +1,104 @@
+ActionCenter     gates: OK
+Airplane         gates: OK
+Asterisk         gates: OK
+BackSolidBold    gates: OK
+BackToWindow     gates: OK
+BatteryCharging9 gates: OK
+Bluetooth        gates: OK
+CaretDownSolid8  gates: OK
+CaretRightSolid8 gates: OK
+ChevronRight     gates: OK
+Cut              gates: OK
+DeveloperTools   gates: OK
+Devices          gates: OK
+Document         gates: OK
+Edit             gates: OK
+FastForward      gates: OK
+Font             gates: OK
+FontSize         gates: OK
+ForwardSolidBold gates: OK
+Highlight        gates: OK
+Info             gates: OK
+LocaleLanguage   gates: OK
+Mail             gates: OK
+NewWindow        gates: OK
+OpenFolderHorizontal gates: OK
+OpenInNewWindow  gates: OK
+Page             gates: OK
+Repair           gates: OK
+Rewind           gates: OK
+SaveAs           gates: OK
+Shuffle          gates: OK
+SkipForward30    gates: OK
+Sync             gates: OK
+TimeLanguage     gates: OK
+Unpin            gates: OK
+Volume           gates: OK
+Volume1          gates: OK
+ZipFolder        gates: OK
+ActionCenter     Astra: FIX
+    - At 16 px and 20 px in regular, filled and accent, the speech-bubble tail ends in a grey pixel. Align the tip to the pixel centre and fully ink its final pixel while preserving the 45-degree diagonal and matching silhouettes.
+Airplane         Astra: PASS
+Asterisk         Astra: FIX
+    - Regular, 16 px and 20 px: all four diagonal arms end with partially inked pixels and faint spill beyond the tips. Align the endpoints to pixel centres and fully ink each terminal pixel while preserving the six-arm symmetry and round vector caps.
+BackSolidBold    Astra: PASS
+BackToWindow     Astra: FIX
+    - Regular, 16 and 20 px: all four inward-facing corners have a grey tip pixel. Square the outer joins so each pair of arms meets in one fully inked pixel, preserving the existing alignment and stroke weight.
+BatteryCharging9 Astra: FIX
+    - At 16 px in all three styles, both bends of the lightning bolt are partially inked, softening the zigzag and weakening its readability. Align the bends to pixel centres so both corners render solidly while retaining the 1 px stroke.
+    - At 20 px in all three styles, the left bend of the lightning bolt is partially inked while the right bend is solid. Snap the left bend to a pixel centre for consistent corner definition.
+Bluetooth        Astra: FIX
+    - Regular, 16 and 20 px: the top and bottom of the vertical spine are grey. Align both joins to pixel centres so the terminal pixels are fully inked.
+    - Regular, 16 and 20 px: the tiny triangular counter between the spine and diagonal crossing collapses into a solid block. Redraw the junction to eliminate the undersized counter and reduce the central ink buildup.
+CaretDownSolid8  Astra: PASS
+CaretRightSolid8 Astra: PASS
+ChevronRight     Astra: PASS
+Cut              Astra: FIX
+    - Regular and Accent, 20 px: both upper blade tips end in two partially inked pixels. Align each tip to a pixel centre and fully ink its terminal pixel, preserving the symmetrical blade angles and round caps.
+DeveloperTools   Astra: FIX
+    - The prompt chevron's apex is slightly under-inked at both 16 px and 20 px in regular, filled and accent. Make the two 45-degree arms meet in one fully opaque tip pixel, with a fully cleared knockout in filled.
+Devices          Astra: PASS
+Document         Astra: PASS
+Edit             Astra: FIX
+    - Filled, 16 and 20 px: The separator between the barrel and eraser leaves pointed hooks on both outer edges and a partially inked gap. Cut a clean, straight 1 px diagonal channel across the full width, preserving the regular silhouette.
+    - All styles, 16 and 20 px: The pencil point fades into a grey terminal pixel. Align the point to a pixel centre and adjust the taper so the final pixel is fully inked.
+FastForward      Astra: FIX
+    - Regular, 16 px and 20 px: Both exposed diagonal ends of the rear triangle terminate in partially inked pixels. Adjust their endpoints to fully ink the final pixels while preserving the 1 px gap before the front triangle.
+Font             Astra: FIX
+    - Accent, 16 px and 20 px: both crossbar ends blend into the black legs, leaving muted blue terminal pixels. Snap the ends to pixel centres and fully ink both terminal pixels in the accent colour while preserving the A silhouette.
+FontSize         Astra: PASS
+ForwardSolidBold Astra: PASS
+Highlight        Astra: FIX
+    - Regular and accent at 16 px: the hollow marker tip collapses to a narrow, partially grey opening below the 2 px counter minimum. Broaden the tip and move the diagonal divider back to preserve a clear 2 px opening.
+    - Filled at 16 and 20 px: the diagonal knockout separating the tip from the barrel terminates in grey pixels at both edges. Align its ends to pixel centres and cut through the silhouette cleanly.
+Info             Astra: FIX
+    - At 16 px and 20 px in both Regular and Filled, the 2 px stem has partially inked terminal rows at both ends. Square off the stem ends on whole-pixel boundaries so both terminal pixels are fully solid in Regular and fully knocked out in Filled.
+LocaleLanguage   Astra: PASS
+Mail             Astra: FIX
+    - Filled, 16 px and 20 px: both ends of the knocked-out envelope flap are partially inked, leaving grey, frayed terminals. Align both endpoints to pixel centres and fully clear their terminal pixels while preserving symmetry.
+NewWindow        Astra: PASS
+OpenFolderHorizontal Astra: FIX
+    - All styles, 16 and 20 px: The rear folder’s left vertical stroke ends in a sharp diagonal taper, leaving a grey, frayed terminal pixel. Shorten it to a fully inked, round-capped end while preserving the 1 px clearance from the front flap.
+OpenInNewWindow  Astra: PASS
+Page             Astra: PASS
+Repair           Astra: FIX
+    - Regular, 16 px and 20 px: the handle's enclosed counter is under 2 px wide perpendicular to the diagonal. Widen the handle slightly and retain the rounded heel, matching the revised outer silhouette in Filled.
+Rewind           Astra: FIX
+    - Regular, 16 px and 20 px: both exposed diagonal ends of the rear triangle terminate in grey, partially inked pixels. Adjust the cutback and endpoint geometry so both ends finish on fully inked pixels while preserving the 1 px gap.
+SaveAs           Astra: FIX
+    - Regular and Accent, 16 and 20 px: The lower label's horizontal strokes end in grey pixels beside the pencil. Snap the cutbacks to whole pixels so both strokes finish solidly while retaining the 1 px clearance.
+    - Regular and Accent, 16 and 20 px: The disk's right edge above the pencil and the detached lower-right corner have partially inked stroke ends. Adjust the cutback geometry so their terminal pixels are fully inked.
+    - Filled, 16 px: The pencil's diagonal knockout collapses into a grey, uneven seam between the tip and barrel. Align the knockout to the pixel centres so it reads as a continuous, clean separation.
+Shuffle          Astra: FIX
+    - Regular and Accent, 16 px and 20 px: all four horizontal-to-diagonal bends have a partially inked corner pixel, visibly weakening the joins. Align each bend to a pixel centre and fully ink its corner pixel.
+    - Regular and Accent, 16 px and 20 px: the two cut-back ends of the descending path have flat diagonal caps in the vector. Round both ends while preserving the crossover clearance and solid terminal pixels.
+SkipForward30    Astra: PASS
+Sync             Astra: PASS
+TimeLanguage     Astra: PASS
+Unpin            Astra: FIX
+    - Regular, Filled and Accent at 16 and 20 px: the pin's upper-left cap and lower-left shoulder terminate in grey pixels beside the slash. Align the cutbacks to fully inked pixel centres while preserving the 1 px clearance.
+    - Regular, Filled and Accent at 16 and 20 px: the lower-right shoulder tapers into a thin, frayed diagonal beside the slash. Redraw it at full 1-unit weight with a solid terminal pixel and consistent 1 px clearance.
+Volume           Astra: PASS
+Volume1          Astra: PASS
+ZipFolder        Astra: FIX
+    - At 20 px in all three styles, the top zipper tooth touches the vertical edge of the folded corner. Shift the zipper teeth 1 px left to restore a full pixel of clearance while preserving their alternating alignment.

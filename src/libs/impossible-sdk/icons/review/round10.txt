@@ -1,0 +1,99 @@
+Battery10        gates: OK
+BatteryCharging9 gates: OK
+Brightness       gates: OK
+Calculator       gates: OK
+Calendar         gates: OK
+Cloud            gates: OK
+Cut              gates: OK
+Edit             gates: OK
+Emoji            gates: OK
+Feedback         gates: OK
+FontSize         gates: OK
+Game             gates: OK
+Headphone        gates: OK
+Highlight        gates: OK
+Library          gates: OK
+MoveToFolder     gates: OK
+Network          gates: OK
+NewFolder        gates: OK
+NewWindow        gates: OK
+Play             gates: OK
+Project          gates: OK
+Repair           gates: OK
+RepeatAll        gates: OK
+SaveAs           gates: OK
+Send             gates: OK
+Shuffle          gates: OK
+SkipBack10       gates: OK
+SkipForward30    gates: OK
+TimeLanguage     gates: OK
+UpdateRestore    gates: OK
+Volume           gates: OK
+Volume1          gates: OK
+ZipFolder        gates: OK
+Battery10        Astra: FIX
+    - In Filled at both 16 px and 20 px, the enclosed slot near the positive terminal is only 1 px wide. Widen it to 2 px toward the terminal, keeping the charge edge and outer silhouette fixed.
+BatteryCharging9 Astra: PASS
+Brightness       Astra: FIX
+    - At 16 and 20 px in all three styles, the four diagonal rays sit farther from the disc than the axial rays. The uneven gap is most visible at 20 px and gives the sun a square outer profile. Move each diagonal ray one pixel inward on both axes, keeping its 45° angle and the shared above-left centre.
+Calculator       Astra: FIX
+    - At 20 px in all three styles, the keypad sits too high. Regular and Accent leave 3 px clear below the last row, and Filled has a 4 px solid band below it. Move the lower key row down 1 px in all three styles. This makes the clear gaps above, between and below the key rows 2 px in Regular and Accent, and reduces the heavy base in Filled.
+Calendar         Astra: FIX
+    - Filled, 16 px and 20 px: the horizontal knockout below the header is only 1 px high. Extend it downward to 2 px at each size so the enclosed counter meets the minimum, preserving the outer silhouette and date squares.
+Cloud            Astra: PASS
+Cut              Astra: FIX
+    - In Regular and Accent at 16 px and 20 px, the rear blade and its lower-left arm visually join the continuous diagonal at the pivot. The crossing reads as a solid X, losing the overlap shown in the vector. Shorten both ends of the interrupted arm in each pixel master until a clear 1 px gap survives on both sides of the front blade.
+Edit             Astra: FIX
+    - At 16 px in Regular and Accent, the two sides of the pencil point merge for several pixels before the tip. The small white opening breaks into grey or pale-blue pixels, so the point reads as a smudge. Shorten the taper by moving its base toward the tip, and tune the 16 px outline so the opening has a clear 2 px span behind the point.
+    - At 16 px in Filled, the two diagonal knockouts read as dotted seams. The separators narrow to corner-touching white pixels with little clearance on either side. Widen the knockouts optically in the 16 px drawing until each reads as one continuous cut at true size, while preserving the outer silhouette.
+Emoji            Astra: PASS
+Feedback         Astra: FIX
+    - Regular and accent, 16 px and 20 px: the triangular counter in the pencil nib closes into a grey or blue cluster. Redraw the nib with a shorter bevel and enough interior space to retain a 2 px opening at both sizes.
+    - Regular and accent, 16 px: the nib touches the bubble at the root of the tail. Move the pencil up and right until a full clear pixel separates the tip from the bubble.
+    - Filled, 16 px and 20 px: the pencil knockout loses the line separating the nib from the barrel, and the vector shows small teeth at both ends of that junction. Rebuild the knockout with a clean 1-unit ink bridge across the nib so the selected state still reads as a pencil.
+FontSize         Astra: PASS
+Game             Astra: FIX
+    - The controller sits low in all three styles. At 16 px it leaves 3 px above and 2 px below. At 20 px it leaves 4 px above and 3 px below. Raise the flat top and its corner transitions by 1 px at each size to equalise the margins while keeping the grips and controls in place.
+Headphone        Astra: PASS
+Highlight        Astra: FIX
+    - At 16 and 20 px in all three styles, the lower-left end is as wide as the barrel and ends in a blunt rectangle. The diagonal divider makes it read as an eraser, especially at 16 px. Taper this end to a narrower, flat chisel nib pointing toward the underline. Carry that silhouette through all three styles and retain the divider as a clean knockout in Filled.
+Library          Astra: FIX
+    - In Filled at 16 px and 20 px, the spine labels on all three books jump down when selected. Move the knockouts up 2 px at 16 px and 3 px at 20 px so they align with the upper counters in Regular. Keep the outer silhouettes unchanged.
+MoveToFolder     Astra: FIX
+    - At 20 px in all three styles, the lower arrowhead tip extends one pixel below the folder base. Raise the arrow one pixel so the tip aligns with the base as it does at 16 px.
+    - In Filled at 16 and 20 px, the rectangular cutout leaves two empty pixel columns between the arrow point and the folder. Extend the lower folder wall one pixel left to leave the specified one-pixel gap.
+Network          Astra: FIX
+    - At 20 px in Regular, Filled and Accent, all three nodes are 7 px wide by 6 px tall. They read as horizontal rectangles, while the 16 px nodes are square. Make the 20 px nodes square and reconnect the stems at their centres, preserving the 1 px line weight and live-area height.
+    - At 16 and 20 px in Accent, the blue connector replaces one pixel of the parent’s bottom outline and each child’s top outline. End the accent at the outside edge of each node so the connector stays continuous and all three node outlines remain fully neutral.
+NewFolder        Astra: FIX
+    - At 20 px in Regular, Filled and Accent, the folder base ends one pixel above the bottom of the plus. At 16 px the two share a baseline. Extend the folder’s left side and lower its base by one pixel at 20 px, preserving the one-pixel clearance beside the plus.
+NewWindow        Astra: FIX
+    - At 16 and 20 px, the Filled window has a solid title bar and a white slot below it. The slot starts where the Regular divider sits, so it reads as a slot in the window body. Move the knockout up to match the Regular title-bar counter, keeping the body solid below the divider and preserving the clearance around the plus.
+Play             Astra: PASS
+Project          Astra: FIX
+    - At 20 px in all three styles, the legs extend 5 px below the housing, up from 3 px at 16 px. The taller stance makes the projector read like a presentation board on a stand. Shorten both legs to 4 px and keep their ends on the pixel grid.
+Repair           Astra: FIX
+    - Regular and Filled, 16 and 20 px: the wrench is undersized. At 16 px its bounds are roughly 1.6 to 14.3 on both axes. Enlarge the shared silhouette to span 1..15 at 16 px and 1..19 at 20 px, preserving its proportions and the 1 px Regular stroke.
+    - Regular and Filled, especially at 16 px: the shallow jaw opening reads as a nick in a round head. Deepen the opening and give the opposing jaw faces longer, parallel flats so the wrench reads clearly at true size. Carry the same jaw profile into both 20 px styles.
+RepeatAll        Astra: PASS
+SaveAs           Astra: FIX
+    - At 16 px in Regular and Accent, the pencil’s enclosed counter is just under 2 px wide perpendicular to the shaft. Widen the pencil body slightly while keeping its 1 px outline and the 1 px gap to the disk. Match the revised outer contour in Filled.
+Send             Astra: PASS
+Shuffle          Astra: FIX
+    - At 16 and 20 px in Regular and Accent, the descending path stops about 2 px clear of the rising path on both sides. Extend both cut ends toward the crossing, keeping them parallel to the rising stroke, until the perpendicular gap is 1 px.
+    - At 16 and 20 px in Accent, both arrowheads are blue while the paths that convey the shuffle stay black. Colour the continuous rising path and its arrowhead as one part, and keep the descending arrow black.
+SkipBack10       Astra: FIX
+    - In Regular and Accent at 16 px, the arrowhead merges with the top of the arc and reads as a dark nub. The lower arm is clearer at 20 px but still hugs the arc. Angle that arm farther down and right so a clear pixel of background opens between its tip and the arc at both sizes.
+SkipForward30    Astra: FIX
+    - In Regular and Accent at 16 px, the clockwise arrowhead merges into the top arc. Its short lower barb reads as a thick spot, making the direction hard to see at true size. Open the angle between the barb and the arc and lengthen the barb until a clear pixel of background separates its free end from the arc.
+TimeLanguage     Astra: FIX
+    - At 16 px in Regular and Accent, the right meridian continues just below the equator and ends in a pointed spur beside the clock. End that meridian flush with the underside of the equator and preserve the 1 px clearance around the clock.
+    - At 16 px in Filled, the knocked-out clock hands read as a small white fleck. Square up the inside elbow and align both arms to full pixel cells so the L reads as clearly as it does at 20 px.
+UpdateRestore    Astra: FIX
+    - At 16 px in Regular and Accent, the lower barb of the circular arrow comes within one diagonal pixel contact of the down-arrow stem. Shorten the barb slightly so the two arrows keep at least 1 px of clear space.
+Volume           Astra: PASS
+Volume1          Astra: FIX
+    - At 16 and 20 px in Regular and Filled, the sound wave fades to grey at both ends. In Accent, the same ends fade to pale blue. At true size the wave is easy to miss, weakening the distinction from a speaker with no wave. Refit the arc to each pixel grid so its 1 px stroke has stronger, more even coverage through the turn and into both round caps. Preserve the clear gap to the speaker.
+ZipFolder        Astra: FIX
+    - At 20 px in all three styles, the zipper pull stretches to 4 px wide by 6 px tall. It reads as a zero and loses the square shape of the 16 px pull. Redraw it at 5 × 5 px with a 1 px rim and a 3 × 3 px counter.
+done

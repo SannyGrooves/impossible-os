@@ -1,0 +1,642 @@
+{
+ "jobs": [
+  {
+   "name": "live",
+   "conclusion": "failure",
+   "steps": [
+    {
+     "name": "Set up job",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/checkout@v7",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-python@v7",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-dotnet@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Install pinned Python test dependencies",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/cache@v6",
+     "conclusion": "success"
+    },
+    {
+     "name": "Install the pinned toolchain",
+     "conclusion": "success"
+    },
+    {
+     "name": "Cache pinned WinUI NuGet package",
+     "conclusion": "success"
+    },
+    {
+     "name": "Fetch pinned WinUI NuGet package",
+     "conclusion": "success"
+    },
+    {
+     "name": "Build SDK binaries",
+     "conclusion": "success"
+    },
+    {
+     "name": "Install pinned open-source Inter font for live font checkpoint",
+     "conclusion": "success"
+    },
+    {
+     "name": "Enable client-area animations for WinUI VisualTransition tests",
+     "conclusion": "success"
+    },
+    {
+     "name": "Capture real WinUI, hold it against the store, and run the live tests",
+     "conclusion": "failure"
+    },
+    {
+     "name": "Post Cache pinned WinUI NuGet package",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Post Run actions/cache@v6",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Post Run actions/setup-dotnet@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Post Run actions/setup-python@v7",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Post Run actions/checkout@v7",
+     "conclusion": "success"
+    },
+    {
+     "name": "Complete job",
+     "conclusion": "success"
+    }
+   ]
+  },
+  {
+   "name": "build (windows-latest, ~\\AppData\\Local\\ImpossibleSDK, 1/4)",
+   "conclusion": "success",
+   "steps": [
+    {
+     "name": "Set up job",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/checkout@v7",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-python@v7",
+     "conclusion": "success"
+    },
+    {
+     "name": "Install pinned Python test dependencies",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/cache@v6",
+     "conclusion": "success"
+    },
+    {
+     "name": "Install the pinned toolchain",
+     "conclusion": "success"
+    },
+    {
+     "name": "Cache pinned WinUI sources",
+     "conclusion": "success"
+    },
+    {
+     "name": "Fetch pinned WinUI sparse checkout",
+     "conclusion": "success"
+    },
+    {
+     "name": "Cache pinned WinUI NuGet package",
+     "conclusion": "success"
+    },
+    {
+     "name": "Fetch pinned WinUI NuGet package",
+     "conclusion": "success"
+    },
+    {
+     "name": "Read decoder archive pins on the parts shard",
+     "conclusion": "success"
+    },
+    {
+     "name": "Cache pinned bmpsuite archive",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Cache pinned PngSuite archive",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Build and test",
+     "conclusion": "success"
+    },
+    {
+     "name": "Work list on pull requests",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Post Cache pinned WinUI NuGet package",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Cache pinned WinUI sources",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/cache@v6",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-python@v7",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/checkout@v7",
+     "conclusion": "success"
+    },
+    {
+     "name": "Complete job",
+     "conclusion": "success"
+    }
+   ]
+  },
+  {
+   "name": "build (windows-latest, ~\\AppData\\Local\\ImpossibleSDK, 3/4)",
+   "conclusion": "failure",
+   "steps": [
+    {
+     "name": "Set up job",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/checkout@v7",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-python@v7",
+     "conclusion": "success"
+    },
+    {
+     "name": "Install pinned Python test dependencies",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/cache@v6",
+     "conclusion": "success"
+    },
+    {
+     "name": "Install the pinned toolchain",
+     "conclusion": "success"
+    },
+    {
+     "name": "Cache pinned WinUI sources",
+     "conclusion": "success"
+    },
+    {
+     "name": "Fetch pinned WinUI sparse checkout",
+     "conclusion": "success"
+    },
+    {
+     "name": "Cache pinned WinUI NuGet package",
+     "conclusion": "success"
+    },
+    {
+     "name": "Fetch pinned WinUI NuGet package",
+     "conclusion": "success"
+    },
+    {
+     "name": "Read decoder archive pins on the parts shard",
+     "conclusion": "success"
+    },
+    {
+     "name": "Cache pinned bmpsuite archive",
+     "conclusion": "success"
+    },
+    {
+     "name": "Cache pinned PngSuite archive",
+     "conclusion": "success"
+    },
+    {
+     "name": "Build and test",
+     "conclusion": "failure"
+    },
+    {
+     "name": "Work list on pull requests",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Post Cache pinned PngSuite archive",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Post Cache pinned bmpsuite archive",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Post Cache pinned WinUI NuGet package",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Post Cache pinned WinUI sources",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Post Run actions/cache@v6",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Post Run actions/setup-python@v7",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Post Run actions/checkout@v7",
+     "conclusion": "success"
+    },
+    {
+     "name": "Complete job",
+     "conclusion": "success"
+    }
+   ]
+  },
+  {
+   "name": "build (ubuntu-latest, ~/.cache/impossible-sdk, 1/2)",
+   "conclusion": "success",
+   "steps": [
+    {
+     "name": "Set up job",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/checkout@v7",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-python@v7",
+     "conclusion": "success"
+    },
+    {
+     "name": "Install pinned Python test dependencies",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/cache@v6",
+     "conclusion": "success"
+    },
+    {
+     "name": "Install the pinned toolchain",
+     "conclusion": "success"
+    },
+    {
+     "name": "Cache pinned WinUI sources",
+     "conclusion": "success"
+    },
+    {
+     "name": "Fetch pinned WinUI sparse checkout",
+     "conclusion": "success"
+    },
+    {
+     "name": "Cache pinned WinUI NuGet package",
+     "conclusion": "success"
+    },
+    {
+     "name": "Fetch pinned WinUI NuGet package",
+     "conclusion": "success"
+    },
+    {
+     "name": "Read decoder archive pins on the parts shard",
+     "conclusion": "success"
+    },
+    {
+     "name": "Cache pinned bmpsuite archive",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Cache pinned PngSuite archive",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Build and test",
+     "conclusion": "success"
+    },
+    {
+     "name": "Work list on pull requests",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Post Cache pinned WinUI NuGet package",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Cache pinned WinUI sources",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/cache@v6",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-python@v7",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/checkout@v7",
+     "conclusion": "success"
+    },
+    {
+     "name": "Complete job",
+     "conclusion": "success"
+    }
+   ]
+  },
+  {
+   "name": "build (windows-latest, ~\\AppData\\Local\\ImpossibleSDK, 2/4)",
+   "conclusion": "success",
+   "steps": [
+    {
+     "name": "Set up job",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/checkout@v7",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-python@v7",
+     "conclusion": "success"
+    },
+    {
+     "name": "Install pinned Python test dependencies",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/cache@v6",
+     "conclusion": "success"
+    },
+    {
+     "name": "Install the pinned toolchain",
+     "conclusion": "success"
+    },
+    {
+     "name": "Cache pinned WinUI sources",
+     "conclusion": "success"
+    },
+    {
+     "name": "Fetch pinned WinUI sparse checkout",
+     "conclusion": "success"
+    },
+    {
+     "name": "Cache pinned WinUI NuGet package",
+     "conclusion": "success"
+    },
+    {
+     "name": "Fetch pinned WinUI NuGet package",
+     "conclusion": "success"
+    },
+    {
+     "name": "Read decoder archive pins on the parts shard",
+     "conclusion": "success"
+    },
+    {
+     "name": "Cache pinned bmpsuite archive",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Cache pinned PngSuite archive",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Build and test",
+     "conclusion": "success"
+    },
+    {
+     "name": "Work list on pull requests",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Post Cache pinned WinUI NuGet package",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Cache pinned WinUI sources",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/cache@v6",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-python@v7",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/checkout@v7",
+     "conclusion": "success"
+    },
+    {
+     "name": "Complete job",
+     "conclusion": "success"
+    }
+   ]
+  },
+  {
+   "name": "build (ubuntu-latest, ~/.cache/impossible-sdk, 2/2)",
+   "conclusion": "failure",
+   "steps": [
+    {
+     "name": "Set up job",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/checkout@v7",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-python@v7",
+     "conclusion": "success"
+    },
+    {
+     "name": "Install pinned Python test dependencies",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/cache@v6",
+     "conclusion": "success"
+    },
+    {
+     "name": "Install the pinned toolchain",
+     "conclusion": "success"
+    },
+    {
+     "name": "Cache pinned WinUI sources",
+     "conclusion": "success"
+    },
+    {
+     "name": "Fetch pinned WinUI sparse checkout",
+     "conclusion": "success"
+    },
+    {
+     "name": "Cache pinned WinUI NuGet package",
+     "conclusion": "success"
+    },
+    {
+     "name": "Fetch pinned WinUI NuGet package",
+     "conclusion": "success"
+    },
+    {
+     "name": "Read decoder archive pins on the parts shard",
+     "conclusion": "success"
+    },
+    {
+     "name": "Cache pinned bmpsuite archive",
+     "conclusion": "success"
+    },
+    {
+     "name": "Cache pinned PngSuite archive",
+     "conclusion": "success"
+    },
+    {
+     "name": "Build and test",
+     "conclusion": "failure"
+    },
+    {
+     "name": "Work list on pull requests",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Post Cache pinned PngSuite archive",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Post Cache pinned bmpsuite archive",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Post Cache pinned WinUI NuGet package",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Post Cache pinned WinUI sources",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Post Run actions/cache@v6",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Post Run actions/setup-python@v7",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Post Run actions/checkout@v7",
+     "conclusion": "success"
+    },
+    {
+     "name": "Complete job",
+     "conclusion": "success"
+    }
+   ]
+  },
+  {
+   "name": "build (windows-latest, ~\\AppData\\Local\\ImpossibleSDK, 4/4)",
+   "conclusion": "failure",
+   "steps": [
+    {
+     "name": "Set up job",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/checkout@v7",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-python@v7",
+     "conclusion": "success"
+    },
+    {
+     "name": "Install pinned Python test dependencies",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/cache@v6",
+     "conclusion": "success"
+    },
+    {
+     "name": "Install the pinned toolchain",
+     "conclusion": "success"
+    },
+    {
+     "name": "Cache pinned WinUI sources",
+     "conclusion": "success"
+    },
+    {
+     "name": "Fetch pinned WinUI sparse checkout",
+     "conclusion": "success"
+    },
+    {
+     "name": "Cache pinned WinUI NuGet package",
+     "conclusion": "success"
+    },
+    {
+     "name": "Fetch pinned WinUI NuGet package",
+     "conclusion": "success"
+    },
+    {
+     "name": "Read decoder archive pins on the parts shard",
+     "conclusion": "success"
+    },
+    {
+     "name": "Cache pinned bmpsuite archive",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Cache pinned PngSuite archive",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Build and test",
+     "conclusion": "failure"
+    },
+    {
+     "name": "Work list on pull requests",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Post Cache pinned WinUI NuGet package",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Post Cache pinned WinUI sources",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Post Run actions/cache@v6",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Post Run actions/setup-python@v7",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Post Run actions/checkout@v7",
+     "conclusion": "success"
+    },
+    {
+     "name": "Complete job",
+     "conclusion": "success"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1107 @@
+{
+  "pending_store_capture": true,
+  "cases": [
+    {
+      "id": "title_bar-BackButtonCollapsed",
+      "case_group": "title_bar",
+      "control": "TitleBar",
+      "theme": "Light",
+      "scale": 1.0,
+      "flow_direction": "LeftToRight",
+      "frame": {
+        "width": 800,
+        "height": 48
+      },
+      "state": "BackButtonCollapsed",
+      "properties": {
+        "Width": 800,
+        "VerticalAlignment": "Top",
+        "HorizontalAlignment": "Left",
+        "FontFamily": "Selawik",
+        "Title": "Calculator",
+        "Subtitle": "Standard",
+        "IsBackButtonVisible": false,
+        "IsPaneToggleButtonVisible": true,
+        "IsBackButtonEnabled": true,
+        "IconSource": "App",
+        "LeftHeader": "Left",
+        "RightHeader": "Right",
+        "Content": "Search"
+      }
+    },
+    {
+      "id": "title_bar-BackButtonVisible",
+      "case_group": "title_bar",
+      "control": "TitleBar",
+      "theme": "Dark",
+      "scale": 1.5,
+      "flow_direction": "RightToLeft",
+      "frame": {
+        "width": 800,
+        "height": 48
+      },
+      "state": "BackButtonVisible",
+      "properties": {
+        "Width": 800,
+        "VerticalAlignment": "Top",
+        "HorizontalAlignment": "Left",
+        "FontFamily": "Selawik",
+        "Title": "Calculator",
+        "Subtitle": "Standard",
+        "IsBackButtonVisible": true,
+        "IsPaneToggleButtonVisible": true,
+        "IsBackButtonEnabled": true,
+        "IconSource": "App",
+        "LeftHeader": "Left",
+        "RightHeader": "Right",
+        "Content": "Search"
+      }
+    },
+    {
+      "id": "title_bar-BackButtonDeactivated",
+      "case_group": "title_bar",
+      "control": "TitleBar",
+      "theme": "Default",
+      "scale": 2.0,
+      "flow_direction": "LeftToRight",
+      "frame": {
+        "width": 800,
+        "height": 48
+      },
+      "state": "BackButtonDeactivated",
+      "properties": {
+        "Width": 800,
+        "VerticalAlignment": "Top",
+        "HorizontalAlignment": "Left",
+        "FontFamily": "Selawik",
+        "Title": "Calculator",
+        "Subtitle": "Standard",
+        "IsBackButtonVisible": true,
+        "IsPaneToggleButtonVisible": true,
+        "IsBackButtonEnabled": true,
+        "IconSource": "App",
+        "LeftHeader": "Left",
+        "RightHeader": "Right",
+        "Content": "Search"
+      }
+    },
+    {
+      "id": "title_bar-PaneToggleButtonCollapsed",
+      "case_group": "title_bar",
+      "control": "TitleBar",
+      "theme": "Light",
+      "scale": 3.0,
+      "flow_direction": "RightToLeft",
+      "frame": {
+        "width": 800,
+        "height": 48
+      },
+      "state": "PaneToggleButtonCollapsed",
+      "properties": {
+        "Width": 800,
+        "VerticalAlignment": "Top",
+        "HorizontalAlignment": "Left",
+        "FontFamily": "Selawik",
+        "Title": "Calculator",
+        "Subtitle": "Standard",
+        "IsBackButtonVisible": true,
+        "IsPaneToggleButtonVisible": false,
+        "IsBackButtonEnabled": true,
+        "IconSource": "App",
+        "LeftHeader": "Left",
+        "RightHeader": "Right",
+        "Content": "Search"
+      }
+    },
+    {
+      "id": "title_bar-PaneToggleButtonVisible",
+      "case_group": "title_bar",
+      "control": "TitleBar",
+      "theme": "Dark",
+      "scale": 1.0,
+      "flow_direction": "LeftToRight",
+      "frame": {
+        "width": 800,
+        "height": 48
+      },
+      "state": "PaneToggleButtonVisible",
+      "properties": {
+        "Width": 800,
+        "VerticalAlignment": "Top",
+        "HorizontalAlignment": "Left",
+        "FontFamily": "Selawik",
+        "Title": "Calculator",
+        "Subtitle": "Standard",
+        "IsBackButtonVisible": true,
+        "IsPaneToggleButtonVisible": true,
+        "IsBackButtonEnabled": true,
+        "IconSource": "App",
+        "LeftHeader": "Left",
+        "RightHeader": "Right",
+        "Content": "Search"
+      }
+    },
+    {
+      "id": "title_bar-PaneToggleButtonDeactivated",
+      "case_group": "title_bar",
+      "control": "TitleBar",
+      "theme": "Default",
+      "scale": 1.5,
+      "flow_direction": "RightToLeft",
+      "frame": {
+        "width": 800,
+        "height": 48
+      },
+      "state": "PaneToggleButtonDeactivated",
+      "properties": {
+        "Width": 800,
+        "VerticalAlignment": "Top",
+        "HorizontalAlignment": "Left",
+        "FontFamily": "Selawik",
+        "Title": "Calculator",
+        "Subtitle": "Standard",
+        "IsBackButtonVisible": true,
+        "IsPaneToggleButtonVisible": true,
+        "IsBackButtonEnabled": true,
+        "IconSource": "App",
+        "LeftHeader": "Left",
+        "RightHeader": "Right",
+        "Content": "Search"
+      }
+    },
+    {
+      "id": "title_bar-LeftHeaderCollapsed",
+      "case_group": "title_bar",
+      "control": "TitleBar",
+      "theme": "Light",
+      "scale": 2.0,
+      "flow_direction": "LeftToRight",
+      "frame": {
+        "width": 800,
+        "height": 48
+      },
+      "state": "LeftHeaderCollapsed",
+      "properties": {
+        "Width": 800,
+        "VerticalAlignment": "Top",
+        "HorizontalAlignment": "Left",
+        "FontFamily": "Selawik",
+        "Title": "Calculator",
+        "Subtitle": "Standard",
+        "IsBackButtonVisible": true,
+        "IsPaneToggleButtonVisible": true,
+        "IsBackButtonEnabled": true,
+        "IconSource": "App",
+        "RightHeader": "Right",
+        "Content": "Search"
+      }
+    },
+    {
+      "id": "title_bar-LeftHeaderVisible",
+      "case_group": "title_bar",
+      "control": "TitleBar",
+      "theme": "Dark",
+      "scale": 3.0,
+      "flow_direction": "RightToLeft",
+      "frame": {
+        "width": 800,
+        "height": 48
+      },
+      "state": "LeftHeaderVisible",
+      "properties": {
+        "Width": 800,
+        "VerticalAlignment": "Top",
+        "HorizontalAlignment": "Left",
+        "FontFamily": "Selawik",
+        "Title": "Calculator",
+        "Subtitle": "Standard",
+        "IsBackButtonVisible": true,
+        "IsPaneToggleButtonVisible": true,
+        "IsBackButtonEnabled": true,
+        "IconSource": "App",
+        "LeftHeader": "Left",
+        "RightHeader": "Right",
+        "Content": "Search"
+      }
+    },
+    {
+      "id": "title_bar-LeftHeaderDeactivated",
+      "case_group": "title_bar",
+      "control": "TitleBar",
+      "theme": "Default",
+      "scale": 1.0,
+      "flow_direction": "LeftToRight",
+      "frame": {
+        "width": 800,
+        "height": 48
+      },
+      "state": "LeftHeaderDeactivated",
+      "properties": {
+        "Width": 800,
+        "VerticalAlignment": "Top",
+        "HorizontalAlignment": "Left",
+        "FontFamily": "Selawik",
+        "Title": "Calculator",
+        "Subtitle": "Standard",
+        "IsBackButtonVisible": true,
+        "IsPaneToggleButtonVisible": true,
+        "IsBackButtonEnabled": true,
+        "IconSource": "App",
+        "LeftHeader": "Left",
+        "RightHeader": "Right",
+        "Content": "Search"
+      }
+    },
+    {
+      "id": "title_bar-IconCollapsed",
+      "case_group": "title_bar",
+      "control": "TitleBar",
+      "theme": "Light",
+      "scale": 1.5,
+      "flow_direction": "RightToLeft",
+      "frame": {
+        "width": 800,
+        "height": 48
+      },
+      "state": "IconCollapsed",
+      "properties": {
+        "Width": 800,
+        "VerticalAlignment": "Top",
+        "HorizontalAlignment": "Left",
+        "FontFamily": "Selawik",
+        "Title": "Calculator",
+        "Subtitle": "Standard",
+        "IsBackButtonVisible": true,
+        "IsPaneToggleButtonVisible": true,
+        "IsBackButtonEnabled": true,
+        "LeftHeader": "Left",
+        "RightHeader": "Right",
+        "Content": "Search"
+      }
+    },
+    {
+      "id": "title_bar-IconVisible",
+      "case_group": "title_bar",
+      "control": "TitleBar",
+      "theme": "Dark",
+      "scale": 2.0,
+      "flow_direction": "LeftToRight",
+      "frame": {
+        "width": 800,
+        "height": 48
+      },
+      "state": "IconVisible",
+      "properties": {
+        "Width": 800,
+        "VerticalAlignment": "Top",
+        "HorizontalAlignment": "Left",
+        "FontFamily": "Selawik",
+        "Title": "Calculator",
+        "Subtitle": "Standard",
+        "IsBackButtonVisible": true,
+        "IsPaneToggleButtonVisible": true,
+        "IsBackButtonEnabled": true,
+        "IconSource": "App",
+        "LeftHeader": "Left",
+        "RightHeader": "Right",
+        "Content": "Search"
+      }
+    },
+    {
+      "id": "title_bar-IconDeactivated",
+      "case_group": "title_bar",
+      "control": "TitleBar",
+      "theme": "Default",
+      "scale": 3.0,
+      "flow_direction": "RightToLeft",
+      "frame": {
+        "width": 800,
+        "height": 48
+      },
+      "state": "IconDeactivated",
+      "properties": {
+        "Width": 800,
+        "VerticalAlignment": "Top",
+        "HorizontalAlignment": "Left",
+        "FontFamily": "Selawik",
+        "Title": "Calculator",
+        "Subtitle": "Standard",
+        "IsBackButtonVisible": true,
+        "IsPaneToggleButtonVisible": true,
+        "IsBackButtonEnabled": true,
+        "IconSource": "App",
+        "LeftHeader": "Left",
+        "RightHeader": "Right",
+        "Content": "Search"
+      }
+    },
+    {
+      "id": "title_bar-TitleTextCollapsed",
+      "case_group": "title_bar",
+      "control": "TitleBar",
+      "theme": "Light",
+      "scale": 1.0,
+      "flow_direction": "LeftToRight",
+      "frame": {
+        "width": 800,
+        "height": 48
+      },
+      "state": "TitleTextCollapsed",
+      "properties": {
+        "Width": 800,
+        "VerticalAlignment": "Top",
+        "HorizontalAlignment": "Left",
+        "FontFamily": "Selawik",
+        "Subtitle": "Standard",
+        "IsBackButtonVisible": true,
+        "IsPaneToggleButtonVisible": true,
+        "IsBackButtonEnabled": true,
+        "IconSource": "App",
+        "LeftHeader": "Left",
+        "RightHeader": "Right",
+        "Content": "Search"
+      }
+    },
+    {
+      "id": "title_bar-TitleTextVisible",
+      "case_group": "title_bar",
+      "control": "TitleBar",
+      "theme": "Dark",
+      "scale": 1.5,
+      "flow_direction": "RightToLeft",
+      "frame": {
+        "width": 800,
+        "height": 48
+      },
+      "state": "TitleTextVisible",
+      "properties": {
+        "Width": 800,
+        "VerticalAlignment": "Top",
+        "HorizontalAlignment": "Left",
+        "FontFamily": "Selawik",
+        "Title": "Calculator",
+        "Subtitle": "Standard",
+        "IsBackButtonVisible": true,
+        "IsPaneToggleButtonVisible": true,
+        "IsBackButtonEnabled": true,
+        "IconSource": "App",
+        "LeftHeader": "Left",
+        "RightHeader": "Right",
+        "Content": "Search"
+      }
+    },
+    {
+      "id": "title_bar-TitleTextDeactivated",
+      "case_group": "title_bar",
+      "control": "TitleBar",
+      "theme": "Default",
+      "scale": 2.0,
+      "flow_direction": "LeftToRight",
+      "frame": {
+        "width": 800,
+        "height": 48
+      },
+      "state": "TitleTextDeactivated",
+      "properties": {
+        "Width": 800,
+        "VerticalAlignment": "Top",
+        "HorizontalAlignment": "Left",
+        "FontFamily": "Selawik",
+        "Title": "Calculator",
+        "Subtitle": "Standard",
+        "IsBackButtonVisible": true,
+        "IsPaneToggleButtonVisible": true,
+        "IsBackButtonEnabled": true,
+        "IconSource": "App",
+        "LeftHeader": "Left",
+        "RightHeader": "Right",
+        "Content": "Search"
+      }
+    },
+    {
+      "id": "title_bar-SubtitleTextCollapsed",
+      "case_group": "title_bar",
+      "control": "TitleBar",
+      "theme": "Light",
+      "scale": 3.0,
+      "flow_direction": "RightToLeft",
+      "frame": {
+        "width": 800,
+        "height": 48
+      },
+      "state": "SubtitleTextCollapsed",
+      "properties": {
+        "Width": 800,
+        "VerticalAlignment": "Top",
+        "HorizontalAlignment": "Left",
+        "FontFamily": "Selawik",
+        "Title": "Calculator",
+        "IsBackButtonVisible": true,
+        "IsPaneToggleButtonVisible": true,
+        "IsBackButtonEnabled": true,
+        "IconSource": "App",
+        "LeftHeader": "Left",
+        "RightHeader": "Right",
+        "Content": "Search"
+      }
+    },
+    {
+      "id": "title_bar-SubtitleTextVisible",
+      "case_group": "title_bar",
+      "control": "TitleBar",
+      "theme": "Dark",
+      "scale": 1.0,
+      "flow_direction": "LeftToRight",
+      "frame": {
+        "width": 800,
+        "height": 48
+      },
+      "state": "SubtitleTextVisible",
+      "properties": {
+        "Width": 800,
+        "VerticalAlignment": "Top",
+        "HorizontalAlignment": "Left",
+        "FontFamily": "Selawik",
+        "Title": "Calculator",
+        "Subtitle": "Standard",
+        "IsBackButtonVisible": true,
+        "IsPaneToggleButtonVisible": true,
+        "IsBackButtonEnabled": true,
+        "IconSource": "App",
+        "LeftHeader": "Left",
+        "RightHeader": "Right",
+        "Content": "Search"
+      }
+    },
+    {
+      "id": "title_bar-SubtitleTextDeactivated",
+      "case_group": "title_bar",
+      "control": "TitleBar",
+      "theme": "Default",
+      "scale": 1.5,
+      "flow_direction": "RightToLeft",
+      "frame": {
+        "width": 800,
+        "height": 48
+      },
+      "state": "SubtitleTextDeactivated",
+      "properties": {
+        "Width": 800,
+        "VerticalAlignment": "Top",
+        "HorizontalAlignment": "Left",
+        "FontFamily": "Selawik",
+        "Title": "Calculator",
+        "Subtitle": "Standard",
+        "IsBackButtonVisible": true,
+        "IsPaneToggleButtonVisible": true,
+        "IsBackButtonEnabled": true,
+        "IconSource": "App",
+        "LeftHeader": "Left",
+        "RightHeader": "Right",
+        "Content": "Search"
+      }
+    },
+    {
+      "id": "title_bar-ContentCollapsed",
+      "case_group": "title_bar",
+      "control": "TitleBar",
+      "theme": "Light",
+      "scale": 2.0,
+      "flow_direction": "LeftToRight",
+      "frame": {
+        "width": 800,
+        "height": 48
+      },
+      "state": "ContentCollapsed",
+      "properties": {
+        "Width": 800,
+        "VerticalAlignment": "Top",
+        "HorizontalAlignment": "Left",
+        "FontFamily": "Selawik",
+        "Title": "Calculator",
+        "Subtitle": "Standard",
+        "IsBackButtonVisible": true,
+        "IsPaneToggleButtonVisible": true,
+        "IsBackButtonEnabled": true,
+        "IconSource": "App",
+        "LeftHeader": "Left",
+        "RightHeader": "Right"
+      }
+    },
+    {
+      "id": "title_bar-ContentVisible",
+      "case_group": "title_bar",
+      "control": "TitleBar",
+      "theme": "Dark",
+      "scale": 3.0,
+      "flow_direction": "RightToLeft",
+      "frame": {
+        "width": 800,
+        "height": 48
+      },
+      "state": "ContentVisible",
+      "properties": {
+        "Width": 800,
+        "VerticalAlignment": "Top",
+        "HorizontalAlignment": "Left",
+        "FontFamily": "Selawik",
+        "Title": "Calculator",
+        "Subtitle": "Standard",
+        "IsBackButtonVisible": true,
+        "IsPaneToggleButtonVisible": true,
+        "IsBackButtonEnabled": true,
+        "IconSource": "App",
+        "LeftHeader": "Left",
+        "RightHeader": "Right",
+        "Content": "Search"
+      }
+    },
+    {
+      "id": "title_bar-ContentDeactivated",
+      "case_group": "title_bar",
+      "control": "TitleBar",
+      "theme": "Default",
+      "scale": 1.0,
+      "flow_direction": "LeftToRight",
+      "frame": {
+        "width": 800,
+        "height": 48
+      },
+      "state": "ContentDeactivated",
+      "properties": {
+        "Width": 800,
+        "VerticalAlignment": "Top",
+        "HorizontalAlignment": "Left",
+        "FontFamily": "Selawik",
+        "Title": "Calculator",
+        "Subtitle": "Standard",
+        "IsBackButtonVisible": true,
+        "IsPaneToggleButtonVisible": true,
+        "IsBackButtonEnabled": true,
+        "IconSource": "App",
+        "LeftHeader": "Left",
+        "RightHeader": "Right",
+        "Content": "Search"
+      }
+    },
+    {
+      "id": "title_bar-RightHeaderCollapsed",
+      "case_group": "title_bar",
+      "control": "TitleBar",
+      "theme": "Light",
+      "scale": 1.5,
+      "flow_direction": "RightToLeft",
+      "frame": {
+        "width": 800,
+        "height": 48
+      },
+      "state": "RightHeaderCollapsed",
+      "properties": {
+        "Width": 800,
+        "VerticalAlignment": "Top",
+        "HorizontalAlignment": "Left",
+        "FontFamily": "Selawik",
+        "Title": "Calculator",
+        "Subtitle": "Standard",
+        "IsBackButtonVisible": true,
+        "IsPaneToggleButtonVisible": true,
+        "IsBackButtonEnabled": true,
+        "IconSource": "App",
+        "LeftHeader": "Left",
+        "Content": "Search"
+      }
+    },
+    {
+      "id": "title_bar-RightHeaderVisible",
+      "case_group": "title_bar",
+      "control": "TitleBar",
+      "theme": "Dark",
+      "scale": 2.0,
+      "flow_direction": "LeftToRight",
+      "frame": {
+        "width": 800,
+        "height": 48
+      },
+      "state": "RightHeaderVisible",
+      "properties": {
+        "Width": 800,
+        "VerticalAlignment": "Top",
+        "HorizontalAlignment": "Left",
+        "FontFamily": "Selawik",
+        "Title": "Calculator",
+        "Subtitle": "Standard",
+        "IsBackButtonVisible": true,
+        "IsPaneToggleButtonVisible": true,
+        "IsBackButtonEnabled": true,
+        "IconSource": "App",
+        "LeftHeader": "Left",
+        "RightHeader": "Right",
+        "Content": "Search"
+      }
+    },
+    {
+      "id": "title_bar-RightHeaderDeactivated",
+      "case_group": "title_bar",
+      "control": "TitleBar",
+      "theme": "Default",
+      "scale": 3.0,
+      "flow_direction": "RightToLeft",
+      "frame": {
+        "width": 800,
+        "height": 48
+      },
+      "state": "RightHeaderDeactivated",
+      "properties": {
+        "Width": 800,
+        "VerticalAlignment": "Top",
+        "HorizontalAlignment": "Left",
+        "FontFamily": "Selawik",
+        "Title": "Calculator",
+        "Subtitle": "Standard",
+        "IsBackButtonVisible": true,
+        "IsPaneToggleButtonVisible": true,
+        "IsBackButtonEnabled": true,
+        "IconSource": "App",
+        "LeftHeader": "Left",
+        "RightHeader": "Right",
+        "Content": "Search"
+      }
+    },
+    {
+      "id": "title_bar-CompactHeight",
+      "case_group": "title_bar",
+      "control": "TitleBar",
+      "theme": "Light",
+      "scale": 1.0,
+      "flow_direction": "LeftToRight",
+      "frame": {
+        "width": 800,
+        "height": 32
+      },
+      "state": "CompactHeight",
+      "properties": {
+        "Width": 800,
+        "VerticalAlignment": "Top",
+        "HorizontalAlignment": "Left",
+        "FontFamily": "Selawik",
+        "Title": "Calculator",
+        "Subtitle": "Standard",
+        "IsBackButtonVisible": true,
+        "IsPaneToggleButtonVisible": true,
+        "IsBackButtonEnabled": true,
+        "IconSource": "App"
+      }
+    },
+    {
+      "id": "title_bar-ExpandedHeight",
+      "case_group": "title_bar",
+      "control": "TitleBar",
+      "theme": "Dark",
+      "scale": 1.5,
+      "flow_direction": "RightToLeft",
+      "frame": {
+        "width": 800,
+        "height": 48
+      },
+      "state": "ExpandedHeight",
+      "properties": {
+        "Width": 800,
+        "VerticalAlignment": "Top",
+        "HorizontalAlignment": "Left",
+        "FontFamily": "Selawik",
+        "Title": "Calculator",
+        "Subtitle": "Standard",
+        "IsBackButtonVisible": true,
+        "IsPaneToggleButtonVisible": true,
+        "IsBackButtonEnabled": true,
+        "IconSource": "App",
+        "LeftHeader": "Left",
+        "RightHeader": "Right",
+        "Content": "Search"
+      }
+    },
+    {
+      "id": "title_bar-Expanded",
+      "case_group": "title_bar",
+      "control": "TitleBar",
+      "theme": "Default",
+      "scale": 2.0,
+      "flow_direction": "LeftToRight",
+      "frame": {
+        "width": 800,
+        "height": 48
+      },
+      "state": "Expanded",
+      "properties": {
+        "Width": 800,
+        "VerticalAlignment": "Top",
+        "HorizontalAlignment": "Left",
+        "FontFamily": "Selawik",
+        "Title": "Calculator",
+        "Subtitle": "Standard",
+        "IsBackButtonVisible": true,
+        "IsPaneToggleButtonVisible": true,
+        "IsBackButtonEnabled": true,
+        "IconSource": "App",
+        "LeftHeader": "Left",
+        "RightHeader": "Right",
+        "Content": "Search"
+      }
+    },
+    {
+      "id": "title_bar-Compact",
+      "case_group": "title_bar",
+      "control": "TitleBar",
+      "theme": "Light",
+      "scale": 3.0,
+      "flow_direction": "RightToLeft",
+      "frame": {
+        "width": 420,
+        "height": 48
+      },
+      "state": "Compact",
+      "properties": {
+        "Width": 420,
+        "VerticalAlignment": "Top",
+        "HorizontalAlignment": "Left",
+        "FontFamily": "Selawik",
+        "Title": "Calculator",
+        "Subtitle": "Standard",
+        "IsBackButtonVisible": true,
+        "IsPaneToggleButtonVisible": true,
+        "IsBackButtonEnabled": true,
+        "IconSource": "App",
+        "LeftHeader": "Left",
+        "RightHeader": "Right",
+        "Content": "Search"
+      }
+    },
+    {
+      "id": "title_bar-DefaultSpacing",
+      "case_group": "title_bar",
+      "control": "TitleBar",
+      "theme": "Dark",
+      "scale": 1.0,
+      "flow_direction": "LeftToRight",
+      "frame": {
+        "width": 800,
+        "height": 48
+      },
+      "state": "DefaultSpacing",
+      "properties": {
+        "Width": 800,
+        "VerticalAlignment": "Top",
+        "HorizontalAlignment": "Left",
+        "FontFamily": "Selawik",
+        "Title": "Calculator",
+        "Subtitle": "Standard",
+        "IsBackButtonVisible": true,
+        "IsPaneToggleButtonVisible": true,
+        "IsBackButtonEnabled": true,
+        "IconSource": "App",
+        "LeftHeader": "Left",
+        "RightHeader": "Right",
+        "Content": "Search"
+      }
+    },
+    {
+      "id": "title_bar-NegativeInsetSpacing",
+      "case_group": "title_bar",
+      "control": "TitleBar",
+      "theme": "Default",
+      "scale": 1.5,
+      "flow_direction": "RightToLeft",
+      "frame": {
+        "width": 800,
+        "height": 48
+      },
+      "state": "NegativeInsetSpacing",
+      "properties": {
+        "Width": 800,
+        "VerticalAlignment": "Top",
+        "HorizontalAlignment": "Left",
+        "FontFamily": "Selawik",
+        "Title": "Calculator",
+        "Subtitle": "Standard",
+        "IsBackButtonVisible": true,
+        "IsPaneToggleButtonVisible": false,
+        "IsBackButtonEnabled": true,
+        "IconSource": "App",
+        "LeftHeader": "Left",
+        "RightHeader": "Right",
+        "Content": "Search"
+      }
+    },
+    {
+      "id": "title_bar-caption-Light-100",
+      "case_group": "title_bar",
+      "control": "TitleBar",
+      "theme": "Light",
+      "scale": 1.0,
+      "flow_direction": "LeftToRight",
+      "frame": {
+        "width": 480,
+        "height": 32
+      },
+      "properties": {
+        "Width": 480,
+        "VerticalAlignment": "Top",
+        "HorizontalAlignment": "Left",
+        "FontFamily": "Selawik",
+        "Title": "Calculator",
+        "Subtitle": "Standard"
+      }
+    },
+    {
+      "id": "title_bar-caption-Light-150",
+      "case_group": "title_bar",
+      "control": "TitleBar",
+      "theme": "Light",
+      "scale": 1.5,
+      "flow_direction": "LeftToRight",
+      "frame": {
+        "width": 480,
+        "height": 32
+      },
+      "properties": {
+        "Width": 480,
+        "VerticalAlignment": "Top",
+        "HorizontalAlignment": "Left",
+        "FontFamily": "Selawik",
+        "Title": "Calculator",
+        "Subtitle": "Standard"
+      }
+    },
+    {
+      "id": "title_bar-caption-Light-200",
+      "case_group": "title_bar",
+      "control": "TitleBar",
+      "theme": "Light",
+      "scale": 2.0,
+      "flow_direction": "LeftToRight",
+      "frame": {
+        "width": 480,
+        "height": 32
+      },
+      "properties": {
+        "Width": 480,
+        "VerticalAlignment": "Top",
+        "HorizontalAlignment": "Left",
+        "FontFamily": "Selawik",
+        "Title": "Calculator",
+        "Subtitle": "Standard"
+      }
+    },
+    {
+      "id": "title_bar-caption-Light-300",
+      "case_group": "title_bar",
+      "control": "TitleBar",
+      "theme": "Light",
+      "scale": 3.0,
+      "flow_direction": "LeftToRight",
+      "frame": {
+        "width": 480,
+        "height": 32
+      },
+      "properties": {
+        "Width": 480,
+        "VerticalAlignment": "Top",
+        "HorizontalAlignment": "Left",
+        "FontFamily": "Selawik",
+        "Title": "Calculator",
+        "Subtitle": "Standard"
+      }
+    },
+    {
+      "id": "title_bar-caption-Dark-100",
+      "case_group": "title_bar",
+      "control": "TitleBar",
+      "theme": "Dark",
+      "scale": 1.0,
+      "flow_direction": "LeftToRight",
+      "frame": {
+        "width": 480,
+        "height": 32
+      },
+      "properties": {
+        "Width": 480,
+        "VerticalAlignment": "Top",
+        "HorizontalAlignment": "Left",
+        "FontFamily": "Selawik",
+        "Title": "Calculator",
+        "Subtitle": "Standard"
+      }
+    },
+    {
+      "id": "title_bar-caption-Dark-150",
+      "case_group": "title_bar",
+      "control": "TitleBar",
+      "theme": "Dark",
+      "scale": 1.5,
+      "flow_direction": "LeftToRight",
+      "frame": {
+        "width": 480,
+        "height": 32
+      },
+      "properties": {
+        "Width": 480,
+        "VerticalAlignment": "Top",
+        "HorizontalAlignment": "Left",
+        "FontFamily": "Selawik",
+        "Title": "Calculator",
+        "Subtitle": "Standard"
+      }
+    },
+    {
+      "id": "title_bar-caption-Dark-200",
+      "case_group": "title_bar",
+      "control": "TitleBar",
+      "theme": "Dark",
+      "scale": 2.0,
+      "flow_direction": "LeftToRight",
+      "frame": {
+        "width": 480,
+        "height": 32
+      },
+      "properties": {
+        "Width": 480,
+        "VerticalAlignment": "Top",
+        "HorizontalAlignment": "Left",
+        "FontFamily": "Selawik",
+        "Title": "Calculator",
+        "Subtitle": "Standard"
+      }
+    },
+    {
+      "id": "title_bar-caption-Dark-300",
+      "case_group": "title_bar",
+      "control": "TitleBar",
+      "theme": "Dark",
+      "scale": 3.0,
+      "flow_direction": "LeftToRight",
+      "frame": {
+        "width": 480,
+        "height": 32
+      },
+      "properties": {
+        "Width": 480,
+        "VerticalAlignment": "Top",
+        "HorizontalAlignment": "Left",
+        "FontFamily": "Selawik",
+        "Title": "Calculator",
+        "Subtitle": "Standard"
+      }
+    },
+    {
+      "id": "title_bar-caption-Default-100",
+      "case_group": "title_bar",
+      "control": "TitleBar",
+      "theme": "Default",
+      "scale": 1.0,
+      "flow_direction": "LeftToRight",
+      "frame": {
+        "width": 480,
+        "height": 32
+      },
+      "properties": {
+        "Width": 480,
+        "VerticalAlignment": "Top",
+        "HorizontalAlignment": "Left",
+        "FontFamily": "Selawik",
+        "Title": "Calculator",
+        "Subtitle": "Standard"
+      }
+    },
+    {
+      "id": "title_bar-caption-Default-150",
+      "case_group": "title_bar",
+      "control": "TitleBar",
+      "theme": "Default",
+      "scale": 1.5,
+      "flow_direction": "LeftToRight",
+      "frame": {
+        "width": 480,
+        "height": 32
+      },
+      "properties": {
+        "Width": 480,
+        "VerticalAlignment": "Top",
+        "HorizontalAlignment": "Left",
+        "FontFamily": "Selawik",
+        "Title": "Calculator",
+        "Subtitle": "Standard"
+      }
+    },
+    {
+      "id": "title_bar-caption-Default-200",
+      "case_group": "title_bar",
+      "control": "TitleBar",
+      "theme": "Default",
+      "scale": 2.0,
+      "flow_direction": "LeftToRight",
+      "frame": {
+        "width": 480,
+        "height": 32
+      },
+      "properties": {
+        "Width": 480,
+        "VerticalAlignment": "Top",
+        "HorizontalAlignment": "Left",
+        "FontFamily": "Selawik",
+        "Title": "Calculator",
+        "Subtitle": "Standard"
+      }
+    },
+    {
+      "id": "title_bar-caption-Default-300",
+      "case_group": "title_bar",
+      "control": "TitleBar",
+      "theme": "Default",
+      "scale": 3.0,
+      "flow_direction": "LeftToRight",
+      "frame": {
+        "width": 480,
+        "height": 32
+      },
+      "properties": {
+        "Width": 480,
+        "VerticalAlignment": "Top",
+        "HorizontalAlignment": "Left",
+        "FontFamily": "Selawik",
+        "Title": "Calculator",
+        "Subtitle": "Standard"
+      }
+    },
+    {
+      "id": "title_bar-hosted",
+      "case_group": "title_bar",
+      "control": "TitleBar",
+      "theme": "Light",
+      "scale": 1.0,
+      "flow_direction": "LeftToRight",
+      "frame": {
+        "width": 800,
+        "height": 48
+      },
+      "properties": {
+        "VerticalAlignment": "Top",
+        "FontFamily": "Selawik",
+        "Title": "Calculator",
+        "IsBackButtonVisible": true,
+        "IsPaneToggleButtonVisible": true,
+        "Content": "Search"
+      },
+      "script": [
+        {
+          "action": "caption_alt_left"
+        },
+        {
+          "action": "caption_right_click"
+        },
+        {
+          "action": "caption_alt_space"
+        }
+      ]
+    }
+  ]
+}

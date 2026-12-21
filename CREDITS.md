@@ -27,6 +27,7 @@ Source under `src/libs/`, except ACPICA which lives at `src/kernel/acpica/` (see
 | LZ4 | Copyright (c) Yann Collet | BSD-2-Clause (`lib/` only) | https://github.com/lz4/lz4 |
 | miniz | Copyright 2013-2014 RAD Game Tools and Valve Software; Copyright 2010-2014 Rich Geldreich and Tenacious Software LLC | MIT | https://github.com/richgel999/miniz |
 | cJSON | Copyright (c) 2009-2017 Dave Gamble and cJSON contributors | MIT | https://github.com/DaveGamble/cJSON |
+| Impossible SDK | Copyright (c) 2026 Rizonesoft | MIT; the fonts, WinUI values, LLVM runtimes and Unicode data it bundles keep their notices in `src/libs/impossible-sdk/licenses/` | https://github.com/rizonesoft/ImpossibleSDK |
 
 Notes:
 

@@ -1,0 +1,230 @@
+{
+  "windows_layer": [
+    "src/start.c",
+    "src/console.c",
+    "src/text.c",
+    "src/file.c",
+    "src/fonts.c",
+    "src/window.c",
+    "src/appearance.c",
+    "src/settings.c",
+    "src/pointer.c",
+    "src/popup.c",
+    "src/clipboard.c",
+    "src/host.c",
+    "src/uia.c",
+    "src/uia_fragment.c",
+    "src/uia_patterns.c",
+    "src/uia_events.c",
+    "src/thread.c",
+    "src/worker.c",
+    "src/worker_win.c",
+    "src/gpu/gpu_win.c"
+  ],
+  "parts": [
+    {
+      "name": "ui",
+      "folder": "ui",
+      "depends": [
+        "unicode"
+      ],
+      "sources": [
+        "ui/accelerator.c",
+        "ui/accent.c",
+        "ui/access_key.c",
+        "ui/animate.c",
+        "ui/bidi.c",
+        "ui/breaks.c",
+        "ui/check_box.c",
+        "ui/clip.c",
+        "ui/command.c",
+        "ui/content_dialog_host.c",
+        "ui/controls/button.c",
+        "ui/controls/content_dialog.c",
+        "ui/controls/listview.c",
+        "ui/controls/menu.c",
+        "ui/controls/textbox.c",
+        "ui/controls/title_bar.c",
+        "ui/controls/toggle.c",
+        "ui/controls/tooltip.c",
+        "ui/dirty.c",
+        "ui/draw.c",
+        "ui/engine_kit.c",
+        "ui/fallback.c",
+        "ui/focus.c",
+        "ui/font.c",
+        "ui/font_variable.c",
+        "ui/fontset.c",
+        "ui/frame.c",
+        "ui/glyphs.c",
+        "ui/gpos.c",
+        "ui/gradient.c",
+        "ui/gsub.c",
+        "ui/host.c",
+        "ui/icon.c",
+        "ui/icon_data.c",
+        "ui/input.c",
+        "ui/gesture.c",
+        "ui/layer.c",
+        "ui/layout.c",
+        "ui/list.c",
+        "ui/list_view_model.c",
+        "ui/material.c",
+        "ui/menu_flyout.c",
+        "ui/panels.c",
+        "ui/paragraph.c",
+        "ui/caret.c",
+        "ui/path.c",
+        "ui/peer.c",
+        "ui/peer_events.c",
+        "ui/peer_name.c",
+        "ui/peer_patterns.c",
+        "ui/peer_tree.c",
+        "ui/picture.c",
+        "ui/placement.c",
+        "ui/popup.c",
+        "ui/resources.c",
+        "ui/selection_model.c",
+        "ui/shadow.c",
+        "ui/states.c",
+        "ui/template_data.c",
+        "ui/text.c",
+        "ui/theme.c",
+        "ui/theme_data.c",
+        "ui/transform.c",
+        "ui/transition.c",
+        "ui/tree.c"
+      ],
+      "optional": [
+        "ui/simd/draw_sse2.c"
+      ]
+    },
+    {
+      "name": "image",
+      "folder": "parts/image",
+      "depends": [],
+      "sources": [
+        "parts/image/image.c"
+      ]
+    },
+    {
+      "name": "bmp",
+      "folder": "parts/bmp",
+      "depends": [
+        "image"
+      ],
+      "sources": [
+        "parts/bmp/bmp.c",
+        "parts/bmp/write.c"
+      ]
+    },
+    {
+      "name": "gif",
+      "folder": "parts/gif",
+      "depends": [
+        "image"
+      ],
+      "sources": [
+        "parts/gif/gif.c"
+      ]
+    },
+    {
+      "name": "checksum",
+      "folder": "parts/checksum",
+      "depends": [],
+      "sources": [
+        "parts/checksum/checksum.c"
+      ]
+    },
+    {
+      "name": "deflate",
+      "folder": "parts/deflate",
+      "depends": [
+        "checksum"
+      ],
+      "sources": [
+        "parts/deflate/deflate.c"
+      ]
+    },
+    {
+      "name": "inflate",
+      "folder": "parts/inflate",
+      "depends": [
+        "checksum"
+      ],
+      "sources": [
+        "parts/inflate/inflate.c"
+      ]
+    },
+    {
+      "name": "png",
+      "folder": "parts/png",
+      "depends": [
+        "image",
+        "inflate",
+        "deflate",
+        "checksum"
+      ],
+      "sources": [
+        "parts/png/png.c",
+        "parts/png/write.c"
+      ]
+    },
+    {
+      "name": "ico",
+      "folder": "parts/ico",
+      "depends": [
+        "image",
+        "png"
+      ],
+      "sources": [
+        "parts/ico/read.c",
+        "parts/ico/write.c"
+      ]
+    },
+    {
+      "name": "unicode",
+      "folder": "parts/unicode",
+      "depends": [],
+      "sources": [
+        "parts/unicode/unicode.c",
+        "parts/unicode/unicode_data.c"
+      ]
+    },
+    {
+      "name": "cxx",
+      "folder": "parts/cxx",
+      "depends": [
+        "base"
+      ],
+      "portable": false,
+      "licences": [
+        "licenses/LLVM-libcxx.txt",
+        "licenses/LLVM-libcxxabi.txt",
+        "licenses/LLVM-libunwind.txt"
+      ],
+      "sources": [
+        "parts/cxx/atexit.c",
+        "parts/cxx/charconv.cpp",
+        "parts/cxx/libc/alloc.c",
+        "parts/cxx/libc/math.c",
+        "parts/cxx/libc/runtime.c",
+        "parts/cxx/libc/string.c",
+        "parts/cxx/threading.c",
+        "parts/cxx/tls.c",
+        "parts/cxx/unwind.c"
+      ]
+    },
+    {
+      "name": "gpu",
+      "folder": "parts/gpu",
+      "depends": [
+        "base"
+      ],
+      "tier": 6,
+      "sources": [
+        "parts/gpu/gpu.c"
+      ]
+    }
+  ]
+}

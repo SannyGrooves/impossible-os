@@ -1,0 +1,130 @@
+ChevronDown      gates: OK
+Search           gates: OK
+Settings         gates: OK
+Folder           gates: OK
+ChevronUp        gates: OK
+ChevronLeft      gates: OK
+ChevronRight     gates: OK
+ChevronDownMed   gates: OK
+ChevronUpMed     gates: OK
+ChevronLeftMed   gates: OK
+ChevronRightMed  gates: OK
+ChevronDownSmall gates: OK
+ChevronUpSmall   gates: OK
+ChevronLeftSmall gates: OK
+ChevronRightSmall gates: OK
+Contact          gates: OK
+People           gates: OK
+FavoriteStar     gates: OK
+FavoriteStarFill gates: OK
+Calendar         gates: OK
+AspectRatio      gates: OK
+Previous         gates: OK
+Next             gates: OK
+Picture          gates: OK
+Characters       gates: OK
+Info             gates: OK
+Unknown          gates: OK
+FastForward      gates: OK
+Rewind           gates: OK
+MiracastLogoSmall gates: OK
+PlaybackRate1x   gates: OK
+ScrollUpDown     gates: OK
+Subtitles        gates: OK
+SubtitlesAudio   gates: OK
+SkipBack10       gates: OK
+SkipForward30    gates: OK
+StatusCircleOuter gates: OK
+StatusCircleExclamation gates: OK
+StatusCircleErrorX gates: OK
+StatusCircleCheckmark gates: OK
+StatusCircleInfo gates: OK
+PlaySolid        gates: OK
+PauseBold        gates: OK
+BackSolidBold    gates: OK
+ForwardSolidBold gates: OK
+RevealPasswordMedium gates: OK
+ChevronDown      Astra: FIX
+    - Regular, 16 px and 20 px: the right tip stops 1 px inside the live area while the left tip reaches its guide. This puts the apex half a pixel left of centre at both sizes. Redraw the V symmetrically across x=1..15 and x=1..19 respectively, with equal 45° arms meeting on the vertical centreline.
+Search           Astra: PASS
+Settings         Astra: FIX
+    - At 16 px and 20 px in all three styles, the near-vertical flanks of the top and bottom teeth fall between pixel columns. In Regular and Accent this softens the 1 px stroke, and in Filled it softens the silhouette. Make those short flanks vertical and snap their edges to whole-pixel boundaries at each size, preserving the rounded tips and shoulders.
+Folder           Astra: PASS
+ChevronUp        Astra: FIX
+    - Regular, 16 px and 20 px: both arms end one pixel short. The chevron spans 13 px at 16 px and 17 px at 20 px, leaving a wider margin on the right. Widen it to the 14 px and 18 px live widths, centre the apex horizontally, and preserve the 45° slopes and 1 px stroke.
+ChevronLeft      Astra: PASS
+ChevronRight     Astra: FIX
+    - In regular, the upper terminal reaches the top live-area guide, but the lower terminal stops 1 px short of the bottom guide at both sizes (y=14 at 16 px and y=18 at 20 px). Refit both arms together so the chevron fills the specified height while retaining equal 45-degree arms and a centred tip.
+ChevronDownMed   Astra: PASS
+ChevronUpMed     Astra: PASS
+ChevronLeftMed   Astra: PASS
+ChevronRightMed  Astra: FIX
+    - Regular, 20 px: the chevron sits one pixel too far right. It leaves 7 px clear on the left and 6 px on the right. Shift the whole glyph 1 px left to follow the above-left centring rule.
+ChevronDownSmall Astra: PASS
+ChevronUpSmall   Astra: PASS
+ChevronLeftSmall Astra: PASS
+ChevronRightSmall Astra: PASS
+Contact          Astra: PASS
+People           Astra: PASS
+FavoriteStar     Astra: FIX
+    - At 16 px, the left and right points extend about half a pixel beyond the 1..15 live area in both regular and filled. Pull each side point inward by 0.5 unit, measuring to the outside of the rounded tip. At 20 px, align the same outer tips to x=1 and x=19 so coverage stays out of the margin columns.
+FavoriteStarFill Astra: PASS
+Calendar         Astra: FIX
+    - At 16 px and 20 px, the filled header divider cuts through both side walls, detaching the header and breaking the regular silhouette. Inset each end of the knockout by 1 px so both walls stay continuous.
+    - At 16 px and 20 px, both styles sit half a pixel low. The frame leaves 2 px above and 1 px below. Extend its top edge upward by 1 px and preserve the 1 px corner radius so the vertical margins match and the edges stay crisp.
+AspectRatio      Astra: PASS
+Previous         Astra: PASS
+Next             Astra: PASS
+Picture          Astra: FIX
+    - At 16 px in Regular and Accent, the sun’s centre rasterizes as a grey or pale blue patch. Redraw the 16 px ring so its 1 px rim surrounds a clear 2 × 2 px counter.
+    - At 16 and 20 px in Filled, the mountain knockout reaches the left and bottom edges, breaking the frame silhouette. Shorten both ends of the ridge so a continuous 1 px border remains around it.
+Characters       Astra: FIX
+    - In regular and accent at both 16 and 20 px, the lowercase letter reads as a q because its right stem extends one pixel below the bowl. Lower the bowl so its bottom meets the stem at the shared baseline with the A. Keep the counter at least 2 px clear.
+Info             Astra: FIX
+    - In both Regular and Filled, the outer circle spans 13 px at 16 px and 17 px at 20 px. Its right and bottom edges stop one pixel short of the live area. Enlarge the circle to bounds 1..15 and 1..19 respectively, keeping the Regular ring 1 px thick and both silhouettes identical. Preserve the current pixel alignment of the i stem.
+Unknown          Astra: FIX
+    - In both styles, the outer circle stops at 14 on the 16 px grid and 18 on the 20 px grid, leaving twice as much margin on the right and bottom as on the left and top. Extend the circle to 15 and 19 respectively, keep it circular, and recentre the question mark inside it.
+    - At 16 px in both styles, the gap between the hook and its dot is less than one pixel. The dot reads as an extension of the stem. Adjust their vertical spacing so one fully clear pixel row separates them, as it does at 20 px.
+FastForward      Astra: FIX
+    - At 16 and 20 px in both styles, the left triangle’s tip merges into the right triangle’s upright. Cut back the left tip to leave a full 1 px clear gap. Use the same outer contours in regular and filled.
+    - At 16 and 20 px in both styles, the left upright reaches the live-area boundary, but the right tip falls short, leaving the pair visibly left of centre. Rebalance the triangle widths and spacing so the pair spans x=1..15 at 16 px and x=1..19 at 20 px, with both uprights on whole pixels.
+Rewind           Astra: FIX
+    - At 16 and 20 px in both styles, the right triangle overlaps the left triangle. Its tip disappears into the centre stroke in Regular, and the two shapes fuse in Filled. Give the right tip at least 1 px of clear space from the left triangle in both styles.
+    - At 16 and 20 px in both styles, the left inset is 2 px and the right inset is 1 px. Extend the pair to the left live-area boundary so the horizontal bounds are 1..15 at 16 px and 1..19 at 20 px. Keep the two triangles equal.
+MiracastLogoSmall Astra: FIX
+    - The card omits the filled selected state at both 16 px and 20 px. Supply it at both sizes so its silhouette and the clearance around the cast waves can be verified.
+PlaybackRate1x   Astra: FIX
+    - At 16 px in both regular and filled, the × resolves into a solid 2×2 centre with four single-pixel corners. It reads as a dot at true size, weakening the “1×” label. Redraw the 16 px × on a 5×5 footprint so its one-pixel diagonals cross in a single pixel. Grow it to the right to preserve the gap after the 1 and centre the label in the circle.
+ScrollUpDown     Astra: PASS
+Subtitles        Astra: PASS
+SubtitlesAudio   Astra: PASS
+SkipBack10       Astra: FIX
+    - At 16 and 20 px in Regular and Accent, the upper arrowhead tip touches the top canvas edge. Shorten the upper arm so its round cap ends at the 1 px live-area inset, preserving the loop and the spacing around the digits.
+    - At 16 and 20 px in Accent, the blue 10 identifies the duration. Move the accent to the counterclockwise arrow, which identifies the skip-back action, and keep both digits neutral.
+    - Filled is missing from the card. Supply its 16 and 20 px renders so the selected-state silhouette and knocked-out details can be judged.
+SkipForward30    Astra: FIX
+    - Regular and accent, 16 and 20 px: the arrowhead’s upper cap enters the top margin while the bottom of the arc meets the live-area boundary. Shorten the upper wing so the cap stays inside the live area at each size.
+    - Regular and accent, 16 and 20 px: the bowl of the 3 comes within one pixel of the 0. At 16 px the gap is about half a pixel, and the digits run together. Move the 3 slightly left to leave a full clear pixel at both sizes while preserving the 0’s counter.
+    - Accent, 16 and 20 px: the blue 30 emphasizes the duration. Apply the accent to the clockwise arrow, which conveys the forward action, and keep the digits neutral.
+    - Filled, 16 and 20 px: the card omits the selected state. Supply its renders at both sizes so the silhouette and knocked-out details can be verified.
+StatusCircleOuter Astra: PASS
+StatusCircleExclamation Astra: FIX
+    - At 16 and 20 px, the regular style uses a solid disc with the exclamation knocked out, so it already reads as selected. Keep the current outer circle and centre, cut the disc back to a 1 px ring, and draw the exclamation in the foreground colour with at least 1 px clear between stem and dot. Reserve the solid disc and knockout for Filled.
+StatusCircleErrorX Astra: FIX
+    - Regular, 16 px and 20 px: the solid disc makes the glyph read as selected. Keep the outer circle at its current size and draw it as a 1 px ring with a transparent interior.
+    - Regular, 16 px and 20 px: the X arms are about twice the intended weight at 16 px and heavier still at 20 px. Draw the X in the foreground colour with 1 px diagonal strokes and round ends, keeping it centred with at least 1 px clear of the ring.
+StatusCircleCheckmark Astra: FIX
+    - Regular, 16 px and 20 px: the solid disc with a knocked-out check reads as the filled state. Keep the current outer circle, draw a 1-unit ring inside it, and use a positive check with at least 1 px of clearance from the ring.
+    - Regular, 16 px and 20 px: the check is about 2 units thick. Reduce it to a 1-unit stroke while preserving the rounded ends and longer rising arm.
+StatusCircleInfo Astra: FIX
+    - At 16 and 20 px, the regular badge is a solid disc with a reversed i, so it reads as the filled state. Keep the outer circle’s size and position, draw a 1 px ring inside it, and render the i in ink.
+    - At 20 px, the regular stem has gray vertical edges on both sides. Snap its sides to whole-pixel boundaries and center the dot on the same axis, keeping the stem ends round.
+PlaySolid        Astra: FIX
+    - Regular, 20 px: the straight left edge falls between pixel columns, leaving a continuous grey fringe. Snap it to a whole-pixel boundary and preserve the rounded joins.
+    - Regular, 16 px and 20 px: the rounded top and bottom corners stop short of the live-area limits, so the triangle reads undersized. Extend the actual curve extrema to y=1 and y=15 at 16 px, and y=1 and y=19 at 20 px, preserving the triangle’s proportions.
+PauseBold        Astra: PASS
+BackSolidBold    Astra: FIX
+    - Regular, 16 px and 20 px: the shaft is two pixel rows thick and the diagonal arms carry the same excess weight. Use a 1 px stroke throughout, centre the shaft on y=7.5 at 16 px and y=9.5 at 20 px, and mirror the arms about that row. Preserve the full live-area width and round ends.
+ForwardSolidBold Astra: PASS
+RevealPasswordMedium Astra: PASS
+done

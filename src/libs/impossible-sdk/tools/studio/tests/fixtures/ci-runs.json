@@ -1,0 +1,34 @@
+{
+ "workflow_runs": [
+  {
+   "id": 50877322212,
+   "head_sha": "c59ed1e16bde38c04c716caad1e3d90a61a99869",
+   "event": "push",
+   "status": "in_progress",
+   "conclusion": null,
+   "created_at": "2026-12-21T19:10:13Z",
+   "html_url": "https://github.com/rizonesoft/ImpossibleSDK/actions/runs/50877322212",
+   "display_title": "Record portable dialog checks pending the live WinUI comparison"
+  },
+  {
+   "id": 50871163224,
+   "head_sha": "525d1571134363834ec8e34cdbc5f2ef8ebac728",
+   "event": "push",
+   "status": "completed",
+   "conclusion": "cancelled",
+   "created_at": "2026-12-21T18:37:09Z",
+   "html_url": "https://github.com/rizonesoft/ImpossibleSDK/actions/runs/50871163224",
+   "display_title": "Calculate window minimums from the restored frame at its DPI"
+  },
+  {
+   "id": 50866277672,
+   "head_sha": "8fd618748b328f8e08d72e3bcbf85426a5739092",
+   "event": "push",
+   "status": "completed",
+   "conclusion": "success",
+   "created_at": "2026-12-21T18:11:26Z",
+   "html_url": "https://github.com/rizonesoft/ImpossibleSDK/actions/runs/50866277672",
+   "display_title": "controls: menu flyout and context menu"
+  }
+ ]
+}

@@ -1,0 +1,90 @@
+# External undefined symbols across the 61 pinned LLVM 23.1.2 runtime objects
+# (libcxx, libcxxabi, libunwind) compiled per parts/cxx/runtime_sources.json.
+# Verified against llvm-nm by tools/check_parts.py.
+# Format: <provider> <symbol>
+# Providers:
+#   libc      - supplied by parts/cxx/libc/ (D09 T01 §3)
+#   base      - supplied by ImpossibleSDK base (src/mem.c, src/chkstk.S)
+#   section-4 - thread primitives (D09 T01 §4)
+#   section-5 - Win32 platform calls in runtime (D09 T01 §5)
+#   section-6 - unwinding and emulated TLS (D09 T01 §6)
+base ___chkstk_ms
+base memcmp
+base memcpy
+base memmove
+base memset
+libc __acrt_iob_func
+libc __sys_nerr
+libc _aligned_free
+libc _aligned_malloc
+libc _errno
+libc abort
+libc calloc
+libc fflush
+libc fprintf
+libc fputc
+libc free
+libc fwrite
+libc malloc
+libc memchr
+libc realloc
+libc snprintf
+libc strcmp
+libc strerror_s
+libc strlen
+libc strtod
+libc strtof
+libc strtol
+libc strtold
+libc strtoll
+libc strtoul
+libc strtoull
+libc swprintf
+libc vfprintf
+libc wcslen
+libc wcstod
+libc wcstof
+libc wcstol
+libc wcstold
+libc wcstoll
+libc wcstoul
+libc wcstoull
+section-4 __im_thread_sleep_ns
+section-4 __libcpp_condvar_broadcast
+section-4 __libcpp_condvar_destroy
+section-4 __libcpp_condvar_signal
+section-4 __libcpp_condvar_timedwait
+section-4 __libcpp_condvar_wait
+section-4 __libcpp_mutex_destroy
+section-4 __libcpp_mutex_lock
+section-4 __libcpp_mutex_trylock
+section-4 __libcpp_mutex_unlock
+section-4 __libcpp_recursive_mutex_destroy
+section-4 __libcpp_recursive_mutex_init
+section-4 __libcpp_recursive_mutex_lock
+section-4 __libcpp_recursive_mutex_trylock
+section-4 __libcpp_recursive_mutex_unlock
+section-4 __libcpp_thread_detach
+section-4 __libcpp_thread_get_current_id
+section-4 __libcpp_thread_id_equal
+section-4 __libcpp_thread_isnull
+section-4 __libcpp_thread_join
+section-4 __libcpp_thread_yield
+section-4 __libcpp_tls_create
+section-4 __libcpp_tls_get
+section-4 __libcpp_tls_set
+section-5 __imp_im$FormatMessageA
+section-5 __imp_im$GetActiveProcessorCount
+section-5 __imp_im$GetModuleHandleW
+section-5 __imp_im$GetProcAddress
+section-5 __imp_im$GetSystemTimeAsFileTime
+section-5 __imp_im$LocalFree
+section-5 __imp_im$QueryPerformanceCounter
+section-5 __imp_im$QueryPerformanceFrequency
+section-6 __emutls_get_address
+section-6 __imp_im$RaiseException
+section-6 __imp_im$RtlCaptureContext
+section-6 __imp_im$RtlLookupFunctionEntry
+section-6 __imp_im$RtlRestoreContext
+section-6 __imp_im$RtlUnwindEx
+section-6 __imp_im$RtlVirtualUnwind

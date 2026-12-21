@@ -1,0 +1,864 @@
+{
+ "Add": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Cancel": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "ChevronDown": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Back": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Search": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Settings": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Folder": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Copy": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "ChevronUp": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "ChevronLeft": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "ChevronRight": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "ChevronDownMed": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "ChevronUpMed": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "ChevronLeftMed": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "ChevronRightMed": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "ChevronDownSmall": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "ChevronUpSmall": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "ChevronLeftSmall": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "ChevronRightSmall": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "CaretLeftSolid8": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "CaretRightSolid8": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "CaretUpSolid8": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "CaretDownSolid8": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Forward": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Up": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Down": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "GlobalNavButton": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "More": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "CheckMark": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Accept": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "CheckboxIndeterminate": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "RadioBullet": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "CircleFill": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "DashKey": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Asterisk": {
+  "verdict": "FIX",
+  "defects": [
+   "Regular, 16 px and 20 px: all four diagonal arms end with partially inked pixels and faint spill beyond the tips. Align the endpoints to pixel centres and fully ink each terminal pixel while preserving the six-arm symmetry and round vector caps."
+  ]
+ },
+ "Clear": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Contact": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "People": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "FavoriteStar": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "FavoriteStarFill": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Calendar": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "AspectRatio": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Previous": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Next": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Picture": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Characters": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Info": {
+  "verdict": "FIX",
+  "defects": [
+   "At 16 px and 20 px in both Regular and Filled, the 2 px stem has partially inked terminal rows at both ends. Square off the stem ends on whole-pixel boundaries so both terminal pixels are fully solid in Regular and fully knocked out in Filled."
+  ]
+ },
+ "Unknown": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "FastForward": {
+  "verdict": "FIX",
+  "defects": [
+   "Regular, 16 px and 20 px: Both exposed diagonal ends of the rear triangle terminate in partially inked pixels. Adjust their endpoints to fully ink the final pixels while preserving the 1 px gap before the front triangle."
+  ]
+ },
+ "Rewind": {
+  "verdict": "FIX",
+  "defects": [
+   "Regular, 16 px and 20 px: both exposed diagonal ends of the rear triangle terminate in grey, partially inked pixels. Adjust the cutback and endpoint geometry so both ends finish on fully inked pixels while preserving the 1 px gap."
+  ]
+ },
+ "MiracastLogoSmall": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "PlaybackRate1x": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "ScrollUpDown": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Subtitles": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "SubtitlesAudio": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "SkipBack10": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "SkipForward30": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "StatusCircleOuter": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "StatusCircleExclamation": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "StatusCircleErrorX": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "StatusCircleCheckmark": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "StatusCircleInfo": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "PlaySolid": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "PauseBold": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "BackSolidBold": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "ForwardSolidBold": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "RevealPasswordMedium": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "ChromeClose": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "ChromeMinimize": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "ChromeMaximize": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "ChromeRestore": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "ChromeBack": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "FullScreen": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "BackToWindow": {
+  "verdict": "FIX",
+  "defects": [
+   "Regular, 16 and 20 px: all four inward-facing corners have a grey tip pixel. Square the outer joins so each pair of arms meets in one fully inked pixel, preserving the existing alignment and stroke weight."
+  ]
+ },
+ "Pin": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Unpin": {
+  "verdict": "FIX",
+  "defects": [
+   "Regular, Filled and Accent at 16 and 20 px: the pin's upper-left cap and lower-left shoulder terminate in grey pixels beside the slash. Align the cutbacks to fully inked pixel centres while preserving the 1 px clearance.",
+   "Regular, Filled and Accent at 16 and 20 px: the lower-right shoulder tapers into a thin, frayed diagonal beside the slash. Redraw it at full 1-unit weight with a solid terminal pixel and consistent 1 px clearance."
+  ]
+ },
+ "NewWindow": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "OpenInNewWindow": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "TaskView": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Remove": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Delete": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Edit": {
+  "verdict": "FIX",
+  "defects": [
+   "Filled, 16 and 20 px: The separator between the barrel and eraser leaves pointed hooks on both outer edges and a partially inked gap. Cut a clean, straight 1 px diagonal channel across the full width, preserving the regular silhouette.",
+   "All styles, 16 and 20 px: The pencil point fades into a grey terminal pixel. Align the point to a pixel centre and adjust the taper so the final pixel is fully inked."
+  ]
+ },
+ "Save": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "SaveAs": {
+  "verdict": "FIX",
+  "defects": [
+   "Regular and Accent, 16 and 20 px: The lower label's horizontal strokes end in grey pixels beside the pencil. Snap the cutbacks to whole pixels so both strokes finish solidly while retaining the 1 px clearance.",
+   "Regular and Accent, 16 and 20 px: The disk's right edge above the pencil and the detached lower-right corner have partially inked stroke ends. Adjust the cutback geometry so their terminal pixels are fully inked.",
+   "Filled, 16 px: The pencil's diagonal knockout collapses into a grey, uneven seam between the tip and barrel. Align the knockout to the pixel centres so it reads as a continuous, clean separation."
+  ]
+ },
+ "Cut": {
+  "verdict": "FIX",
+  "defects": [
+   "Regular and Accent, 20 px: both upper blade tips end in two partially inked pixels. Align each tip to a pixel centre and fully ink its terminal pixel, preserving the symmetrical blade angles and round caps."
+  ]
+ },
+ "Paste": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Undo": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Redo": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Rename": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Share": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Sync": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Refresh": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Download": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Upload": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Filter": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Sort": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "ZoomIn": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "ZoomOut": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Print": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Send": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Link": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Attach": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Tag": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Flag": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Heart": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "HeartFill": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Like": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "View": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Hide": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "SelectAll": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "ClearSelection": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Lock": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Unlock": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Shield": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Permissions": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Help": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Warning": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Error": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Completed": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Important": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Clock": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "History": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "System": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "TVMonitor": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Devices": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Personalize": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "AllApps": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "TimeLanguage": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Game": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "EaseOfAccess": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "UpdateRestore": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Bluetooth": {
+  "verdict": "FIX",
+  "defects": [
+   "Regular, 16 and 20 px: the top and bottom of the vertical spine are grey. Align both joins to pixel centres so the terminal pixels are fully inked.",
+   "Regular, 16 and 20 px: the tiny triangular counter between the spine and diagonal crossing collapses into a solid block. Redraw the junction to eliminate the undersized counter and reduce the central ink buildup."
+  ]
+ },
+ "Wifi": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Battery10": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "BatteryCharging9": {
+  "verdict": "FIX",
+  "defects": [
+   "At 16 px in all three styles, both bends of the lightning bolt are partially inked, softening the zigzag and weakening its readability. Align the bends to pixel centres so both corners render solidly while retaining the 1 px stroke.",
+   "At 20 px in all three styles, the left bend of the lightning bolt is partially inked while the right bend is solid. Snap the left bend to a pixel centre for consistent corner definition."
+  ]
+ },
+ "PowerButton": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Brightness": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Volume": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Volume0": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Volume1": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Mute": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Airplane": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "QuietHours": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "MapPin": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Microphone": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Camera": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Speakers": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Headphone": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "KeyboardClassic": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Mouse": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Project": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Ringer": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "ActionCenter": {
+  "verdict": "FIX",
+  "defects": [
+   "At 16 px and 20 px in regular, filled and accent, the speech-bubble tail ends in a grey pixel. Align the tip to the pixel centre and fully ink its final pixel while preserving the 45-degree diagonal and matching silhouettes."
+  ]
+ },
+ "Feedback": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Lightbulb": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Color": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Font": {
+  "verdict": "FIX",
+  "defects": [
+   "Accent, 16 px and 20 px: both crossbar ends blend into the black legs, leaving muted blue terminal pixels. Snap the ends to pixel centres and fully ink both terminal pixels in the accent colour while preserving the A silhouette."
+  ]
+ },
+ "Emoji": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "LocaleLanguage": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Globe": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "DeveloperTools": {
+  "verdict": "FIX",
+  "defects": [
+   "The prompt chevron's apex is slightly under-inked at both 16 px and 20 px in regular, filled and accent. Make the two 45-degree arms meet in one fully opaque tip pixel, with a fully cleared knockout in filled."
+  ]
+ },
+ "Shop": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "SignOut": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Diagnostic": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Calculator": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Repair": {
+  "verdict": "FIX",
+  "defects": [
+   "Regular, 16 px and 20 px: the handle's enclosed counter is under 2 px wide perpendicular to the diagonal. Widen the handle slightly and retain the rounded heel, matching the revised outer silhouette in Filled."
+  ]
+ },
+ "Document": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Page": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "OpenFolderHorizontal": {
+  "verdict": "FIX",
+  "defects": [
+   "All styles, 16 and 20 px: The rear folder\u2019s left vertical stroke ends in a sharp diagonal taper, leaving a grey, frayed terminal pixel. Shorten it to a fully inked, round-capped end while preserving the 1 px clearance from the front flap."
+  ]
+ },
+ "NewFolder": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "MoveToFolder": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "ZipFolder": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Video": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "MusicNote": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Library": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "HardDrive": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "USB": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Network": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Cloud": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Mail": {
+  "verdict": "FIX",
+  "defects": [
+   "Filled, 16 px and 20 px: both ends of the knocked-out envelope flap are partially inked, leaving grey, frayed terminals. Align both endpoints to pixel centres and fully clear their terminal pixels while preserving symmetry."
+  ]
+ },
+ "CellPhone": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "List": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "BulletedList": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "ViewAll": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "GridView": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Tiles": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "PreviewLink": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "OpenWith": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Recent": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Home": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Play": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Pause": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Stop": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "RepeatAll": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Shuffle": {
+  "verdict": "FIX",
+  "defects": [
+   "Regular and Accent, 16 px and 20 px: all four horizontal-to-diagonal bends have a partially inked corner pixel, visibly weakening the joins. Align each bend to a pixel centre and fully ink its corner pixel.",
+   "Regular and Accent, 16 px and 20 px: the two cut-back ends of the descending path have flat diagonal caps in the vector. Round both ends while preserving the crossover clearance and solid terminal pixels."
+  ]
+ },
+ "Bold": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Italic": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Underline": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "AlignLeft": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "AlignCenter": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "AlignRight": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "FontSize": {
+  "verdict": "PASS",
+  "defects": []
+ },
+ "Highlight": {
+  "verdict": "FIX",
+  "defects": [
+   "Regular and accent at 16 px: the hollow marker tip collapses to a narrow, partially grey opening below the 2 px counter minimum. Broaden the tip and move the diagonal divider back to preserve a clear 2 px opening.",
+   "Filled at 16 and 20 px: the diagonal knockout separating the tip from the barrel terminates in grey pixels at both edges. Align its ends to pixel centres and cut through the silhouette cleanly."
+  ]
+ },
+ "CalculatorBackspace": {
+  "verdict": "PASS",
+  "defects": []
+ }
+}

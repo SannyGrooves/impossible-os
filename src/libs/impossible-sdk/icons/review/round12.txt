@@ -1,0 +1,37 @@
+Battery10        gates: OK
+Cut              gates: OK
+Edit             gates: OK
+Feedback         gates: OK
+Highlight        gates: OK
+Repair           gates: OK
+SaveAs           gates: OK
+Shuffle          gates: OK
+SkipForward30    gates: OK
+UpdateRestore    gates: OK
+ZipFolder        gates: OK
+Document         gates: OK
+Page             gates: OK
+Battery10        Astra: PASS
+Cut              Astra: PASS
+Edit             Astra: FIX
+    - In all three styles at 16 and 20 px, the solid point is almost as long as the rectangular barrel, so the tool reads as a craft knife. Move the tip-to-barrel junction toward the point while keeping the two ends fixed. Use the shorter taper as the accent part.
+    - In Filled at 16 and 20 px, the small diagonal slot near the point is an unexplained barrel detail. At 16 px it resolves to a single fully clear pixel surrounded by gray. Remove the slot and retain the rear-cap knockout as the identifying inner detail.
+Feedback         Astra: FIX
+    - At 16 px in Regular, Filled and Accent, the smile tips sit only half a unit below the eyes. Their antialiased pixels touch the eye pixels, making the face details run together. Lower the smile by half a unit so one full pixel row of background, or solid fill in Filled, separates each eye from the smile.
+Highlight        Astra: FIX
+    - At 16 px in Regular and Accent, the counter inside the marker nib has only one fully clear pixel. At 20 px it still pinches into a grey notch near the tip. Widen the nib and move the diagonal divider one pixel toward the barrel so the counter holds a clear 2 × 2 px opening at both sizes. Carry the revised nib silhouette and divider position through to Filled.
+Repair           Astra: FIX
+    - On the 16-unit master, both regular and filled fall about 0.6 units short of the left and bottom live-area guides at the handle tip. Extend the handle diagonally down-left until its rounded cap meets both guides, preserving the cap radius, shaft width and shared silhouette.
+SaveAs           Astra: FIX
+    - Filled, 16 and 20 px: the disk’s upper label recess collapses to a 1 px white U. Its short sides are mostly gray at 16 px. Open the recess into a continuous knockout at least 2 px high, keeping the disk’s outer silhouette intact.
+Shuffle          Astra: PASS
+SkipForward30    Astra: FIX
+    - In Regular and Accent at 16 px, the lower bowl of the 3 comes within about half a pixel of the 0. Their antialiased edges run together. Pull the bowl of the 3 inward until a full pixel of clear space separates the digits, preserving the 0’s counter.
+UpdateRestore    Astra: FIX
+    - At 16 px in Regular and Accent, the lower arm of the circular arrowhead merges into the incoming curve, making the head read as a dark wedge. Turn the curve into a flatter approach and open a clear 1 px notch beneath the head.
+    - On the 16-unit outline in Regular and Accent, the upper arrowhead cap starts about half a unit below the top live-area guide while the ring reaches the bottom guide. Raise the upper cap to the guide so the glyph uses the full 14-unit height.
+ZipFolder        Astra: FIX
+    - At 20 px in Regular, Filled and Accent, the zipper pull sits too far right. Its opening is centred to the right of both alternating tooth positions, so the pull reads as a separate square. Shift the pull 1 px left to align its opening with the middle of the tooth run.
+Document         Astra: PASS
+Page             Astra: PASS
+done

@@ -1,0 +1,23 @@
+Add              gates: OK
+Cancel           gates: OK
+ChevronDown      gates: OK
+Back             gates: OK
+Search           gates: OK
+Settings         gates: OK
+Folder           gates: OK
+Copy             gates: OK
+Add              Astra: FIX
+    - Regular, 16 px and 20 px: the plus leaves 1 px of margin at the top and left but 2 px at the bottom and right. Extend the right and bottom tips by 1 px at each size to fill the live area and centre the silhouette. Keep the strokes crisp at 1 px and preserve the round vector caps.
+Cancel           Astra: FIX
+    - Regular, 16-unit vector: the four round caps stop half a unit inside the blue live-area guides, leaving the X 13 units wide and tall. Extend each arm diagonally until the cap bounds reach 1 and 15 on both axes. Keep the crossing centred and the stroke at 1 unit.
+ChevronDown      Astra: PASS
+Back             Astra: PASS
+Search           Astra: PASS
+Settings         Astra: FIX
+    - At 16 px the centred hub is 5 px across with a 3 px counter. Its cardinal edges fall on half pixels, so the regular and accent rings look faint and the filled knockout looks grey. Fit the hub to a 6 px outer diameter and a 4 px inner diameter at 16 px, preserving the 1 px ring and using the same geometry for the filled knockout.
+Folder           Astra: FIX
+    - In the 16 px regular and filled styles, the folder’s outer body corners have a radius of about 1.5 units, most clearly visible at the lower corners. Reduce the outer radius to 1 unit and use the same contour for both styles.
+Copy             Astra: FIX
+    - At 16 px and 20 px in all three styles, the rear sheet reads as an open L. Its top and left edges stop abruptly, leaving a 2 px gap at 16 px and a 3 px gap at 20 px from the front sheet. Turn the top edge down and the left edge right, ending each return 1 px clear of the front sheet so the overlap reads as two sheets.
+    - At both pixel sizes in all three styles, the exposed ends of the rear sheet render square despite the rounded vector caps. Preserve round caps in the size-specific outlines while keeping the straight runs pixel-aligned.
+done

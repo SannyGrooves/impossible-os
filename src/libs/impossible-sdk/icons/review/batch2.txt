@@ -1,0 +1,74 @@
+Add              gates: OK
+Settings         gates: OK
+ChevronUp        gates: OK
+ChevronLeft      gates: OK
+ChevronRight     gates: OK
+ChevronDownMed   gates: OK
+ChevronUpMed     gates: OK
+ChevronLeftMed   gates: OK
+ChevronRightMed  gates: OK
+ChevronDownSmall gates: OK
+ChevronUpSmall   gates: OK
+ChevronLeftSmall gates: OK
+ChevronRightSmall gates: OK
+CaretLeftSolid8  gates: OK
+CaretRightSolid8 gates: OK
+CaretUpSolid8    gates: OK
+CaretDownSolid8  gates: OK
+Forward          gates: OK
+Up               gates: OK
+Down             gates: OK
+GlobalNavButton  gates: OK
+More             gates: OK
+CheckMark        gates: OK
+Accept           gates: OK
+CheckboxIndeterminate gates: OK
+RadioBullet      gates: OK
+CircleFill       gates: OK
+DashKey          gates: OK
+Asterisk         gates: OK
+Clear            gates: OK
+Add              Astra: PASS
+Settings         Astra: FIX
+    - At 16 px, the outline between the teeth and the hub breaks into grey patches in Regular and Accent. The diagonal teeth lose their notches at true size, so the gear reads like a scalloped ring. Open the notches slightly and simplify the shoulder curves in the 16 px drawing so each tooth has a distinct tip and the 1 px outline reads continuously. Carry the revised outer contour into Filled.
+ChevronUp        Astra: PASS
+ChevronLeft      Astra: PASS
+ChevronRight     Astra: FIX
+    - Regular, 16 px and 20 px: the chevron is too narrow for its height. At 16 px the tip sits only about 3.25 px to the right of the cap centres, so the arms look nearly vertical at true size. Keep the height and 1-unit stroke, widen the span from caps to tip to about 6 px at 16 px, and carry that proportion through at 20 px. Re-centre the widened silhouette.
+ChevronDownMed   Astra: FIX
+    - Regular, 16 px and 20 px: the chevron spans about 11 px and 14 px respectively, leaving both tips too far inside the live area. Extend the arms symmetrically to span 14 px at 16 px and 18 px at 20 px. Preserve the arm angle, 1 px stroke and round ends, then recenter vertically.
+ChevronUpMed     Astra: PASS
+ChevronLeftMed   Astra: FIX
+    - In Regular at both 16 px and 20 px, each arm rises about twice as far as it runs. This pinches the chevron into a narrow hook at true size. Keep the medium height and 1-unit stroke, widen the arms to 45° diagonals, and recenter the widened silhouette.
+ChevronRightMed  Astra: FIX
+    - Regular at 16 and 20 px: each arm rises about twice as far as it runs, making the chevron look pinched. Keep the current medium height, widen the arms to 45° diagonals, and recenter the silhouette so the tip forms a clear 90° corner.
+ChevronDownSmall Astra: PASS
+ChevronUpSmall   Astra: PASS
+ChevronLeftSmall Astra: FIX
+    - Regular, 16 px and 20 px: each arm runs only 1 unit horizontally for every 2 vertically, so the chevron reads like an opening parenthesis at true size. Widen it about its centre until the arms slope at roughly 45 degrees. Keep the current height, 1-unit stroke and round ends.
+ChevronRightSmall Astra: FIX
+    - In Regular at 16 px and 20 px, each arm rises 4 grid units for only 2 units of horizontal travel. At true size the shallow point reads like a closing parenthesis. Keep the current height and 1-unit stroke, widen the chevron to give each arm roughly 3 units of horizontal travel, and recenter it.
+CaretLeftSolid8  Astra: FIX
+    - Regular, 20 px: the caret’s vertical right edge falls at x=12.5, leaving a gray fringe along the full edge. Shift the 20 px caret 0.5 px left so the edge lands at x=12, preserving the 45° diagonals.
+CaretRightSolid8 Astra: FIX
+    - Regular, 20 px: the caret’s vertical left edge falls halfway through a pixel column, creating a grey fringe along its full height. Shift the 20 px caret 0.5 px left to align the edge at x=7, preserving its proportions and vertical centre.
+CaretUpSolid8    Astra: FIX
+    - Regular, 20 px: the horizontal base falls halfway through a pixel row, leaving a gray band across its full width. Snap the base to a pixel boundary and shift the apex with it to preserve the 10 × 5 px triangle.
+    - Regular, 16 px: the right diagonal is darker than the left, making the tip appear to lean right. Align the rasterized apex to the boundary between the two centre columns so the diagonals have mirrored pixel coverage.
+CaretDownSolid8  Astra: FIX
+    - Regular, 20 px: the caret’s flat top falls halfway through a pixel row, leaving a grey band across its width. Snap the top to a whole-pixel boundary and move the tip by the same amount to preserve the 45° sides.
+Forward          Astra: PASS
+Up               Astra: PASS
+Down             Astra: PASS
+GlobalNavButton  Astra: PASS
+More             Astra: PASS
+CheckMark        Astra: PASS
+Accept           Astra: PASS
+CheckboxIndeterminate Astra: FIX
+    - The regular mixed-state bar is 2 px thick at both 16 px and 20 px. Reduce it to a 1 px round-ended stroke and place its centreline at y=7.5 and y=9.5 respectively, preserving its current width and horizontal centring.
+RadioBullet      Astra: PASS
+CircleFill       Astra: PASS
+DashKey          Astra: PASS
+Asterisk         Astra: PASS
+Clear            Astra: PASS
+done

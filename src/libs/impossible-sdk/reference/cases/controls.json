@@ -1,0 +1,160 @@
+{
+  "pending_store_capture": true,
+  "cases": [
+    {
+      "id": "toggle-Off-Dark-100",
+      "case_group": "controls",
+      "control": "ToggleSwitch",
+      "theme": "Dark",
+      "scale": 1.0,
+      "flow_direction": "LeftToRight",
+      "state": "Normal",
+      "frame": { "width": 160, "height": 64 },
+      "properties": {
+        "Width": 120,
+        "Height": 32,
+        "IsOn": false,
+        "FontFamily": "Inter",
+        "OnContent": "On",
+        "OffContent": "Off",
+        "HorizontalAlignment": "Center",
+        "VerticalAlignment": "Center"
+      }
+    },
+    {
+      "id": "toggle-On-Dark-100",
+      "case_group": "controls",
+      "control": "ToggleSwitch",
+      "theme": "Dark",
+      "scale": 1.0,
+      "flow_direction": "LeftToRight",
+      "state": "Normal",
+      "frame": { "width": 160, "height": 64 },
+      "properties": {
+        "Width": 120,
+        "Height": 32,
+        "IsOn": true,
+        "FontFamily": "Inter",
+        "OnContent": "On",
+        "OffContent": "Off",
+        "HorizontalAlignment": "Center",
+        "VerticalAlignment": "Center"
+      }
+    },
+    {
+      "id": "toggle-On-Light-100",
+      "case_group": "controls",
+      "control": "ToggleSwitch",
+      "theme": "Light",
+      "scale": 1.0,
+      "flow_direction": "LeftToRight",
+      "state": "Normal",
+      "frame": { "width": 160, "height": 64 },
+      "properties": {
+        "Width": 120,
+        "Height": 32,
+        "IsOn": true,
+        "FontFamily": "Inter",
+        "OnContent": "On",
+        "OffContent": "Off",
+        "HorizontalAlignment": "Center",
+        "VerticalAlignment": "Center"
+      }
+    },
+    {
+      "id": "textbox-Normal-Dark-100",
+      "case_group": "controls",
+      "control": "TextBox",
+      "theme": "Dark",
+      "scale": 1.0,
+      "flow_direction": "LeftToRight",
+      "state": "Normal",
+      "frame": { "width": 240, "height": 64 },
+      "properties": {
+        "Width": 200,
+        "Height": 32,
+        "FontFamily": "Inter",
+        "PlaceholderText": "Type here",
+        "HorizontalAlignment": "Center",
+        "VerticalAlignment": "Center"
+      }
+    },
+    {
+      "id": "textbox-Normal-Light-100",
+      "case_group": "controls",
+      "control": "TextBox",
+      "theme": "Light",
+      "scale": 1.0,
+      "flow_direction": "LeftToRight",
+      "state": "Normal",
+      "frame": { "width": 240, "height": 64 },
+      "properties": {
+        "Width": 200,
+        "Height": 32,
+        "FontFamily": "Inter",
+        "PlaceholderText": "Type here",
+        "HorizontalAlignment": "Center",
+        "VerticalAlignment": "Center"
+      }
+    },
+    {
+      "id": "listview-Normal-Dark-100",
+      "case_group": "controls",
+      "control": "ListView",
+      "theme": "Dark",
+      "scale": 1.0,
+      "flow_direction": "LeftToRight",
+      "frame": { "width": 240, "height": 160 },
+      "items": ["Item 0", "Item 1", "Item 2"],
+      "properties": {
+        "Width": 200,
+        "Height": 120,
+        "FontFamily": "Inter",
+        "HorizontalAlignment": "Center",
+        "VerticalAlignment": "Center"
+      }
+    },
+    {
+      "id": "popup-Surface-Dark-100",
+      "case_group": "popup",
+      "control": "Border",
+      "theme": "Dark",
+      "scale": 1.0,
+      "flow_direction": "LeftToRight",
+      "frame": { "width": 200, "height": 100 },
+      "properties": {
+        "Width": 140,
+        "Height": 56,
+        "CornerRadius": 8,
+        "BorderThickness": 1,
+        "TranslationZ": 32,
+        "Shadow": "ThemeShadow",
+        "Background": { "kind": "ThemeResource", "key": "SolidBackgroundFillColorBaseBrush" },
+        "BorderBrush": { "kind": "ThemeResource", "key": "SurfaceStrokeColorFlyoutBrush" },
+        "HorizontalAlignment": "Center",
+        "VerticalAlignment": "Center"
+      }
+    },
+    {
+      "id": "popup-Surface-Light-100",
+      "case_group": "popup",
+      "control": "Border",
+      "theme": "Light",
+      "scale": 1.0,
+      "flow_direction": "LeftToRight",
+      "frame": { "width": 200, "height": 100 },
+      "properties": {
+        "Width": 140,
+        "Height": 56,
+        "CornerRadius": 8,
+        "BorderThickness": 1,
+        "TranslationZ": 32,
+        "Shadow": "ThemeShadow",
+        "Background": { "kind": "ThemeResource", "key": "SolidBackgroundFillColorBaseBrush" },
+        "BorderBrush": { "kind": "ThemeResource", "key": "SurfaceStrokeColorFlyoutBrush" },
+        "HorizontalAlignment": "Center",
+        "VerticalAlignment": "Center"
+      }
+    }
+  ]
+}

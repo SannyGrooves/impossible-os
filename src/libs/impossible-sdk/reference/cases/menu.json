@@ -1,0 +1,2180 @@
+{
+  "pending_store_capture": true,
+  "cases": [
+    {
+      "id": "menu-Normal",
+      "case_group": "menu",
+      "control": "MenuFlyout",
+      "theme": "Light",
+      "scale": 1.0,
+      "flow_direction": "LeftToRight",
+      "frame": {
+        "width": 208,
+        "height": 84
+      },
+      "state": "Normal",
+      "children": [
+        {
+          "control": "MenuFlyoutItem",
+          "properties": {
+            "Text": "Open",
+            "FontFamily": "Selawik"
+          }
+        }
+      ]
+    },
+    {
+      "id": "menu-PointerOver",
+      "case_group": "menu",
+      "control": "MenuFlyout",
+      "theme": "Dark",
+      "scale": 1.5,
+      "flow_direction": "RightToLeft",
+      "frame": {
+        "width": 208,
+        "height": 84
+      },
+      "state": "PointerOver",
+      "children": [
+        {
+          "control": "MenuFlyoutItem",
+          "properties": {
+            "Text": "Open",
+            "FontFamily": "Selawik"
+          }
+        }
+      ]
+    },
+    {
+      "id": "menu-Pressed",
+      "case_group": "menu",
+      "control": "MenuFlyout",
+      "theme": "Default",
+      "scale": 2.0,
+      "flow_direction": "LeftToRight",
+      "frame": {
+        "width": 208,
+        "height": 84
+      },
+      "state": "Pressed",
+      "children": [
+        {
+          "control": "MenuFlyoutItem",
+          "properties": {
+            "Text": "Open",
+            "FontFamily": "Selawik"
+          }
+        }
+      ]
+    },
+    {
+      "id": "menu-Disabled",
+      "case_group": "menu",
+      "control": "MenuFlyout",
+      "theme": "Light",
+      "scale": 3.0,
+      "flow_direction": "RightToLeft",
+      "frame": {
+        "width": 208,
+        "height": 84
+      },
+      "state": "Disabled",
+      "children": [
+        {
+          "control": "MenuFlyoutItem",
+          "properties": {
+            "Text": "Open",
+            "FontFamily": "Selawik",
+            "IsEnabled": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "menu-NoPlaceholder",
+      "case_group": "menu",
+      "control": "MenuFlyout",
+      "theme": "Dark",
+      "scale": 1.0,
+      "flow_direction": "LeftToRight",
+      "frame": {
+        "width": 208,
+        "height": 84
+      },
+      "state": "NoPlaceholder",
+      "children": [
+        {
+          "control": "MenuFlyoutItem",
+          "properties": {
+            "Text": "Open",
+            "FontFamily": "Selawik"
+          }
+        }
+      ]
+    },
+    {
+      "id": "menu-CheckPlaceholder",
+      "case_group": "menu",
+      "control": "MenuFlyout",
+      "theme": "Default",
+      "scale": 1.5,
+      "flow_direction": "RightToLeft",
+      "frame": {
+        "width": 208,
+        "height": 84
+      },
+      "state": "CheckPlaceholder",
+      "children": [
+        {
+          "control": "MenuFlyoutItem",
+          "properties": {
+            "Text": "Open",
+            "FontFamily": "Selawik"
+          }
+        },
+        {
+          "control": "ToggleMenuFlyoutItem",
+          "properties": {
+            "Text": "Pin",
+            "IsChecked": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "menu-IconPlaceholder",
+      "case_group": "menu",
+      "control": "MenuFlyout",
+      "theme": "Light",
+      "scale": 2.0,
+      "flow_direction": "LeftToRight",
+      "frame": {
+        "width": 208,
+        "height": 84
+      },
+      "state": "IconPlaceholder",
+      "children": [
+        {
+          "control": "MenuFlyoutItem",
+          "properties": {
+            "Text": "Open",
+            "FontFamily": "Selawik",
+            "Icon": "Calculator"
+          }
+        }
+      ]
+    },
+    {
+      "id": "menu-CheckAndIconPlaceholder",
+      "case_group": "menu",
+      "control": "MenuFlyout",
+      "theme": "Dark",
+      "scale": 3.0,
+      "flow_direction": "RightToLeft",
+      "frame": {
+        "width": 208,
+        "height": 84
+      },
+      "state": "CheckAndIconPlaceholder",
+      "children": [
+        {
+          "control": "MenuFlyoutItem",
+          "properties": {
+            "Text": "Open",
+            "FontFamily": "Selawik",
+            "Icon": "Calculator"
+          }
+        },
+        {
+          "control": "ToggleMenuFlyoutItem",
+          "properties": {
+            "Text": "Pin",
+            "IsChecked": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "menu-DefaultPadding",
+      "case_group": "menu",
+      "control": "MenuFlyout",
+      "theme": "Default",
+      "scale": 1.0,
+      "flow_direction": "LeftToRight",
+      "frame": {
+        "width": 208,
+        "height": 84
+      },
+      "state": "DefaultPadding",
+      "children": [
+        {
+          "control": "MenuFlyoutItem",
+          "properties": {
+            "Text": "Open",
+            "FontFamily": "Selawik"
+          }
+        }
+      ]
+    },
+    {
+      "id": "menu-NarrowPadding",
+      "case_group": "menu",
+      "control": "MenuFlyout",
+      "theme": "Light",
+      "scale": 1.5,
+      "flow_direction": "RightToLeft",
+      "frame": {
+        "width": 208,
+        "height": 84
+      },
+      "state": "NarrowPadding",
+      "children": [
+        {
+          "control": "MenuFlyoutItem",
+          "properties": {
+            "Text": "Open",
+            "FontFamily": "Selawik"
+          }
+        }
+      ]
+    },
+    {
+      "id": "menu-KeyboardAcceleratorTextCollapsed",
+      "case_group": "menu",
+      "control": "MenuFlyout",
+      "theme": "Dark",
+      "scale": 2.0,
+      "flow_direction": "LeftToRight",
+      "frame": {
+        "width": 208,
+        "height": 84
+      },
+      "state": "KeyboardAcceleratorTextCollapsed",
+      "children": [
+        {
+          "control": "MenuFlyoutItem",
+          "properties": {
+            "Text": "Open",
+            "FontFamily": "Selawik"
+          }
+        }
+      ]
+    },
+    {
+      "id": "menu-KeyboardAcceleratorTextVisible",
+      "case_group": "menu",
+      "control": "MenuFlyout",
+      "theme": "Default",
+      "scale": 3.0,
+      "flow_direction": "RightToLeft",
+      "frame": {
+        "width": 208,
+        "height": 84
+      },
+      "state": "KeyboardAcceleratorTextVisible",
+      "children": [
+        {
+          "control": "MenuFlyoutItem",
+          "properties": {
+            "Text": "Open",
+            "FontFamily": "Selawik",
+            "KeyboardAcceleratorTextOverride": "Ctrl+O"
+          }
+        }
+      ]
+    },
+    {
+      "id": "menu-Unchecked",
+      "case_group": "menu",
+      "control": "MenuFlyout",
+      "theme": "Light",
+      "scale": 1.0,
+      "flow_direction": "LeftToRight",
+      "frame": {
+        "width": 208,
+        "height": 84
+      },
+      "state": "Unchecked",
+      "children": [
+        {
+          "control": "ToggleMenuFlyoutItem",
+          "properties": {
+            "Text": "Open",
+            "FontFamily": "Selawik",
+            "IsChecked": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "menu-Checked",
+      "case_group": "menu",
+      "control": "MenuFlyout",
+      "theme": "Dark",
+      "scale": 1.5,
+      "flow_direction": "RightToLeft",
+      "frame": {
+        "width": 208,
+        "height": 84
+      },
+      "state": "Checked",
+      "children": [
+        {
+          "control": "ToggleMenuFlyoutItem",
+          "properties": {
+            "Text": "Open",
+            "FontFamily": "Selawik",
+            "IsChecked": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "menu-UncheckedWithIcon",
+      "case_group": "menu",
+      "control": "MenuFlyout",
+      "theme": "Default",
+      "scale": 2.0,
+      "flow_direction": "LeftToRight",
+      "frame": {
+        "width": 208,
+        "height": 84
+      },
+      "state": "UncheckedWithIcon",
+      "children": [
+        {
+          "control": "ToggleMenuFlyoutItem",
+          "properties": {
+            "Text": "Open",
+            "FontFamily": "Selawik",
+            "Icon": "Calculator",
+            "IsChecked": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "menu-CheckedWithIcon",
+      "case_group": "menu",
+      "control": "MenuFlyout",
+      "theme": "Light",
+      "scale": 3.0,
+      "flow_direction": "RightToLeft",
+      "frame": {
+        "width": 208,
+        "height": 84
+      },
+      "state": "CheckedWithIcon",
+      "children": [
+        {
+          "control": "ToggleMenuFlyoutItem",
+          "properties": {
+            "Text": "Open",
+            "FontFamily": "Selawik",
+            "Icon": "Calculator",
+            "IsChecked": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "menu-SubMenuOpened",
+      "case_group": "menu",
+      "control": "MenuFlyout",
+      "theme": "Dark",
+      "scale": 1.0,
+      "flow_direction": "LeftToRight",
+      "frame": {
+        "width": 208,
+        "height": 84
+      },
+      "state": "SubMenuOpened",
+      "children": [
+        {
+          "control": "MenuFlyoutSubItem",
+          "properties": {
+            "Text": "Open",
+            "FontFamily": "Selawik"
+          }
+        }
+      ]
+    },
+    {
+      "id": "menu-PrimaryPointerOver",
+      "case_group": "menu",
+      "control": "MenuFlyout",
+      "theme": "Default",
+      "scale": 1.5,
+      "flow_direction": "RightToLeft",
+      "frame": {
+        "width": 208,
+        "height": 84
+      },
+      "state": "PrimaryPointerOver",
+      "children": [
+        {
+          "control": "SplitMenuFlyoutItem",
+          "properties": {
+            "Text": "Open",
+            "FontFamily": "Selawik"
+          }
+        }
+      ]
+    },
+    {
+      "id": "menu-PrimaryPressed",
+      "case_group": "menu",
+      "control": "MenuFlyout",
+      "theme": "Light",
+      "scale": 2.0,
+      "flow_direction": "LeftToRight",
+      "frame": {
+        "width": 208,
+        "height": 84
+      },
+      "state": "PrimaryPressed",
+      "children": [
+        {
+          "control": "SplitMenuFlyoutItem",
+          "properties": {
+            "Text": "Open",
+            "FontFamily": "Selawik"
+          }
+        }
+      ]
+    },
+    {
+      "id": "menu-SecondaryPointerOver",
+      "case_group": "menu",
+      "control": "MenuFlyout",
+      "theme": "Dark",
+      "scale": 3.0,
+      "flow_direction": "RightToLeft",
+      "frame": {
+        "width": 208,
+        "height": 84
+      },
+      "state": "SecondaryPointerOver",
+      "children": [
+        {
+          "control": "SplitMenuFlyoutItem",
+          "properties": {
+            "Text": "Open",
+            "FontFamily": "Selawik"
+          }
+        }
+      ]
+    },
+    {
+      "id": "menu-SecondaryPressed",
+      "case_group": "menu",
+      "control": "MenuFlyout",
+      "theme": "Default",
+      "scale": 1.0,
+      "flow_direction": "LeftToRight",
+      "frame": {
+        "width": 208,
+        "height": 84
+      },
+      "state": "SecondaryPressed",
+      "children": [
+        {
+          "control": "SplitMenuFlyoutItem",
+          "properties": {
+            "Text": "Open",
+            "FontFamily": "Selawik"
+          }
+        }
+      ]
+    },
+    {
+      "id": "menu-Radio",
+      "case_group": "menu",
+      "control": "MenuFlyout",
+      "theme": "Light",
+      "scale": 1.5,
+      "flow_direction": "RightToLeft",
+      "frame": {
+        "width": 208,
+        "height": 84
+      },
+      "state": "Checked",
+      "children": [
+        {
+          "control": "RadioMenuFlyoutItem",
+          "properties": {
+            "Text": "Open",
+            "FontFamily": "Selawik",
+            "IsChecked": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "menu-SplitOpen",
+      "case_group": "menu",
+      "control": "MenuFlyout",
+      "theme": "Dark",
+      "scale": 2.0,
+      "flow_direction": "LeftToRight",
+      "frame": {
+        "width": 208,
+        "height": 84
+      },
+      "state": "SubMenuOpened",
+      "children": [
+        {
+          "control": "SplitMenuFlyoutItem",
+          "properties": {
+            "Text": "Open",
+            "FontFamily": "Selawik"
+          }
+        }
+      ]
+    },
+    {
+      "id": "menu-Separator",
+      "case_group": "menu",
+      "control": "MenuFlyout",
+      "theme": "Default",
+      "scale": 3.0,
+      "flow_direction": "RightToLeft",
+      "frame": {
+        "width": 208,
+        "height": 84
+      },
+      "state": "Normal",
+      "children": [
+        {
+          "control": "MenuFlyoutItem",
+          "properties": {
+            "Text": "Open",
+            "FontFamily": "Selawik"
+          }
+        },
+        {
+          "control": "MenuFlyoutSeparator"
+        },
+        {
+          "control": "MenuFlyoutItem",
+          "properties": {
+            "Text": "Close"
+          }
+        }
+      ]
+    },
+    {
+      "id": "menu-Toggle-Normal",
+      "case_group": "menu",
+      "control": "MenuFlyout",
+      "theme": "Light",
+      "scale": 1.0,
+      "flow_direction": "LeftToRight",
+      "frame": {
+        "width": 208,
+        "height": 84
+      },
+      "state": "Normal",
+      "children": [
+        {
+          "control": "ToggleMenuFlyoutItem",
+          "properties": {
+            "Text": "Open",
+            "FontFamily": "Selawik"
+          }
+        }
+      ]
+    },
+    {
+      "id": "menu-Toggle-PointerOver",
+      "case_group": "menu",
+      "control": "MenuFlyout",
+      "theme": "Dark",
+      "scale": 1.5,
+      "flow_direction": "RightToLeft",
+      "frame": {
+        "width": 208,
+        "height": 84
+      },
+      "state": "PointerOver",
+      "children": [
+        {
+          "control": "ToggleMenuFlyoutItem",
+          "properties": {
+            "Text": "Open",
+            "FontFamily": "Selawik"
+          }
+        }
+      ]
+    },
+    {
+      "id": "menu-Toggle-Pressed",
+      "case_group": "menu",
+      "control": "MenuFlyout",
+      "theme": "Default",
+      "scale": 2.0,
+      "flow_direction": "LeftToRight",
+      "frame": {
+        "width": 208,
+        "height": 84
+      },
+      "state": "Pressed",
+      "children": [
+        {
+          "control": "ToggleMenuFlyoutItem",
+          "properties": {
+            "Text": "Open",
+            "FontFamily": "Selawik"
+          }
+        }
+      ]
+    },
+    {
+      "id": "menu-Toggle-Disabled",
+      "case_group": "menu",
+      "control": "MenuFlyout",
+      "theme": "Light",
+      "scale": 3.0,
+      "flow_direction": "RightToLeft",
+      "frame": {
+        "width": 208,
+        "height": 84
+      },
+      "state": "Disabled",
+      "children": [
+        {
+          "control": "ToggleMenuFlyoutItem",
+          "properties": {
+            "Text": "Open",
+            "FontFamily": "Selawik",
+            "IsEnabled": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "menu-Toggle-DefaultPadding",
+      "case_group": "menu",
+      "control": "MenuFlyout",
+      "theme": "Default",
+      "scale": 1.0,
+      "flow_direction": "LeftToRight",
+      "frame": {
+        "width": 208,
+        "height": 84
+      },
+      "state": "DefaultPadding",
+      "children": [
+        {
+          "control": "ToggleMenuFlyoutItem",
+          "properties": {
+            "Text": "Open",
+            "FontFamily": "Selawik"
+          }
+        }
+      ]
+    },
+    {
+      "id": "menu-Toggle-NarrowPadding",
+      "case_group": "menu",
+      "control": "MenuFlyout",
+      "theme": "Light",
+      "scale": 1.5,
+      "flow_direction": "RightToLeft",
+      "frame": {
+        "width": 208,
+        "height": 84
+      },
+      "state": "NarrowPadding",
+      "children": [
+        {
+          "control": "ToggleMenuFlyoutItem",
+          "properties": {
+            "Text": "Open",
+            "FontFamily": "Selawik"
+          }
+        }
+      ]
+    },
+    {
+      "id": "menu-Toggle-KeyboardAcceleratorTextCollapsed",
+      "case_group": "menu",
+      "control": "MenuFlyout",
+      "theme": "Dark",
+      "scale": 2.0,
+      "flow_direction": "LeftToRight",
+      "frame": {
+        "width": 208,
+        "height": 84
+      },
+      "state": "KeyboardAcceleratorTextCollapsed",
+      "children": [
+        {
+          "control": "ToggleMenuFlyoutItem",
+          "properties": {
+            "Text": "Open",
+            "FontFamily": "Selawik"
+          }
+        }
+      ]
+    },
+    {
+      "id": "menu-Toggle-KeyboardAcceleratorTextVisible",
+      "case_group": "menu",
+      "control": "MenuFlyout",
+      "theme": "Default",
+      "scale": 3.0,
+      "flow_direction": "RightToLeft",
+      "frame": {
+        "width": 208,
+        "height": 84
+      },
+      "state": "KeyboardAcceleratorTextVisible",
+      "children": [
+        {
+          "control": "ToggleMenuFlyoutItem",
+          "properties": {
+            "Text": "Open",
+            "FontFamily": "Selawik",
+            "KeyboardAcceleratorTextOverride": "Ctrl+O"
+          }
+        }
+      ]
+    },
+    {
+      "id": "menu-Radio-Normal",
+      "case_group": "menu",
+      "control": "MenuFlyout",
+      "theme": "Light",
+      "scale": 1.0,
+      "flow_direction": "LeftToRight",
+      "frame": {
+        "width": 208,
+        "height": 84
+      },
+      "state": "Normal",
+      "children": [
+        {
+          "control": "RadioMenuFlyoutItem",
+          "properties": {
+            "Text": "Open",
+            "FontFamily": "Selawik"
+          }
+        }
+      ]
+    },
+    {
+      "id": "menu-Radio-PointerOver",
+      "case_group": "menu",
+      "control": "MenuFlyout",
+      "theme": "Dark",
+      "scale": 1.5,
+      "flow_direction": "RightToLeft",
+      "frame": {
+        "width": 208,
+        "height": 84
+      },
+      "state": "PointerOver",
+      "children": [
+        {
+          "control": "RadioMenuFlyoutItem",
+          "properties": {
+            "Text": "Open",
+            "FontFamily": "Selawik"
+          }
+        }
+      ]
+    },
+    {
+      "id": "menu-Radio-Pressed",
+      "case_group": "menu",
+      "control": "MenuFlyout",
+      "theme": "Default",
+      "scale": 2.0,
+      "flow_direction": "LeftToRight",
+      "frame": {
+        "width": 208,
+        "height": 84
+      },
+      "state": "Pressed",
+      "children": [
+        {
+          "control": "RadioMenuFlyoutItem",
+          "properties": {
+            "Text": "Open",
+            "FontFamily": "Selawik"
+          }
+        }
+      ]
+    },
+    {
+      "id": "menu-Radio-Disabled",
+      "case_group": "menu",
+      "control": "MenuFlyout",
+      "theme": "Light",
+      "scale": 3.0,
+      "flow_direction": "RightToLeft",
+      "frame": {
+        "width": 208,
+        "height": 84
+      },
+      "state": "Disabled",
+      "children": [
+        {
+          "control": "RadioMenuFlyoutItem",
+          "properties": {
+            "Text": "Open",
+            "FontFamily": "Selawik",
+            "IsEnabled": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "menu-Radio-DefaultPadding",
+      "case_group": "menu",
+      "control": "MenuFlyout",
+      "theme": "Default",
+      "scale": 1.0,
+      "flow_direction": "LeftToRight",
+      "frame": {
+        "width": 208,
+        "height": 84
+      },
+      "state": "DefaultPadding",
+      "children": [
+        {
+          "control": "RadioMenuFlyoutItem",
+          "properties": {
+            "Text": "Open",
+            "FontFamily": "Selawik"
+          }
+        }
+      ]
+    },
+    {
+      "id": "menu-Radio-NarrowPadding",
+      "case_group": "menu",
+      "control": "MenuFlyout",
+      "theme": "Light",
+      "scale": 1.5,
+      "flow_direction": "RightToLeft",
+      "frame": {
+        "width": 208,
+        "height": 84
+      },
+      "state": "NarrowPadding",
+      "children": [
+        {
+          "control": "RadioMenuFlyoutItem",
+          "properties": {
+            "Text": "Open",
+            "FontFamily": "Selawik"
+          }
+        }
+      ]
+    },
+    {
+      "id": "menu-Radio-KeyboardAcceleratorTextCollapsed",
+      "case_group": "menu",
+      "control": "MenuFlyout",
+      "theme": "Dark",
+      "scale": 2.0,
+      "flow_direction": "LeftToRight",
+      "frame": {
+        "width": 208,
+        "height": 84
+      },
+      "state": "KeyboardAcceleratorTextCollapsed",
+      "children": [
+        {
+          "control": "RadioMenuFlyoutItem",
+          "properties": {
+            "Text": "Open",
+            "FontFamily": "Selawik"
+          }
+        }
+      ]
+    },
+    {
+      "id": "menu-Radio-KeyboardAcceleratorTextVisible",
+      "case_group": "menu",
+      "control": "MenuFlyout",
+      "theme": "Default",
+      "scale": 3.0,
+      "flow_direction": "RightToLeft",
+      "frame": {
+        "width": 208,
+        "height": 84
+      },
+      "state": "KeyboardAcceleratorTextVisible",
+      "children": [
+        {
+          "control": "RadioMenuFlyoutItem",
+          "properties": {
+            "Text": "Open",
+            "FontFamily": "Selawik",
+            "KeyboardAcceleratorTextOverride": "Ctrl+O"
+          }
+        }
+      ]
+    },
+    {
+      "id": "menu-Radio-Unchecked",
+      "case_group": "menu",
+      "control": "MenuFlyout",
+      "theme": "Light",
+      "scale": 1.0,
+      "flow_direction": "LeftToRight",
+      "frame": {
+        "width": 208,
+        "height": 84
+      },
+      "state": "Unchecked",
+      "children": [
+        {
+          "control": "RadioMenuFlyoutItem",
+          "properties": {
+            "Text": "Open",
+            "FontFamily": "Selawik",
+            "IsChecked": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "menu-Radio-UncheckedWithIcon",
+      "case_group": "menu",
+      "control": "MenuFlyout",
+      "theme": "Default",
+      "scale": 2.0,
+      "flow_direction": "LeftToRight",
+      "frame": {
+        "width": 208,
+        "height": 84
+      },
+      "state": "UncheckedWithIcon",
+      "children": [
+        {
+          "control": "RadioMenuFlyoutItem",
+          "properties": {
+            "Text": "Open",
+            "FontFamily": "Selawik",
+            "Icon": "Calculator",
+            "IsChecked": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "menu-Radio-CheckedWithIcon",
+      "case_group": "menu",
+      "control": "MenuFlyout",
+      "theme": "Light",
+      "scale": 3.0,
+      "flow_direction": "RightToLeft",
+      "frame": {
+        "width": 208,
+        "height": 84
+      },
+      "state": "CheckedWithIcon",
+      "children": [
+        {
+          "control": "RadioMenuFlyoutItem",
+          "properties": {
+            "Text": "Open",
+            "FontFamily": "Selawik",
+            "Icon": "Calculator",
+            "IsChecked": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "menu-Sub-Normal",
+      "case_group": "menu",
+      "control": "MenuFlyout",
+      "theme": "Light",
+      "scale": 1.0,
+      "flow_direction": "LeftToRight",
+      "frame": {
+        "width": 208,
+        "height": 84
+      },
+      "state": "Normal",
+      "children": [
+        {
+          "control": "MenuFlyoutSubItem",
+          "properties": {
+            "Text": "Open",
+            "FontFamily": "Selawik"
+          }
+        }
+      ]
+    },
+    {
+      "id": "menu-Sub-PointerOver",
+      "case_group": "menu",
+      "control": "MenuFlyout",
+      "theme": "Dark",
+      "scale": 1.5,
+      "flow_direction": "RightToLeft",
+      "frame": {
+        "width": 208,
+        "height": 84
+      },
+      "state": "PointerOver",
+      "children": [
+        {
+          "control": "MenuFlyoutSubItem",
+          "properties": {
+            "Text": "Open",
+            "FontFamily": "Selawik"
+          }
+        }
+      ]
+    },
+    {
+      "id": "menu-Sub-Pressed",
+      "case_group": "menu",
+      "control": "MenuFlyout",
+      "theme": "Default",
+      "scale": 2.0,
+      "flow_direction": "LeftToRight",
+      "frame": {
+        "width": 208,
+        "height": 84
+      },
+      "state": "Pressed",
+      "children": [
+        {
+          "control": "MenuFlyoutSubItem",
+          "properties": {
+            "Text": "Open",
+            "FontFamily": "Selawik"
+          }
+        }
+      ]
+    },
+    {
+      "id": "menu-Sub-Disabled",
+      "case_group": "menu",
+      "control": "MenuFlyout",
+      "theme": "Light",
+      "scale": 3.0,
+      "flow_direction": "RightToLeft",
+      "frame": {
+        "width": 208,
+        "height": 84
+      },
+      "state": "Disabled",
+      "children": [
+        {
+          "control": "MenuFlyoutSubItem",
+          "properties": {
+            "Text": "Open",
+            "FontFamily": "Selawik",
+            "IsEnabled": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "menu-Sub-NoPlaceholder",
+      "case_group": "menu",
+      "control": "MenuFlyout",
+      "theme": "Dark",
+      "scale": 1.0,
+      "flow_direction": "LeftToRight",
+      "frame": {
+        "width": 208,
+        "height": 84
+      },
+      "state": "NoPlaceholder",
+      "children": [
+        {
+          "control": "MenuFlyoutSubItem",
+          "properties": {
+            "Text": "Open",
+            "FontFamily": "Selawik"
+          }
+        }
+      ]
+    },
+    {
+      "id": "menu-Sub-CheckPlaceholder",
+      "case_group": "menu",
+      "control": "MenuFlyout",
+      "theme": "Default",
+      "scale": 1.5,
+      "flow_direction": "RightToLeft",
+      "frame": {
+        "width": 208,
+        "height": 84
+      },
+      "state": "CheckPlaceholder",
+      "children": [
+        {
+          "control": "MenuFlyoutSubItem",
+          "properties": {
+            "Text": "Open",
+            "FontFamily": "Selawik"
+          }
+        },
+        {
+          "control": "ToggleMenuFlyoutItem",
+          "properties": {
+            "Text": "Pin",
+            "IsChecked": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "menu-Sub-IconPlaceholder",
+      "case_group": "menu",
+      "control": "MenuFlyout",
+      "theme": "Light",
+      "scale": 2.0,
+      "flow_direction": "LeftToRight",
+      "frame": {
+        "width": 208,
+        "height": 84
+      },
+      "state": "IconPlaceholder",
+      "children": [
+        {
+          "control": "MenuFlyoutSubItem",
+          "properties": {
+            "Text": "Open",
+            "FontFamily": "Selawik",
+            "Icon": "Calculator"
+          }
+        }
+      ]
+    },
+    {
+      "id": "menu-Sub-CheckAndIconPlaceholder",
+      "case_group": "menu",
+      "control": "MenuFlyout",
+      "theme": "Dark",
+      "scale": 3.0,
+      "flow_direction": "RightToLeft",
+      "frame": {
+        "width": 208,
+        "height": 84
+      },
+      "state": "CheckAndIconPlaceholder",
+      "children": [
+        {
+          "control": "MenuFlyoutSubItem",
+          "properties": {
+            "Text": "Open",
+            "FontFamily": "Selawik",
+            "Icon": "Calculator"
+          }
+        },
+        {
+          "control": "ToggleMenuFlyoutItem",
+          "properties": {
+            "Text": "Pin",
+            "IsChecked": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "menu-Sub-DefaultPadding",
+      "case_group": "menu",
+      "control": "MenuFlyout",
+      "theme": "Default",
+      "scale": 1.0,
+      "flow_direction": "LeftToRight",
+      "frame": {
+        "width": 208,
+        "height": 84
+      },
+      "state": "DefaultPadding",
+      "children": [
+        {
+          "control": "MenuFlyoutSubItem",
+          "properties": {
+            "Text": "Open",
+            "FontFamily": "Selawik"
+          }
+        }
+      ]
+    },
+    {
+      "id": "menu-Sub-NarrowPadding",
+      "case_group": "menu",
+      "control": "MenuFlyout",
+      "theme": "Light",
+      "scale": 1.5,
+      "flow_direction": "RightToLeft",
+      "frame": {
+        "width": 208,
+        "height": 84
+      },
+      "state": "NarrowPadding",
+      "children": [
+        {
+          "control": "MenuFlyoutSubItem",
+          "properties": {
+            "Text": "Open",
+            "FontFamily": "Selawik"
+          }
+        }
+      ]
+    },
+    {
+      "id": "menu-Split-Normal",
+      "case_group": "menu",
+      "control": "MenuFlyout",
+      "theme": "Light",
+      "scale": 1.0,
+      "flow_direction": "LeftToRight",
+      "frame": {
+        "width": 208,
+        "height": 84
+      },
+      "state": "Normal",
+      "children": [
+        {
+          "control": "SplitMenuFlyoutItem",
+          "properties": {
+            "Text": "Open",
+            "FontFamily": "Selawik"
+          }
+        }
+      ]
+    },
+    {
+      "id": "menu-Split-Disabled",
+      "case_group": "menu",
+      "control": "MenuFlyout",
+      "theme": "Light",
+      "scale": 3.0,
+      "flow_direction": "RightToLeft",
+      "frame": {
+        "width": 208,
+        "height": 84
+      },
+      "state": "Disabled",
+      "children": [
+        {
+          "control": "SplitMenuFlyoutItem",
+          "properties": {
+            "Text": "Open",
+            "FontFamily": "Selawik",
+            "IsEnabled": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "menu-Split-NoPlaceholder",
+      "case_group": "menu",
+      "control": "MenuFlyout",
+      "theme": "Dark",
+      "scale": 1.0,
+      "flow_direction": "LeftToRight",
+      "frame": {
+        "width": 208,
+        "height": 84
+      },
+      "state": "NoPlaceholder",
+      "children": [
+        {
+          "control": "SplitMenuFlyoutItem",
+          "properties": {
+            "Text": "Open",
+            "FontFamily": "Selawik"
+          }
+        }
+      ]
+    },
+    {
+      "id": "menu-Split-CheckPlaceholder",
+      "case_group": "menu",
+      "control": "MenuFlyout",
+      "theme": "Default",
+      "scale": 1.5,
+      "flow_direction": "RightToLeft",
+      "frame": {
+        "width": 208,
+        "height": 84
+      },
+      "state": "CheckPlaceholder",
+      "children": [
+        {
+          "control": "SplitMenuFlyoutItem",
+          "properties": {
+            "Text": "Open",
+            "FontFamily": "Selawik"
+          }
+        },
+        {
+          "control": "ToggleMenuFlyoutItem",
+          "properties": {
+            "Text": "Pin",
+            "IsChecked": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "menu-Split-IconPlaceholder",
+      "case_group": "menu",
+      "control": "MenuFlyout",
+      "theme": "Light",
+      "scale": 2.0,
+      "flow_direction": "LeftToRight",
+      "frame": {
+        "width": 208,
+        "height": 84
+      },
+      "state": "IconPlaceholder",
+      "children": [
+        {
+          "control": "SplitMenuFlyoutItem",
+          "properties": {
+            "Text": "Open",
+            "FontFamily": "Selawik",
+            "Icon": "Calculator"
+          }
+        }
+      ]
+    },
+    {
+      "id": "menu-Split-CheckAndIconPlaceholder",
+      "case_group": "menu",
+      "control": "MenuFlyout",
+      "theme": "Dark",
+      "scale": 3.0,
+      "flow_direction": "RightToLeft",
+      "frame": {
+        "width": 208,
+        "height": 84
+      },
+      "state": "CheckAndIconPlaceholder",
+      "children": [
+        {
+          "control": "SplitMenuFlyoutItem",
+          "properties": {
+            "Text": "Open",
+            "FontFamily": "Selawik",
+            "Icon": "Calculator"
+          }
+        },
+        {
+          "control": "ToggleMenuFlyoutItem",
+          "properties": {
+            "Text": "Pin",
+            "IsChecked": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "menu-Split-DefaultPadding",
+      "case_group": "menu",
+      "control": "MenuFlyout",
+      "theme": "Default",
+      "scale": 1.0,
+      "flow_direction": "LeftToRight",
+      "frame": {
+        "width": 208,
+        "height": 84
+      },
+      "state": "DefaultPadding",
+      "children": [
+        {
+          "control": "SplitMenuFlyoutItem",
+          "properties": {
+            "Text": "Open",
+            "FontFamily": "Selawik"
+          }
+        }
+      ]
+    },
+    {
+      "id": "menu-Split-NarrowPadding",
+      "case_group": "menu",
+      "control": "MenuFlyout",
+      "theme": "Light",
+      "scale": 1.5,
+      "flow_direction": "RightToLeft",
+      "frame": {
+        "width": 208,
+        "height": 84
+      },
+      "state": "NarrowPadding",
+      "children": [
+        {
+          "control": "SplitMenuFlyoutItem",
+          "properties": {
+            "Text": "Open",
+            "FontFamily": "Selawik"
+          }
+        }
+      ]
+    },
+    {
+      "id": "menu-keys-enter",
+      "case_group": "menu",
+      "control": "MenuFlyout",
+      "theme": "Light",
+      "scale": 1.0,
+      "flow_direction": "LeftToRight",
+      "frame": {
+        "width": 220,
+        "height": 180
+      },
+      "children": [
+        {
+          "control": "MenuFlyoutItem",
+          "properties": {
+            "Text": "First"
+          }
+        },
+        {
+          "control": "MenuFlyoutItem",
+          "properties": {
+            "Text": "Unavailable",
+            "IsEnabled": false
+          }
+        },
+        {
+          "control": "MenuFlyoutItem",
+          "properties": {
+            "Text": "Next"
+          }
+        },
+        {
+          "control": "MenuFlyoutSubItem",
+          "properties": {
+            "Text": "More"
+          }
+        }
+      ],
+      "script": [
+        {
+          "action": "key_press",
+          "key": "Down",
+          "use_focused": true
+        },
+        {
+          "action": "key_press",
+          "key": "Tab",
+          "use_focused": true
+        },
+        {
+          "action": "key_press",
+          "key": "Enter",
+          "use_focused": true
+        }
+      ]
+    },
+    {
+      "id": "menu-keys-space",
+      "case_group": "menu",
+      "control": "MenuFlyout",
+      "theme": "Light",
+      "scale": 1.0,
+      "flow_direction": "LeftToRight",
+      "frame": {
+        "width": 220,
+        "height": 180
+      },
+      "children": [
+        {
+          "control": "MenuFlyoutItem",
+          "properties": {
+            "Text": "First"
+          }
+        },
+        {
+          "control": "MenuFlyoutItem",
+          "properties": {
+            "Text": "Unavailable",
+            "IsEnabled": false
+          }
+        },
+        {
+          "control": "MenuFlyoutItem",
+          "properties": {
+            "Text": "Next"
+          }
+        },
+        {
+          "control": "MenuFlyoutSubItem",
+          "properties": {
+            "Text": "More"
+          }
+        }
+      ],
+      "script": [
+        {
+          "action": "key_press",
+          "key": "Down",
+          "use_focused": true
+        },
+        {
+          "action": "key_press",
+          "key": "Up",
+          "use_focused": true
+        },
+        {
+          "action": "key_press",
+          "key": "Space",
+          "use_focused": true
+        }
+      ]
+    },
+    {
+      "id": "menu-keys-escape",
+      "case_group": "menu",
+      "control": "MenuFlyout",
+      "theme": "Light",
+      "scale": 1.0,
+      "flow_direction": "LeftToRight",
+      "frame": {
+        "width": 220,
+        "height": 180
+      },
+      "children": [
+        {
+          "control": "MenuFlyoutItem",
+          "properties": {
+            "Text": "First"
+          }
+        },
+        {
+          "control": "MenuFlyoutItem",
+          "properties": {
+            "Text": "Unavailable",
+            "IsEnabled": false
+          }
+        },
+        {
+          "control": "MenuFlyoutItem",
+          "properties": {
+            "Text": "Next"
+          }
+        },
+        {
+          "control": "MenuFlyoutSubItem",
+          "properties": {
+            "Text": "More"
+          }
+        }
+      ],
+      "script": [
+        {
+          "action": "key_press",
+          "key": "Down",
+          "use_focused": true
+        },
+        {
+          "action": "key_press",
+          "key": "Up",
+          "use_focused": true
+        },
+        {
+          "action": "key_press",
+          "key": "Escape",
+          "use_focused": true
+        }
+      ]
+    },
+    {
+      "id": "menu-keys-submenu",
+      "case_group": "menu",
+      "control": "MenuFlyout",
+      "theme": "Light",
+      "scale": 1.0,
+      "flow_direction": "LeftToRight",
+      "frame": {
+        "width": 220,
+        "height": 180
+      },
+      "children": [
+        {
+          "control": "MenuFlyoutItem",
+          "properties": {
+            "Text": "First"
+          }
+        },
+        {
+          "control": "MenuFlyoutItem",
+          "properties": {
+            "Text": "Unavailable",
+            "IsEnabled": false
+          }
+        },
+        {
+          "control": "MenuFlyoutItem",
+          "properties": {
+            "Text": "Next"
+          }
+        },
+        {
+          "control": "MenuFlyoutSubItem",
+          "properties": {
+            "Text": "More"
+          }
+        }
+      ],
+      "script": [
+        {
+          "action": "key_press",
+          "key": "Down",
+          "use_focused": true
+        },
+        {
+          "action": "key_press",
+          "key": "Down",
+          "use_focused": true
+        },
+        {
+          "action": "key_press",
+          "key": "Right",
+          "use_focused": true
+        },
+        {
+          "action": "key_press",
+          "key": "Left",
+          "use_focused": true
+        },
+        {
+          "action": "key_press",
+          "key": "Escape",
+          "use_focused": true
+        }
+      ]
+    },
+    {
+      "id": "menu-keys-rtl",
+      "case_group": "menu",
+      "control": "MenuFlyout",
+      "theme": "Light",
+      "scale": 1.0,
+      "flow_direction": "RightToLeft",
+      "frame": {
+        "width": 220,
+        "height": 180
+      },
+      "children": [
+        {
+          "control": "MenuFlyoutItem",
+          "properties": {
+            "Text": "First"
+          }
+        },
+        {
+          "control": "MenuFlyoutItem",
+          "properties": {
+            "Text": "Unavailable",
+            "IsEnabled": false
+          }
+        },
+        {
+          "control": "MenuFlyoutItem",
+          "properties": {
+            "Text": "Next"
+          }
+        },
+        {
+          "control": "MenuFlyoutSubItem",
+          "properties": {
+            "Text": "More"
+          }
+        }
+      ],
+      "script": [
+        {
+          "action": "key_press",
+          "key": "Down",
+          "use_focused": true
+        },
+        {
+          "action": "key_press",
+          "key": "Down",
+          "use_focused": true
+        },
+        {
+          "action": "key_press",
+          "key": "Left",
+          "use_focused": true
+        },
+        {
+          "action": "key_press",
+          "key": "Right",
+          "use_focused": true
+        },
+        {
+          "action": "key_press",
+          "key": "Left",
+          "use_focused": true
+        },
+        {
+          "action": "key_press",
+          "key": "Escape",
+          "use_focused": true
+        }
+      ]
+    },
+    {
+      "id": "menu-keys-bounds",
+      "case_group": "menu",
+      "control": "MenuFlyout",
+      "theme": "Light",
+      "scale": 1.0,
+      "flow_direction": "LeftToRight",
+      "frame": {
+        "width": 220,
+        "height": 180
+      },
+      "children": [
+        {
+          "control": "MenuFlyoutItem",
+          "properties": {
+            "Text": "First"
+          }
+        },
+        {
+          "control": "MenuFlyoutItem",
+          "properties": {
+            "Text": "Unavailable",
+            "IsEnabled": false
+          }
+        },
+        {
+          "control": "MenuFlyoutItem",
+          "properties": {
+            "Text": "Next"
+          }
+        },
+        {
+          "control": "MenuFlyoutSubItem",
+          "properties": {
+            "Text": "More"
+          }
+        }
+      ],
+      "script": [
+        {
+          "action": "key_press",
+          "key": "End",
+          "use_focused": true
+        },
+        {
+          "action": "key_press",
+          "key": "Home",
+          "use_focused": true
+        },
+        {
+          "action": "key_press",
+          "key": "Escape",
+          "use_focused": true
+        }
+      ]
+    },
+    {
+      "id": "menu-keys-hover",
+      "case_group": "menu",
+      "control": "MenuFlyout",
+      "theme": "Light",
+      "scale": 1.0,
+      "flow_direction": "LeftToRight",
+      "frame": {
+        "width": 220,
+        "height": 180
+      },
+      "children": [
+        {
+          "control": "MenuFlyoutItem",
+          "properties": {
+            "Text": "First"
+          }
+        },
+        {
+          "control": "MenuFlyoutItem",
+          "properties": {
+            "Text": "Unavailable",
+            "IsEnabled": false
+          }
+        },
+        {
+          "control": "MenuFlyoutItem",
+          "properties": {
+            "Text": "Next"
+          }
+        },
+        {
+          "control": "MenuFlyoutSubItem",
+          "properties": {
+            "Text": "More"
+          }
+        }
+      ],
+      "script": [
+        {
+          "action": "submenu_hover"
+        },
+        {
+          "action": "key_press",
+          "key": "Left",
+          "use_focused": true
+        },
+        {
+          "action": "key_press",
+          "key": "Escape",
+          "use_focused": true
+        }
+      ]
+    },
+    {
+      "id": "menu-keys-hover-rtl",
+      "case_group": "menu",
+      "control": "MenuFlyout",
+      "theme": "Light",
+      "scale": 1.0,
+      "flow_direction": "RightToLeft",
+      "frame": {
+        "width": 220,
+        "height": 180
+      },
+      "children": [
+        {
+          "control": "MenuFlyoutItem",
+          "properties": {
+            "Text": "First"
+          }
+        },
+        {
+          "control": "MenuFlyoutItem",
+          "properties": {
+            "Text": "Unavailable",
+            "IsEnabled": false
+          }
+        },
+        {
+          "control": "MenuFlyoutItem",
+          "properties": {
+            "Text": "Next"
+          }
+        },
+        {
+          "control": "MenuFlyoutSubItem",
+          "properties": {
+            "Text": "More"
+          }
+        }
+      ],
+      "script": [
+        {
+          "action": "submenu_hover"
+        },
+        {
+          "action": "key_press",
+          "key": "Right",
+          "use_focused": true
+        },
+        {
+          "action": "key_press",
+          "key": "Left",
+          "use_focused": true
+        },
+        {
+          "action": "key_press",
+          "key": "Escape",
+          "use_focused": true
+        }
+      ]
+    },
+    {
+      "id": "menu-keys-child",
+      "case_group": "menu",
+      "control": "MenuFlyout",
+      "theme": "Light",
+      "scale": 1.0,
+      "flow_direction": "LeftToRight",
+      "frame": {
+        "width": 220,
+        "height": 180
+      },
+      "children": [
+        {
+          "control": "MenuFlyoutItem",
+          "properties": {
+            "Text": "First"
+          }
+        },
+        {
+          "control": "MenuFlyoutItem",
+          "properties": {
+            "Text": "Unavailable",
+            "IsEnabled": false
+          }
+        },
+        {
+          "control": "MenuFlyoutItem",
+          "properties": {
+            "Text": "Next"
+          }
+        },
+        {
+          "control": "MenuFlyoutSubItem",
+          "properties": {
+            "Text": "More"
+          }
+        }
+      ],
+      "script": [
+        {
+          "action": "key_press",
+          "key": "Down",
+          "use_focused": true
+        },
+        {
+          "action": "key_press",
+          "key": "Down",
+          "use_focused": true
+        },
+        {
+          "action": "key_press",
+          "key": "Right",
+          "use_focused": true
+        },
+        {
+          "action": "key_press",
+          "key": "Enter",
+          "use_focused": true
+        }
+      ]
+    },
+    {
+      "id": "menu-keys-child-second",
+      "case_group": "menu",
+      "control": "MenuFlyout",
+      "theme": "Light",
+      "scale": 1.0,
+      "flow_direction": "LeftToRight",
+      "frame": {
+        "width": 220,
+        "height": 180
+      },
+      "children": [
+        {
+          "control": "MenuFlyoutItem",
+          "properties": {
+            "Text": "First"
+          }
+        },
+        {
+          "control": "MenuFlyoutItem",
+          "properties": {
+            "Text": "Unavailable",
+            "IsEnabled": false
+          }
+        },
+        {
+          "control": "MenuFlyoutItem",
+          "properties": {
+            "Text": "Next"
+          }
+        },
+        {
+          "control": "MenuFlyoutSubItem",
+          "properties": {
+            "Text": "More"
+          }
+        }
+      ],
+      "script": [
+        {
+          "action": "key_press",
+          "key": "Down",
+          "use_focused": true
+        },
+        {
+          "action": "key_press",
+          "key": "Down",
+          "use_focused": true
+        },
+        {
+          "action": "key_press",
+          "key": "Right",
+          "use_focused": true
+        },
+        {
+          "action": "key_press",
+          "key": "Down",
+          "use_focused": true
+        },
+        {
+          "action": "key_press",
+          "key": "Enter",
+          "use_focused": true
+        }
+      ]
+    },
+    {
+      "id": "menu-keys-click",
+      "case_group": "menu",
+      "control": "MenuFlyout",
+      "theme": "Light",
+      "scale": 1.0,
+      "flow_direction": "LeftToRight",
+      "frame": {
+        "width": 220,
+        "height": 180
+      },
+      "children": [
+        {
+          "control": "MenuFlyoutItem",
+          "properties": {
+            "Text": "First"
+          }
+        },
+        {
+          "control": "MenuFlyoutItem",
+          "properties": {
+            "Text": "Unavailable",
+            "IsEnabled": false
+          }
+        },
+        {
+          "control": "MenuFlyoutItem",
+          "properties": {
+            "Text": "Next"
+          }
+        },
+        {
+          "control": "MenuFlyoutSubItem",
+          "properties": {
+            "Text": "More"
+          }
+        }
+      ],
+      "script": [
+        {
+          "action": "submenu_click"
+        },
+        {
+          "action": "key_press",
+          "key": "Left",
+          "use_focused": true
+        },
+        {
+          "action": "key_press",
+          "key": "Escape",
+          "use_focused": true
+        }
+      ]
+    },
+    {
+      "id": "menu-keys-letters",
+      "case_group": "menu",
+      "control": "MenuFlyout",
+      "theme": "Light",
+      "scale": 1.0,
+      "flow_direction": "LeftToRight",
+      "frame": {
+        "width": 220,
+        "height": 180
+      },
+      "children": [
+        {
+          "control": "MenuFlyoutItem",
+          "properties": {
+            "Text": "New"
+          }
+        },
+        {
+          "control": "MenuFlyoutItem",
+          "properties": {
+            "Text": "Unavailable",
+            "IsEnabled": false
+          }
+        },
+        {
+          "control": "MenuFlyoutItem",
+          "properties": {
+            "Text": "Next"
+          }
+        },
+        {
+          "control": "MenuFlyoutSubItem",
+          "properties": {
+            "Text": "More"
+          }
+        }
+      ],
+      "script": [
+        {
+          "action": "key_press",
+          "key": "N",
+          "use_focused": true
+        },
+        {
+          "action": "key_press",
+          "key": "N",
+          "use_focused": true
+        },
+        {
+          "action": "key_press",
+          "key": "Escape",
+          "use_focused": true
+        }
+      ]
+    },
+    {
+      "id": "menu-keys-access",
+      "case_group": "menu",
+      "control": "MenuFlyout",
+      "theme": "Light",
+      "scale": 1.0,
+      "flow_direction": "LeftToRight",
+      "frame": {
+        "width": 220,
+        "height": 180
+      },
+      "children": [
+        {
+          "control": "MenuFlyoutItem",
+          "properties": {
+            "Text": "First"
+          }
+        },
+        {
+          "control": "MenuFlyoutItem",
+          "properties": {
+            "Text": "Unavailable",
+            "IsEnabled": false
+          }
+        },
+        {
+          "control": "MenuFlyoutItem",
+          "properties": {
+            "Text": "Next",
+            "AccessKey": "N"
+          }
+        },
+        {
+          "control": "MenuFlyoutSubItem",
+          "properties": {
+            "Text": "More"
+          }
+        }
+      ],
+      "script": [
+        {
+          "action": "menu_access_n"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,700 @@
+{
+  "pending_store_capture": true,
+  "cases": [
+    {
+      "id": "dialog-DialogHidden",
+      "case_group": "content_dialog",
+      "control": "ContentDialog",
+      "theme": "Light",
+      "scale": 1.0,
+      "flow_direction": "LeftToRight",
+      "frame": {
+        "width": 420,
+        "height": 360
+      },
+      "state": "DialogHidden",
+      "properties": {
+        "Title": "Choose a view",
+        "Content": "You can change the view later.",
+        "FontFamily": "Selawik",
+        "FullSizeDesired": false,
+        "PrimaryButtonText": "Grid",
+        "SecondaryButtonText": "List",
+        "CloseButtonText": "Cancel",
+        "DefaultButton": "None"
+      }
+    },
+    {
+      "id": "dialog-DialogShowing",
+      "case_group": "content_dialog",
+      "control": "ContentDialog",
+      "theme": "Dark",
+      "scale": 1.5,
+      "flow_direction": "RightToLeft",
+      "frame": {
+        "width": 420,
+        "height": 360
+      },
+      "state": "DialogShowing",
+      "properties": {
+        "Title": "Choose a view",
+        "Content": "You can change the view later.",
+        "FontFamily": "Selawik",
+        "FullSizeDesired": false,
+        "PrimaryButtonText": "Grid",
+        "SecondaryButtonText": "List",
+        "CloseButtonText": "Cancel",
+        "DefaultButton": "None"
+      }
+    },
+    {
+      "id": "dialog-DialogShowingWithoutSmokeLayer",
+      "case_group": "content_dialog",
+      "control": "ContentDialog",
+      "theme": "Default",
+      "scale": 2.0,
+      "flow_direction": "LeftToRight",
+      "frame": {
+        "width": 420,
+        "height": 360
+      },
+      "state": "DialogShowingWithoutSmokeLayer",
+      "properties": {
+        "Title": "Choose a view",
+        "Content": "You can change the view later.",
+        "FontFamily": "Selawik",
+        "FullSizeDesired": false,
+        "PrimaryButtonText": "Grid",
+        "SecondaryButtonText": "List",
+        "CloseButtonText": "Cancel",
+        "DefaultButton": "None"
+      }
+    },
+    {
+      "id": "dialog-DefaultDialogSizing",
+      "case_group": "content_dialog",
+      "control": "ContentDialog",
+      "theme": "Light",
+      "scale": 3.0,
+      "flow_direction": "RightToLeft",
+      "frame": {
+        "width": 420,
+        "height": 360
+      },
+      "state": "DefaultDialogSizing",
+      "properties": {
+        "Title": "Choose a view",
+        "Content": "You can change the view later.",
+        "FontFamily": "Selawik",
+        "FullSizeDesired": false,
+        "PrimaryButtonText": "Grid",
+        "SecondaryButtonText": "List",
+        "CloseButtonText": "Cancel",
+        "DefaultButton": "None"
+      }
+    },
+    {
+      "id": "dialog-FullDialogSizing",
+      "case_group": "content_dialog",
+      "control": "ContentDialog",
+      "theme": "Dark",
+      "scale": 1.0,
+      "flow_direction": "LeftToRight",
+      "frame": {
+        "width": 420,
+        "height": 360
+      },
+      "state": "FullDialogSizing",
+      "properties": {
+        "Title": "Choose a view",
+        "Content": "Grid shows a preview of each file.\nList shows file names and sizes.\n\nYou can change the view later.",
+        "FontFamily": "Selawik",
+        "FullSizeDesired": true,
+        "PrimaryButtonText": "Grid",
+        "SecondaryButtonText": "List",
+        "CloseButtonText": "Cancel",
+        "DefaultButton": "None"
+      }
+    },
+    {
+      "id": "dialog-AllVisible",
+      "case_group": "content_dialog",
+      "control": "ContentDialog",
+      "theme": "Default",
+      "scale": 1.5,
+      "flow_direction": "RightToLeft",
+      "frame": {
+        "width": 420,
+        "height": 360
+      },
+      "state": "AllVisible",
+      "properties": {
+        "Title": "Choose a view",
+        "Content": "You can change the view later.",
+        "FontFamily": "Selawik",
+        "FullSizeDesired": false,
+        "PrimaryButtonText": "Grid",
+        "SecondaryButtonText": "List",
+        "CloseButtonText": "Cancel",
+        "DefaultButton": "None"
+      }
+    },
+    {
+      "id": "dialog-NoneVisible",
+      "case_group": "content_dialog",
+      "control": "ContentDialog",
+      "theme": "Light",
+      "scale": 2.0,
+      "flow_direction": "LeftToRight",
+      "frame": {
+        "width": 420,
+        "height": 360
+      },
+      "state": "NoneVisible",
+      "properties": {
+        "Title": "Loading views",
+        "Content": "Press Escape to cancel.",
+        "FontFamily": "Selawik",
+        "FullSizeDesired": false,
+        "DefaultButton": "None"
+      }
+    },
+    {
+      "id": "dialog-PrimaryVisible",
+      "case_group": "content_dialog",
+      "control": "ContentDialog",
+      "theme": "Dark",
+      "scale": 3.0,
+      "flow_direction": "RightToLeft",
+      "frame": {
+        "width": 420,
+        "height": 360
+      },
+      "state": "PrimaryVisible",
+      "properties": {
+        "Title": "View saved",
+        "Content": "Your layout is ready.",
+        "FontFamily": "Selawik",
+        "FullSizeDesired": false,
+        "PrimaryButtonText": "OK",
+        "DefaultButton": "None"
+      }
+    },
+    {
+      "id": "dialog-SecondaryVisible",
+      "case_group": "content_dialog",
+      "control": "ContentDialog",
+      "theme": "Default",
+      "scale": 1.0,
+      "flow_direction": "LeftToRight",
+      "frame": {
+        "width": 420,
+        "height": 360
+      },
+      "state": "SecondaryVisible",
+      "properties": {
+        "Title": "View saved",
+        "Content": "Your layout is ready.",
+        "FontFamily": "Selawik",
+        "FullSizeDesired": false,
+        "SecondaryButtonText": "OK",
+        "DefaultButton": "None"
+      }
+    },
+    {
+      "id": "dialog-CloseVisible",
+      "case_group": "content_dialog",
+      "control": "ContentDialog",
+      "theme": "Light",
+      "scale": 1.5,
+      "flow_direction": "RightToLeft",
+      "frame": {
+        "width": 420,
+        "height": 360
+      },
+      "state": "CloseVisible",
+      "properties": {
+        "Title": "View saved",
+        "Content": "Your layout is ready.",
+        "FontFamily": "Selawik",
+        "FullSizeDesired": false,
+        "CloseButtonText": "OK",
+        "DefaultButton": "None"
+      }
+    },
+    {
+      "id": "dialog-PrimaryAndSecondaryVisible",
+      "case_group": "content_dialog",
+      "control": "ContentDialog",
+      "theme": "Dark",
+      "scale": 2.0,
+      "flow_direction": "LeftToRight",
+      "frame": {
+        "width": 420,
+        "height": 360
+      },
+      "state": "PrimaryAndSecondaryVisible",
+      "properties": {
+        "Title": "Choose a view",
+        "Content": "You can change the view later.",
+        "FontFamily": "Selawik",
+        "FullSizeDesired": false,
+        "PrimaryButtonText": "Grid",
+        "SecondaryButtonText": "List",
+        "DefaultButton": "None"
+      }
+    },
+    {
+      "id": "dialog-PrimaryAndCloseVisible",
+      "case_group": "content_dialog",
+      "control": "ContentDialog",
+      "theme": "Default",
+      "scale": 3.0,
+      "flow_direction": "RightToLeft",
+      "frame": {
+        "width": 420,
+        "height": 360
+      },
+      "state": "PrimaryAndCloseVisible",
+      "properties": {
+        "Title": "Switch to grid?",
+        "Content": "Files will appear as tiles.",
+        "FontFamily": "Selawik",
+        "FullSizeDesired": false,
+        "PrimaryButtonText": "Grid",
+        "CloseButtonText": "Cancel",
+        "DefaultButton": "None"
+      }
+    },
+    {
+      "id": "dialog-SecondaryAndCloseVisible",
+      "case_group": "content_dialog",
+      "control": "ContentDialog",
+      "theme": "Light",
+      "scale": 1.0,
+      "flow_direction": "LeftToRight",
+      "frame": {
+        "width": 420,
+        "height": 360
+      },
+      "state": "SecondaryAndCloseVisible",
+      "properties": {
+        "Title": "Switch to list?",
+        "Content": "Files will appear in rows.",
+        "FontFamily": "Selawik",
+        "FullSizeDesired": false,
+        "SecondaryButtonText": "List",
+        "CloseButtonText": "Cancel",
+        "DefaultButton": "None"
+      }
+    },
+    {
+      "id": "dialog-NoDefaultButton",
+      "case_group": "content_dialog",
+      "control": "ContentDialog",
+      "theme": "Dark",
+      "scale": 1.5,
+      "flow_direction": "RightToLeft",
+      "frame": {
+        "width": 420,
+        "height": 360
+      },
+      "state": "NoDefaultButton",
+      "properties": {
+        "Title": "Choose a view",
+        "Content": "You can change the view later.",
+        "FontFamily": "Selawik",
+        "FullSizeDesired": false,
+        "PrimaryButtonText": "Grid",
+        "SecondaryButtonText": "List",
+        "CloseButtonText": "Cancel",
+        "DefaultButton": "None"
+      }
+    },
+    {
+      "id": "dialog-PrimaryAsDefaultButton",
+      "case_group": "content_dialog",
+      "control": "ContentDialog",
+      "theme": "Default",
+      "scale": 2.0,
+      "flow_direction": "LeftToRight",
+      "frame": {
+        "width": 420,
+        "height": 360
+      },
+      "state": "PrimaryAsDefaultButton",
+      "properties": {
+        "Title": "Choose a view",
+        "Content": "You can change the view later.",
+        "FontFamily": "Selawik",
+        "FullSizeDesired": false,
+        "PrimaryButtonText": "Grid",
+        "SecondaryButtonText": "List",
+        "CloseButtonText": "Cancel",
+        "DefaultButton": "Primary"
+      }
+    },
+    {
+      "id": "dialog-SecondaryAsDefaultButton",
+      "case_group": "content_dialog",
+      "control": "ContentDialog",
+      "theme": "Light",
+      "scale": 3.0,
+      "flow_direction": "RightToLeft",
+      "frame": {
+        "width": 420,
+        "height": 360
+      },
+      "state": "SecondaryAsDefaultButton",
+      "properties": {
+        "Title": "Choose a view",
+        "Content": "You can change the view later.",
+        "FontFamily": "Selawik",
+        "FullSizeDesired": false,
+        "PrimaryButtonText": "Grid",
+        "SecondaryButtonText": "List",
+        "CloseButtonText": "Cancel",
+        "DefaultButton": "Secondary"
+      }
+    },
+    {
+      "id": "dialog-CloseAsDefaultButton",
+      "case_group": "content_dialog",
+      "control": "ContentDialog",
+      "theme": "Dark",
+      "scale": 1.0,
+      "flow_direction": "LeftToRight",
+      "frame": {
+        "width": 420,
+        "height": 360
+      },
+      "state": "CloseAsDefaultButton",
+      "properties": {
+        "Title": "Choose a view",
+        "Content": "Cancel keeps your current view.",
+        "FontFamily": "Selawik",
+        "FullSizeDesired": false,
+        "PrimaryButtonText": "Grid",
+        "SecondaryButtonText": "List",
+        "CloseButtonText": "Cancel",
+        "DefaultButton": "Close"
+      }
+    },
+    {
+      "id": "dialog-NoBorder",
+      "case_group": "content_dialog",
+      "control": "ContentDialog",
+      "theme": "Default",
+      "scale": 1.5,
+      "flow_direction": "RightToLeft",
+      "frame": {
+        "width": 420,
+        "height": 360
+      },
+      "state": "NoBorder",
+      "properties": {
+        "Content": "Choose a view.",
+        "FontFamily": "Selawik",
+        "FullSizeDesired": false,
+        "PrimaryButtonText": "Grid",
+        "SecondaryButtonText": "List",
+        "CloseButtonText": "Cancel",
+        "DefaultButton": "None"
+      }
+    },
+    {
+      "id": "dialog-AccentColorBorder",
+      "case_group": "content_dialog",
+      "control": "ContentDialog",
+      "theme": "Light",
+      "scale": 2.0,
+      "flow_direction": "LeftToRight",
+      "frame": {
+        "width": 420,
+        "height": 360
+      },
+      "state": "AccentColorBorder",
+      "properties": {
+        "Content": "Choose a view.\nYou can change it later.",
+        "FontFamily": "Selawik",
+        "FullSizeDesired": false,
+        "PrimaryButtonText": "Grid",
+        "SecondaryButtonText": "List",
+        "CloseButtonText": "Cancel",
+        "DefaultButton": "None"
+      }
+    },
+    {
+      "id": "dialog-keys-enter",
+      "case_group": "content_dialog",
+      "control": "ContentDialog",
+      "theme": "Light",
+      "scale": 1.0,
+      "flow_direction": "LeftToRight",
+      "frame": {
+        "width": 420,
+        "height": 360
+      },
+      "state": "AllVisible",
+      "properties": {
+        "Title": "Choose a view",
+        "Content": "You can change the view later.",
+        "FontFamily": "Selawik",
+        "FullSizeDesired": false,
+        "PrimaryButtonText": "Grid",
+        "SecondaryButtonText": "List",
+        "CloseButtonText": "Cancel",
+        "DefaultButton": "Primary",
+        "IsSecondaryButtonEnabled": true
+      },
+      "script": [
+        {
+          "action": "key",
+          "key": "Enter"
+        }
+      ]
+    },
+    {
+      "id": "dialog-keys-secondary",
+      "case_group": "content_dialog",
+      "control": "ContentDialog",
+      "theme": "Light",
+      "scale": 1.0,
+      "flow_direction": "LeftToRight",
+      "frame": {
+        "width": 420,
+        "height": 360
+      },
+      "state": "AllVisible",
+      "properties": {
+        "Title": "Choose a view",
+        "Content": "You can change the view later.",
+        "FontFamily": "Selawik",
+        "FullSizeDesired": false,
+        "PrimaryButtonText": "Grid",
+        "SecondaryButtonText": "List",
+        "CloseButtonText": "Cancel",
+        "DefaultButton": "Secondary",
+        "IsSecondaryButtonEnabled": true
+      },
+      "script": [
+        {
+          "action": "key",
+          "key": "Enter"
+        }
+      ]
+    },
+    {
+      "id": "dialog-keys-escape",
+      "case_group": "content_dialog",
+      "control": "ContentDialog",
+      "theme": "Light",
+      "scale": 1.0,
+      "flow_direction": "LeftToRight",
+      "frame": {
+        "width": 420,
+        "height": 360
+      },
+      "state": "AllVisible",
+      "properties": {
+        "Title": "Choose a view",
+        "Content": "You can change the view later.",
+        "FontFamily": "Selawik",
+        "FullSizeDesired": false,
+        "PrimaryButtonText": "Grid",
+        "SecondaryButtonText": "List",
+        "CloseButtonText": "Cancel",
+        "DefaultButton": "Primary",
+        "IsSecondaryButtonEnabled": true,
+        "Name": "View options"
+      },
+      "script": [
+        {
+          "action": "key",
+          "key": "Escape"
+        }
+      ]
+    },
+    {
+      "id": "dialog-keys-tab",
+      "case_group": "content_dialog",
+      "control": "ContentDialog",
+      "theme": "Light",
+      "scale": 1.0,
+      "flow_direction": "LeftToRight",
+      "frame": {
+        "width": 420,
+        "height": 360
+      },
+      "state": "AllVisible",
+      "properties": {
+        "Title": "Choose a view",
+        "Content": "You can change the view later.",
+        "FontFamily": "Selawik",
+        "FullSizeDesired": false,
+        "PrimaryButtonText": "Grid",
+        "SecondaryButtonText": "List",
+        "CloseButtonText": "Cancel",
+        "DefaultButton": "Primary",
+        "IsSecondaryButtonEnabled": true
+      },
+      "script": [
+        {
+          "action": "key",
+          "key": "Tab"
+        },
+        {
+          "action": "key",
+          "key": "Space"
+        }
+      ]
+    },
+    {
+      "id": "dialog-keys-reverse",
+      "case_group": "content_dialog",
+      "control": "ContentDialog",
+      "theme": "Light",
+      "scale": 1.0,
+      "flow_direction": "LeftToRight",
+      "frame": {
+        "width": 420,
+        "height": 360
+      },
+      "state": "AllVisible",
+      "properties": {
+        "Title": "Choose a view",
+        "Content": "You can change the view later.",
+        "FontFamily": "Selawik",
+        "FullSizeDesired": false,
+        "PrimaryButtonText": "Grid",
+        "SecondaryButtonText": "List",
+        "CloseButtonText": "Cancel",
+        "DefaultButton": "Primary",
+        "IsSecondaryButtonEnabled": true
+      },
+      "script": [
+        {
+          "action": "key",
+          "key": "Tab",
+          "modifiers": [
+            "Shift"
+          ]
+        },
+        {
+          "action": "key",
+          "key": "Enter"
+        }
+      ]
+    },
+    {
+      "id": "dialog-keys-disabled",
+      "case_group": "content_dialog",
+      "control": "ContentDialog",
+      "theme": "Light",
+      "scale": 1.0,
+      "flow_direction": "LeftToRight",
+      "frame": {
+        "width": 420,
+        "height": 360
+      },
+      "state": "AllVisible",
+      "properties": {
+        "Title": "Choose a view",
+        "Content": "You can change the view later.",
+        "FontFamily": "Selawik",
+        "FullSizeDesired": false,
+        "PrimaryButtonText": "Grid",
+        "SecondaryButtonText": "List",
+        "CloseButtonText": "Cancel",
+        "DefaultButton": "Primary",
+        "IsSecondaryButtonEnabled": false
+      },
+      "script": [
+        {
+          "action": "key",
+          "key": "Tab"
+        },
+        {
+          "action": "key",
+          "key": "Escape"
+        }
+      ]
+    },
+    {
+      "id": "dialog-keys-arrows",
+      "case_group": "content_dialog",
+      "control": "ContentDialog",
+      "theme": "Light",
+      "scale": 1.0,
+      "flow_direction": "LeftToRight",
+      "frame": {
+        "width": 420,
+        "height": 360
+      },
+      "state": "AllVisible",
+      "properties": {
+        "Title": "Choose a view",
+        "Content": "You can change the view later.",
+        "FontFamily": "Selawik",
+        "FullSizeDesired": false,
+        "PrimaryButtonText": "Grid",
+        "SecondaryButtonText": "List",
+        "CloseButtonText": "Cancel",
+        "DefaultButton": "Primary",
+        "IsSecondaryButtonEnabled": true
+      },
+      "script": [
+        {
+          "action": "key",
+          "key": "Right"
+        },
+        {
+          "action": "key",
+          "key": "Left"
+        },
+        {
+          "action": "key",
+          "key": "Escape"
+        }
+      ]
+    },
+    {
+      "id": "dialog-keys-cancel",
+      "case_group": "content_dialog",
+      "control": "ContentDialog",
+      "theme": "Light",
+      "scale": 1.0,
+      "flow_direction": "LeftToRight",
+      "frame": {
+        "width": 420,
+        "height": 360
+      },
+      "state": "AllVisible",
+      "properties": {
+        "Title": "Choose a view",
+        "Content": "You can change the view later.",
+        "FontFamily": "Selawik",
+        "FullSizeDesired": false,
+        "PrimaryButtonText": "Grid",
+        "SecondaryButtonText": "List",
+        "CloseButtonText": "Cancel",
+        "DefaultButton": "Primary",
+        "IsSecondaryButtonEnabled": true
+      },
+      "script": [
+        {
+          "action": "cancel-click",
+          "key": "Enter"
+        },
+        {
+          "action": "cancel-closing",
+          "key": "Enter"
+        },
+        {
+          "action": "key",
+          "key": "Enter"
+        }
+      ]
+    }
+  ]
+}

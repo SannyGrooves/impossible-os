@@ -1,0 +1,2044 @@
+[
+ {
+  "name": "Add",
+  "codepoint": "U+E710",
+  "meaning": "add a new item",
+  "styles": [
+   "regular"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Cancel",
+  "codepoint": "U+E711",
+  "meaning": "cancel, close a dialog",
+  "styles": [
+   "regular"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "ChevronDown",
+  "codepoint": "U+E70D",
+  "meaning": "expand, open a drop-down",
+  "styles": [
+   "regular"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Back",
+  "codepoint": "U+E72B",
+  "meaning": "go back",
+  "styles": [
+   "regular"
+  ],
+  "mirror": true
+ },
+ {
+  "name": "Search",
+  "codepoint": "U+E721",
+  "meaning": "search",
+  "styles": [
+   "regular",
+   "filled"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Settings",
+  "codepoint": "U+E713",
+  "meaning": "settings",
+  "styles": [
+   "regular",
+   "filled",
+   "accent"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Folder",
+  "codepoint": "U+E8B7",
+  "meaning": "a folder",
+  "styles": [
+   "regular",
+   "filled"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Copy",
+  "codepoint": "U+E8C8",
+  "meaning": "copy",
+  "styles": [
+   "regular",
+   "filled",
+   "accent"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "ChevronUp",
+  "codepoint": "U+E70E",
+  "meaning": "chevron pointing up",
+  "styles": [
+   "regular"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "ChevronLeft",
+  "codepoint": "U+E76B",
+  "meaning": "chevron pointing left",
+  "styles": [
+   "regular"
+  ],
+  "mirror": true
+ },
+ {
+  "name": "ChevronRight",
+  "codepoint": "U+E76C",
+  "meaning": "chevron pointing right",
+  "styles": [
+   "regular"
+  ],
+  "mirror": true
+ },
+ {
+  "name": "ChevronDownMed",
+  "codepoint": "U+E972",
+  "meaning": "med chevron pointing down; deliberately smaller than the full chevron: it spans 10 of 16 px",
+  "styles": [
+   "regular"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "ChevronUpMed",
+  "codepoint": "U+E971",
+  "meaning": "med chevron pointing up; deliberately smaller than the full chevron: it spans 10 of 16 px",
+  "styles": [
+   "regular"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "ChevronLeftMed",
+  "codepoint": "U+E973",
+  "meaning": "med chevron pointing left; deliberately smaller than the full chevron: it spans 10 of 16 px",
+  "styles": [
+   "regular"
+  ],
+  "mirror": true
+ },
+ {
+  "name": "ChevronRightMed",
+  "codepoint": "U+E974",
+  "meaning": "med chevron pointing right; deliberately smaller than the full chevron: it spans 10 of 16 px",
+  "styles": [
+   "regular"
+  ],
+  "mirror": true
+ },
+ {
+  "name": "ChevronDownSmall",
+  "codepoint": "U+E96E",
+  "meaning": "small chevron pointing down; deliberately smaller than the full chevron: it spans 8 of 16 px",
+  "styles": [
+   "regular"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "ChevronUpSmall",
+  "codepoint": "U+E96D",
+  "meaning": "small chevron pointing up; deliberately smaller than the full chevron: it spans 8 of 16 px",
+  "styles": [
+   "regular"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "ChevronLeftSmall",
+  "codepoint": "U+E96F",
+  "meaning": "small chevron pointing left; deliberately smaller than the full chevron: it spans 8 of 16 px",
+  "styles": [
+   "regular"
+  ],
+  "mirror": true
+ },
+ {
+  "name": "ChevronRightSmall",
+  "codepoint": "U+E970",
+  "meaning": "small chevron pointing right; deliberately smaller than the full chevron: it spans 8 of 16 px",
+  "styles": [
+   "regular"
+  ],
+  "mirror": true
+ },
+ {
+  "name": "CaretLeftSolid8",
+  "codepoint": "U+EDD9",
+  "meaning": "small solid caret pointing left",
+  "styles": [
+   "regular"
+  ],
+  "mirror": true
+ },
+ {
+  "name": "CaretRightSolid8",
+  "codepoint": "U+EDDA",
+  "meaning": "small solid caret pointing right",
+  "styles": [
+   "regular"
+  ],
+  "mirror": true
+ },
+ {
+  "name": "CaretUpSolid8",
+  "codepoint": "U+EDDB",
+  "meaning": "small solid caret pointing up",
+  "styles": [
+   "regular"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "CaretDownSolid8",
+  "codepoint": "U+EDDC",
+  "meaning": "small solid caret pointing down",
+  "styles": [
+   "regular"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Forward",
+  "codepoint": "U+E72A",
+  "meaning": "go forward",
+  "styles": [
+   "regular"
+  ],
+  "mirror": true
+ },
+ {
+  "name": "Up",
+  "codepoint": "U+E74A",
+  "meaning": "up, go to the parent",
+  "styles": [
+   "regular"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Down",
+  "codepoint": "U+E74B",
+  "meaning": "down",
+  "styles": [
+   "regular"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "GlobalNavButton",
+  "codepoint": "U+E700",
+  "meaning": "open the navigation menu (hamburger)",
+  "styles": [
+   "regular"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "More",
+  "codepoint": "U+E712",
+  "meaning": "more options (ellipsis)",
+  "styles": [
+   "regular"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "CheckMark",
+  "codepoint": "U+E73E",
+  "meaning": "a check mark: done, selected",
+  "styles": [
+   "regular"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Accept",
+  "codepoint": "U+E8FB",
+  "meaning": "accept",
+  "styles": [
+   "regular"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "CheckboxIndeterminate",
+  "codepoint": "U+E73C",
+  "meaning": "the mark of a checkbox in the mixed state: a bar. Brand gives a mark that must outweigh its checkbox frame a 2-unit weight, as the check is, so the bar is 2 px thick by rule",
+  "styles": [
+   "regular"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "RadioBullet",
+  "codepoint": "U+E915",
+  "meaning": "the dot of a selected radio button",
+  "styles": [
+   "regular"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "CircleFill",
+  "codepoint": "U+EA3B",
+  "meaning": "a filled circle",
+  "styles": [
+   "regular"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "DashKey",
+  "codepoint": "U+E9AE",
+  "meaning": "a dash",
+  "styles": [
+   "regular"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Asterisk",
+  "codepoint": "U+EA38",
+  "meaning": "an asterisk: required field",
+  "styles": [
+   "regular"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Clear",
+  "codepoint": "U+E894",
+  "meaning": "clear a text box (small x)",
+  "styles": [
+   "regular"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Contact",
+  "codepoint": "U+E77B",
+  "meaning": "a person: account, contact",
+  "styles": [
+   "regular",
+   "filled"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "People",
+  "codepoint": "U+E716",
+  "meaning": "people: a group, contacts",
+  "styles": [
+   "regular",
+   "filled"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "FavoriteStar",
+  "codepoint": "U+E734",
+  "meaning": "favourite (outline star)",
+  "styles": [
+   "regular",
+   "filled"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "FavoriteStarFill",
+  "codepoint": "U+E735",
+  "meaning": "favourite, set (filled star)",
+  "styles": [
+   "regular"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Calendar",
+  "codepoint": "U+E787",
+  "meaning": "a calendar, a date",
+  "styles": [
+   "regular",
+   "filled"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "AspectRatio",
+  "codepoint": "U+E799",
+  "meaning": "aspect ratio",
+  "styles": [
+   "regular",
+   "filled",
+   "accent"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Previous",
+  "codepoint": "U+E892",
+  "meaning": "previous track",
+  "styles": [
+   "regular",
+   "filled"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Next",
+  "codepoint": "U+E893",
+  "meaning": "next track",
+  "styles": [
+   "regular",
+   "filled"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Picture",
+  "codepoint": "U+E8B9",
+  "meaning": "a picture, an image",
+  "styles": [
+   "regular",
+   "filled",
+   "accent"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Characters",
+  "codepoint": "U+E8C1",
+  "meaning": "characters, fonts (A and a)",
+  "styles": [
+   "regular",
+   "accent"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Info",
+  "codepoint": "U+E946",
+  "meaning": "information: an i in a circle. The i is a 2 px solid stem and dot so it is both crisp and exactly centred in a circle that fills the box",
+  "styles": [
+   "regular",
+   "filled"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Unknown",
+  "codepoint": "U+E9CE",
+  "meaning": "unknown, a question",
+  "styles": [
+   "regular",
+   "filled"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "FastForward",
+  "codepoint": "U+EB9D",
+  "meaning": "fast forward",
+  "styles": [
+   "regular",
+   "filled"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Rewind",
+  "codepoint": "U+EB9E",
+  "meaning": "rewind",
+  "styles": [
+   "regular",
+   "filled"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "MiracastLogoSmall",
+  "codepoint": "U+EC15",
+  "meaning": "cast to a screen; it has no selected state, so no Filled style",
+  "styles": [
+   "regular",
+   "accent"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "PlaybackRate1x",
+  "codepoint": "U+EC57",
+  "meaning": "playback speed, 1x",
+  "styles": [
+   "regular",
+   "filled"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "ScrollUpDown",
+  "codepoint": "U+EC8F",
+  "meaning": "scroll up or down",
+  "styles": [
+   "regular"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Subtitles",
+  "codepoint": "U+ED1E",
+  "meaning": "subtitles, captions",
+  "styles": [
+   "regular",
+   "filled"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "SubtitlesAudio",
+  "codepoint": "U+ED1F",
+  "meaning": "audio subtitles, described captions",
+  "styles": [
+   "regular",
+   "filled",
+   "accent"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "SkipBack10",
+  "codepoint": "U+ED3C",
+  "meaning": "skip back 10 seconds; it has no selected state, so no Filled style",
+  "styles": [
+   "regular",
+   "accent"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "SkipForward30",
+  "codepoint": "U+ED3D",
+  "meaning": "skip forward 30 seconds; it has no selected state, so no Filled style",
+  "styles": [
+   "regular",
+   "accent"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "StatusCircleOuter",
+  "codepoint": "U+F136",
+  "meaning": "the status disc behind a status symbol. By Brand's rule a status glyph is always a filled shape with its symbol knocked out, in every state, and its symbol may be 2 px",
+  "styles": [
+   "regular"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "StatusCircleExclamation",
+  "codepoint": "U+F13C",
+  "meaning": "status: warning. By Brand's rule a status glyph is always a filled disc with its symbol knocked out (2 px), never an outline",
+  "styles": [
+   "regular"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "StatusCircleErrorX",
+  "codepoint": "U+F13D",
+  "meaning": "status: error. By Brand's rule a status glyph is always a filled disc with its symbol knocked out (2 px), never an outline",
+  "styles": [
+   "regular"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "StatusCircleCheckmark",
+  "codepoint": "U+F13E",
+  "meaning": "status: success. By Brand's rule a status glyph is always a filled disc with its symbol knocked out (2 px), never an outline",
+  "styles": [
+   "regular"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "StatusCircleInfo",
+  "codepoint": "U+F13F",
+  "meaning": "status: information. By Brand's rule a status glyph is always a filled disc with its symbol knocked out (2 px), never an outline",
+  "styles": [
+   "regular"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "PlaySolid",
+  "codepoint": "U+F5B0",
+  "meaning": "play (solid)",
+  "styles": [
+   "regular"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "PauseBold",
+  "codepoint": "U+F8AE",
+  "meaning": "pause (bold)",
+  "styles": [
+   "regular"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "BackSolidBold",
+  "codepoint": "U+F8AC",
+  "meaning": "back, bold: the Bold variant is drawn with 2 px strokes by definition",
+  "styles": [
+   "regular"
+  ],
+  "mirror": true
+ },
+ {
+  "name": "ForwardSolidBold",
+  "codepoint": "U+F8AD",
+  "meaning": "forward, bold: the Bold variant is drawn with 2 px strokes by definition",
+  "styles": [
+   "regular"
+  ],
+  "mirror": true
+ },
+ {
+  "name": "RevealPasswordMedium",
+  "codepoint": "U+F78D",
+  "meaning": "show the password (an eye)",
+  "styles": [
+   "regular",
+   "filled",
+   "accent"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "ChromeClose",
+  "codepoint": "U+E8BB",
+  "meaning": "close the window (caption button)",
+  "styles": [
+   "regular"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "ChromeMinimize",
+  "codepoint": "U+E921",
+  "meaning": "minimise the window (caption button)",
+  "styles": [
+   "regular"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "ChromeMaximize",
+  "codepoint": "U+E922",
+  "meaning": "maximise the window (caption button)",
+  "styles": [
+   "regular"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "ChromeRestore",
+  "codepoint": "U+E923",
+  "meaning": "restore the window (caption button)",
+  "styles": [
+   "regular"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "ChromeBack",
+  "codepoint": "U+E830",
+  "meaning": "go back (caption bar)",
+  "styles": [
+   "regular"
+  ],
+  "mirror": true
+ },
+ {
+  "name": "FullScreen",
+  "codepoint": "U+E740",
+  "meaning": "full screen",
+  "styles": [
+   "regular"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "BackToWindow",
+  "codepoint": "U+E73F",
+  "meaning": "leave full screen",
+  "styles": [
+   "regular"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Pin",
+  "codepoint": "U+E718",
+  "meaning": "pin",
+  "styles": [
+   "regular",
+   "filled",
+   "accent"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Unpin",
+  "codepoint": "U+E77A",
+  "meaning": "unpin",
+  "styles": [
+   "regular",
+   "filled",
+   "accent"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "NewWindow",
+  "codepoint": "U+E78B",
+  "meaning": "open a new window",
+  "styles": [
+   "regular",
+   "filled",
+   "accent"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "OpenInNewWindow",
+  "codepoint": "U+E8A7",
+  "meaning": "open in a new window",
+  "styles": [
+   "regular",
+   "accent"
+  ],
+  "mirror": true
+ },
+ {
+  "name": "TaskView",
+  "codepoint": "U+E7C4",
+  "meaning": "task view: an overview of open windows",
+  "styles": [
+   "regular",
+   "filled"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Remove",
+  "codepoint": "U+E738",
+  "meaning": "remove (minus)",
+  "styles": [
+   "regular"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Delete",
+  "codepoint": "U+E74D",
+  "meaning": "delete (a bin)",
+  "styles": [
+   "regular",
+   "filled"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Edit",
+  "codepoint": "U+E70F",
+  "meaning": "edit (a pencil)",
+  "styles": [
+   "regular",
+   "filled",
+   "accent"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Save",
+  "codepoint": "U+E74E",
+  "meaning": "save",
+  "styles": [
+   "regular",
+   "filled",
+   "accent"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "SaveAs",
+  "codepoint": "U+E792",
+  "meaning": "save as",
+  "styles": [
+   "regular",
+   "filled",
+   "accent"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Cut",
+  "codepoint": "U+E8C6",
+  "meaning": "cut (scissors)",
+  "styles": [
+   "regular",
+   "accent"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Paste",
+  "codepoint": "U+E77F",
+  "meaning": "paste (clipboard)",
+  "styles": [
+   "regular",
+   "filled",
+   "accent"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Undo",
+  "codepoint": "U+E7A7",
+  "meaning": "undo",
+  "styles": [
+   "regular"
+  ],
+  "mirror": true
+ },
+ {
+  "name": "Redo",
+  "codepoint": "U+E7A6",
+  "meaning": "redo",
+  "styles": [
+   "regular"
+  ],
+  "mirror": true
+ },
+ {
+  "name": "Rename",
+  "codepoint": "U+E8AC",
+  "meaning": "rename",
+  "styles": [
+   "regular",
+   "accent"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Share",
+  "codepoint": "U+E72D",
+  "meaning": "share",
+  "styles": [
+   "regular",
+   "accent"
+  ],
+  "mirror": true
+ },
+ {
+  "name": "Sync",
+  "codepoint": "U+E895",
+  "meaning": "sync",
+  "styles": [
+   "regular",
+   "accent"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Refresh",
+  "codepoint": "U+E72C",
+  "meaning": "refresh: a clockwise ring whose head points right at the top",
+  "styles": [
+   "regular",
+   "accent"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Download",
+  "codepoint": "U+E896",
+  "meaning": "download",
+  "styles": [
+   "regular",
+   "accent"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Upload",
+  "codepoint": "U+E898",
+  "meaning": "upload",
+  "styles": [
+   "regular",
+   "accent"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Filter",
+  "codepoint": "U+E71C",
+  "meaning": "filter (funnel)",
+  "styles": [
+   "regular",
+   "filled"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Sort",
+  "codepoint": "U+E8CB",
+  "meaning": "sort",
+  "styles": [
+   "regular"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "ZoomIn",
+  "codepoint": "U+E8A3",
+  "meaning": "zoom in",
+  "styles": [
+   "regular",
+   "filled",
+   "accent"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "ZoomOut",
+  "codepoint": "U+E71F",
+  "meaning": "zoom out",
+  "styles": [
+   "regular",
+   "filled",
+   "accent"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Print",
+  "codepoint": "U+E749",
+  "meaning": "print",
+  "styles": [
+   "regular",
+   "filled",
+   "accent"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Send",
+  "codepoint": "U+E724",
+  "meaning": "send (a paper plane)",
+  "styles": [
+   "regular",
+   "filled",
+   "accent"
+  ],
+  "mirror": true
+ },
+ {
+  "name": "Link",
+  "codepoint": "U+E71B",
+  "meaning": "link",
+  "styles": [
+   "regular",
+   "accent"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Attach",
+  "codepoint": "U+E723",
+  "meaning": "attach (paper clip)",
+  "styles": [
+   "regular"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Tag",
+  "codepoint": "U+E8EC",
+  "meaning": "a tag, a label",
+  "styles": [
+   "regular",
+   "filled",
+   "accent"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Flag",
+  "codepoint": "U+E7C1",
+  "meaning": "a flag",
+  "styles": [
+   "regular",
+   "filled",
+   "accent"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Heart",
+  "codepoint": "U+EB51",
+  "meaning": "a heart: like, love",
+  "styles": [
+   "regular",
+   "filled"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "HeartFill",
+  "codepoint": "U+EB52",
+  "meaning": "a filled heart",
+  "styles": [
+   "regular"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Like",
+  "codepoint": "U+E8E1",
+  "meaning": "like (thumbs up)",
+  "styles": [
+   "regular",
+   "filled"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "View",
+  "codepoint": "U+E890",
+  "meaning": "view (an eye)",
+  "styles": [
+   "regular",
+   "filled",
+   "accent"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Hide",
+  "codepoint": "U+ED1A",
+  "meaning": "hide (an eye struck through)",
+  "styles": [
+   "regular",
+   "filled",
+   "accent"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "SelectAll",
+  "codepoint": "U+E8B3",
+  "meaning": "select all",
+  "styles": [
+   "regular",
+   "accent"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "ClearSelection",
+  "codepoint": "U+E8E6",
+  "meaning": "clear the selection",
+  "styles": [
+   "regular",
+   "accent"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Lock",
+  "codepoint": "U+E72E",
+  "meaning": "locked",
+  "styles": [
+   "regular",
+   "filled",
+   "accent"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Unlock",
+  "codepoint": "U+E785",
+  "meaning": "unlocked",
+  "styles": [
+   "regular",
+   "filled",
+   "accent"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Shield",
+  "codepoint": "U+EA18",
+  "meaning": "a shield: security, protection",
+  "styles": [
+   "regular",
+   "filled"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Permissions",
+  "codepoint": "U+E8D7",
+  "meaning": "permissions (a key)",
+  "styles": [
+   "regular",
+   "accent"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Help",
+  "codepoint": "U+E897",
+  "meaning": "help (a question in a circle)",
+  "styles": [
+   "regular",
+   "filled",
+   "accent"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Warning",
+  "codepoint": "U+E7BA",
+  "meaning": "warning. A status glyph: by Brand's rule its symbol may be 2 px",
+  "styles": [
+   "regular",
+   "filled"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Error",
+  "codepoint": "U+E783",
+  "meaning": "error",
+  "styles": [
+   "regular",
+   "filled"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Completed",
+  "codepoint": "U+E930",
+  "meaning": "completed, success",
+  "styles": [
+   "regular",
+   "filled",
+   "accent"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Important",
+  "codepoint": "U+E8C9",
+  "meaning": "important (exclamation)",
+  "styles": [
+   "regular"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Clock",
+  "codepoint": "U+E917",
+  "meaning": "a clock, time",
+  "styles": [
+   "regular",
+   "filled",
+   "accent"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "History",
+  "codepoint": "U+E81C",
+  "meaning": "history (a clock turning back)",
+  "styles": [
+   "regular",
+   "accent"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "System",
+  "codepoint": "U+E770",
+  "meaning": "the system: a monitor",
+  "styles": [
+   "regular",
+   "filled"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "TVMonitor",
+  "codepoint": "U+E7F4",
+  "meaning": "a display, a TV",
+  "styles": [
+   "regular",
+   "filled"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Devices",
+  "codepoint": "U+E772",
+  "meaning": "devices: a screen and a phone",
+  "styles": [
+   "regular",
+   "filled"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Personalize",
+  "codepoint": "U+E771",
+  "meaning": "personalise (a paint palette)",
+  "styles": [
+   "regular",
+   "filled",
+   "accent"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "AllApps",
+  "codepoint": "U+E71D",
+  "meaning": "all apps",
+  "styles": [
+   "regular",
+   "filled",
+   "accent"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "TimeLanguage",
+  "codepoint": "U+E775",
+  "meaning": "time and language: a globe with a clock",
+  "styles": [
+   "regular",
+   "filled",
+   "accent"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Game",
+  "codepoint": "U+E7FC",
+  "meaning": "games (a controller)",
+  "styles": [
+   "regular",
+   "filled",
+   "accent"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "EaseOfAccess",
+  "codepoint": "U+E776",
+  "meaning": "accessibility",
+  "styles": [
+   "regular"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "UpdateRestore",
+  "codepoint": "U+E777",
+  "meaning": "update and restore",
+  "styles": [
+   "regular",
+   "accent"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Bluetooth",
+  "codepoint": "U+E702",
+  "meaning": "Bluetooth",
+  "styles": [
+   "regular"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Wifi",
+  "codepoint": "U+E701",
+  "meaning": "Wi-Fi",
+  "styles": [
+   "regular",
+   "accent"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Battery10",
+  "codepoint": "U+E83F",
+  "meaning": "battery, nearly full",
+  "styles": [
+   "regular",
+   "filled",
+   "accent"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "BatteryCharging9",
+  "codepoint": "U+E83E",
+  "meaning": "battery, charging",
+  "styles": [
+   "regular",
+   "filled",
+   "accent"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "PowerButton",
+  "codepoint": "U+E7E8",
+  "meaning": "power",
+  "styles": [
+   "regular",
+   "accent"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Brightness",
+  "codepoint": "U+E706",
+  "meaning": "brightness (a sun). Its rays meet on a single pixel column and row, so it follows the above-left centring rule",
+  "styles": [
+   "regular",
+   "filled",
+   "accent"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Volume",
+  "codepoint": "U+E767",
+  "meaning": "volume; left-aligned like the rest of the volume family",
+  "styles": [
+   "regular",
+   "filled",
+   "accent"
+  ],
+  "mirror": true
+ },
+ {
+  "name": "Volume0",
+  "codepoint": "U+E992",
+  "meaning": "volume, off (a speaker with no waves); the speaker keeps its place in the volume family, so it is left-aligned by design",
+  "styles": [
+   "regular",
+   "filled"
+  ],
+  "mirror": true
+ },
+ {
+  "name": "Volume1",
+  "codepoint": "U+E993",
+  "meaning": "volume, medium (one wave); left-aligned like the rest of the volume family",
+  "styles": [
+   "regular",
+   "filled",
+   "accent"
+  ],
+  "mirror": true
+ },
+ {
+  "name": "Mute",
+  "codepoint": "U+E74F",
+  "meaning": "mute",
+  "styles": [
+   "regular",
+   "filled",
+   "accent"
+  ],
+  "mirror": true
+ },
+ {
+  "name": "Airplane",
+  "codepoint": "U+E709",
+  "meaning": "airplane mode",
+  "styles": [
+   "regular",
+   "filled"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "QuietHours",
+  "codepoint": "U+E708",
+  "meaning": "quiet hours, night (a moon)",
+  "styles": [
+   "regular",
+   "filled"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "MapPin",
+  "codepoint": "U+E707",
+  "meaning": "location (a map pin)",
+  "styles": [
+   "regular",
+   "filled",
+   "accent"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Microphone",
+  "codepoint": "U+E720",
+  "meaning": "microphone",
+  "styles": [
+   "regular",
+   "filled",
+   "accent"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Camera",
+  "codepoint": "U+E722",
+  "meaning": "camera",
+  "styles": [
+   "regular",
+   "filled",
+   "accent"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Speakers",
+  "codepoint": "U+E7F5",
+  "meaning": "speakers",
+  "styles": [
+   "regular",
+   "filled",
+   "accent"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Headphone",
+  "codepoint": "U+E7F6",
+  "meaning": "headphones",
+  "styles": [
+   "regular",
+   "filled"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "KeyboardClassic",
+  "codepoint": "U+E765",
+  "meaning": "keyboard",
+  "styles": [
+   "regular",
+   "filled",
+   "accent"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Mouse",
+  "codepoint": "U+E962",
+  "meaning": "a mouse",
+  "styles": [
+   "regular",
+   "filled",
+   "accent"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Project",
+  "codepoint": "U+EBC6",
+  "meaning": "project to a screen (a projector)",
+  "styles": [
+   "regular",
+   "filled",
+   "accent"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Ringer",
+  "codepoint": "U+EA8F",
+  "meaning": "notifications (a bell)",
+  "styles": [
+   "regular",
+   "filled",
+   "accent"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "ActionCenter",
+  "codepoint": "U+E91C",
+  "meaning": "the action centre (a message)",
+  "styles": [
+   "regular",
+   "filled",
+   "accent"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Feedback",
+  "codepoint": "U+ED15",
+  "meaning": "give feedback (a smiling speech bubble)",
+  "styles": [
+   "regular",
+   "filled",
+   "accent"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Lightbulb",
+  "codepoint": "U+EA80",
+  "meaning": "an idea (a light bulb)",
+  "styles": [
+   "regular",
+   "filled",
+   "accent"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Color",
+  "codepoint": "U+E790",
+  "meaning": "colour (a drop)",
+  "styles": [
+   "regular",
+   "filled",
+   "accent"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Font",
+  "codepoint": "U+E8D2",
+  "meaning": "fonts (a letter A)",
+  "styles": [
+   "regular",
+   "accent"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Emoji",
+  "codepoint": "U+E899",
+  "meaning": "emoji (a smiling face)",
+  "styles": [
+   "regular",
+   "filled",
+   "accent"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "LocaleLanguage",
+  "codepoint": "U+F2B7",
+  "meaning": "language (a letter A beside a script character)",
+  "styles": [
+   "regular",
+   "accent"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Globe",
+  "codepoint": "U+E774",
+  "meaning": "the internet, a globe",
+  "styles": [
+   "regular",
+   "filled"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "DeveloperTools",
+  "codepoint": "U+EC7A",
+  "meaning": "developer tools (a terminal prompt)",
+  "styles": [
+   "regular",
+   "filled",
+   "accent"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Shop",
+  "codepoint": "U+E719",
+  "meaning": "the store (a shopping bag)",
+  "styles": [
+   "regular",
+   "filled"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "SignOut",
+  "codepoint": "U+F3B1",
+  "meaning": "sign out",
+  "styles": [
+   "regular",
+   "accent"
+  ],
+  "mirror": true
+ },
+ {
+  "name": "Diagnostic",
+  "codepoint": "U+E9D9",
+  "meaning": "diagnostics (a pulse)",
+  "styles": [
+   "regular",
+   "filled",
+   "accent"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Calculator",
+  "codepoint": "U+E8EF",
+  "meaning": "calculator",
+  "styles": [
+   "regular",
+   "filled",
+   "accent"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Repair",
+  "codepoint": "U+E90F",
+  "meaning": "repair (a wrench)",
+  "styles": [
+   "regular",
+   "filled"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Document",
+  "codepoint": "U+E8A5",
+  "meaning": "a document",
+  "styles": [
+   "regular",
+   "filled"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Page",
+  "codepoint": "U+E7C3",
+  "meaning": "a page",
+  "styles": [
+   "regular",
+   "filled"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "OpenFolderHorizontal",
+  "codepoint": "U+ED25",
+  "meaning": "an open folder",
+  "styles": [
+   "regular",
+   "filled",
+   "accent"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "NewFolder",
+  "codepoint": "U+E8F4",
+  "meaning": "a new folder",
+  "styles": [
+   "regular",
+   "filled",
+   "accent"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "MoveToFolder",
+  "codepoint": "U+E8DE",
+  "meaning": "move into a folder",
+  "styles": [
+   "regular",
+   "filled",
+   "accent"
+  ],
+  "mirror": true
+ },
+ {
+  "name": "ZipFolder",
+  "codepoint": "U+F012",
+  "meaning": "a compressed (zip) file",
+  "styles": [
+   "regular",
+   "filled",
+   "accent"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Video",
+  "codepoint": "U+E714",
+  "meaning": "a video",
+  "styles": [
+   "regular",
+   "filled",
+   "accent"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "MusicNote",
+  "codepoint": "U+EC4F",
+  "meaning": "music (notes)",
+  "styles": [
+   "regular",
+   "filled",
+   "accent"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Library",
+  "codepoint": "U+E8F1",
+  "meaning": "a library (books)",
+  "styles": [
+   "regular",
+   "filled",
+   "accent"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "HardDrive",
+  "codepoint": "U+EDA2",
+  "meaning": "a drive",
+  "styles": [
+   "regular",
+   "filled",
+   "accent"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "USB",
+  "codepoint": "U+E88E",
+  "meaning": "a USB device (a USB-A plug)",
+  "styles": [
+   "regular",
+   "filled",
+   "accent"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Network",
+  "codepoint": "U+E968",
+  "meaning": "a network",
+  "styles": [
+   "regular",
+   "filled",
+   "accent"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Cloud",
+  "codepoint": "U+E753",
+  "meaning": "the cloud",
+  "styles": [
+   "regular",
+   "filled"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Mail",
+  "codepoint": "U+E715",
+  "meaning": "mail",
+  "styles": [
+   "regular",
+   "filled",
+   "accent"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "CellPhone",
+  "codepoint": "U+E8EA",
+  "meaning": "a phone",
+  "styles": [
+   "regular",
+   "filled",
+   "accent"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "List",
+  "codepoint": "U+EA37",
+  "meaning": "a list",
+  "styles": [
+   "regular"
+  ],
+  "mirror": true
+ },
+ {
+  "name": "BulletedList",
+  "codepoint": "U+E8FD",
+  "meaning": "a bulleted list",
+  "styles": [
+   "regular",
+   "accent"
+  ],
+  "mirror": true
+ },
+ {
+  "name": "ViewAll",
+  "codepoint": "U+E8A9",
+  "meaning": "view all",
+  "styles": [
+   "regular",
+   "filled"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "GridView",
+  "codepoint": "U+F0E2",
+  "meaning": "grid view. Three equal squares with 1 px gaps cannot divide the 20 px box evenly, so at 20 px the grid sits 1 px above-left of centre",
+  "styles": [
+   "regular",
+   "filled"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Tiles",
+  "codepoint": "U+ECA5",
+  "meaning": "tiles view",
+  "styles": [
+   "regular",
+   "filled"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "PreviewLink",
+  "codepoint": "U+E8A1",
+  "meaning": "the preview pane",
+  "styles": [
+   "regular",
+   "filled",
+   "accent"
+  ],
+  "mirror": true
+ },
+ {
+  "name": "OpenWith",
+  "codepoint": "U+E7AC",
+  "meaning": "open with another app",
+  "styles": [
+   "regular",
+   "filled",
+   "accent"
+  ],
+  "mirror": true
+ },
+ {
+  "name": "Recent",
+  "codepoint": "U+E823",
+  "meaning": "recent (a clock)",
+  "styles": [
+   "regular",
+   "filled",
+   "accent"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Home",
+  "codepoint": "U+E80F",
+  "meaning": "home",
+  "styles": [
+   "regular",
+   "filled"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Play",
+  "codepoint": "U+E768",
+  "meaning": "play",
+  "styles": [
+   "regular",
+   "filled"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Pause",
+  "codepoint": "U+E769",
+  "meaning": "pause",
+  "styles": [
+   "regular",
+   "filled"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Stop",
+  "codepoint": "U+E71A",
+  "meaning": "stop",
+  "styles": [
+   "regular",
+   "filled"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "RepeatAll",
+  "codepoint": "U+E8EE",
+  "meaning": "repeat all",
+  "styles": [
+   "regular",
+   "accent"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Shuffle",
+  "codepoint": "U+E8B1",
+  "meaning": "shuffle",
+  "styles": [
+   "regular",
+   "accent"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Bold",
+  "codepoint": "U+E8DD",
+  "meaning": "bold text. The Bold glyph is drawn with 2 px strokes by definition",
+  "styles": [
+   "regular"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Italic",
+  "codepoint": "U+E8DB",
+  "meaning": "italic text",
+  "styles": [
+   "regular"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Underline",
+  "codepoint": "U+E8DC",
+  "meaning": "underlined text",
+  "styles": [
+   "regular",
+   "accent"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "AlignLeft",
+  "codepoint": "U+E8E4",
+  "meaning": "align left",
+  "styles": [
+   "regular"
+  ],
+  "mirror": true
+ },
+ {
+  "name": "AlignCenter",
+  "codepoint": "U+E8E3",
+  "meaning": "align centre",
+  "styles": [
+   "regular"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "AlignRight",
+  "codepoint": "U+E8E2",
+  "meaning": "align right",
+  "styles": [
+   "regular"
+  ],
+  "mirror": true
+ },
+ {
+  "name": "FontSize",
+  "codepoint": "U+E8E9",
+  "meaning": "font size (a large and a small A)",
+  "styles": [
+   "regular",
+   "accent"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "Highlight",
+  "codepoint": "U+E7E6",
+  "meaning": "highlight (a marker)",
+  "styles": [
+   "regular",
+   "filled",
+   "accent"
+  ],
+  "mirror": false
+ },
+ {
+  "name": "CalculatorBackspace",
+  "codepoint": "U+E94F",
+  "meaning": "backspace, delete the last digit",
+  "styles": [
+   "regular"
+  ],
+  "mirror": false
+ }
+]

@@ -1,0 +1,13 @@
+{
+  "name": "BadNeed",
+  "label": "Bad Need",
+  "version": "0.1.0",
+  "tier": 0,
+  "opens": [],
+  "needs": [
+    {
+      "id": "UPPER_BAD",
+      "what": "Valid description for a bad identifier."
+    }
+  ]
+}

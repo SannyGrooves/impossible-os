@@ -13,6 +13,7 @@ Reviewed and approved as load-bearing on 2026-07-16 (CLAUDE.md dependency gate).
 | miniz | 11.0.2 (`MZ_VERSION`) | https://github.com/richgel999/miniz | MIT | `38525b91` (2026-06-20) |
 | Mbed TLS | 3.6.2 (`MBEDTLS_VERSION_NUMBER 0x03060200`) | https://github.com/Mbed-TLS/mbedtls | Apache-2.0 OR GPL-2.0-or-later | `38525b91` (2026-06-20) |
 | cJSON | 1.7.18 (`CJSON_VERSION_{MAJOR,MINOR,PATCH}`) | https://github.com/DaveGamble/cJSON | MIT | `389812e6` (2026-03-27) |
+| Impossible SDK | 0.1.0 (`IMPOSSIBLE_SDK_VERSION`), commit `4014b384d4ce9a3bf67bea71c2ae3a9f6f92fb06`, tree `1b5f45e3731b0e87bca5818c7e14cca400ba1d96` | https://github.com/SannyGrooves/ImpossibleSDK (fork of https://github.com/rizonesoft/ImpossibleSDK) | MIT, its bundled notices in `licenses/` | 2026-12-21, imported at `src/libs/impossible-sdk/` by `scripts/imports.py --pull`; `todo/imports.json` pins it |
 | ACPICA | 20260408 (`ACPI_CA_VERSION`) | https://github.com/acpica/acpica | Intel ACPI CA OR BSD-3-Clause OR GPL-2.0 (BSD arm taken) | `077d74a4` (2026-08-17), vendored at `src/kernel/acpica/` |
 | Monocypher | 4.0.2 (source header banner; no version macro) | https://monocypher.org | BSD-2-Clause OR CC0-1.0 | `99910014` (2026-06-12) |
 | markdown-it-py | 3.0.0 (`markdown_it.__version__`) | https://github.com/executablebooks/markdown-it-py (PyPI wheel) | MIT | 2026-09-27, vendored at `tools/vendor/markdown_it/` (host tool, not in the image) |

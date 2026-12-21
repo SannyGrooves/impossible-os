@@ -1,0 +1,985 @@
+[
+  {
+    "id": "good-minimal",
+    "expect": "pass",
+    "data": {
+      "name": "Demo",
+      "label": "Demo",
+      "version": "0.1.0",
+      "tier": 0,
+      "opens": [],
+      "needs": []
+    }
+  },
+  {
+    "id": "good-tier-6",
+    "expect": "pass",
+    "data": {
+      "name": "Demo",
+      "label": "Demo",
+      "version": "0.1.0",
+      "tier": 6,
+      "opens": [],
+      "needs": []
+    }
+  },
+  {
+    "id": "good-semver-large",
+    "expect": "pass",
+    "data": {
+      "name": "Demo",
+      "label": "Demo",
+      "version": "12.34.56",
+      "tier": 0,
+      "opens": [],
+      "needs": []
+    }
+  },
+  {
+    "id": "good-explicit-entry",
+    "expect": "pass",
+    "data": {
+      "name": "Demo",
+      "label": "Demo",
+      "version": "0.1.0",
+      "tier": 0,
+      "opens": [],
+      "needs": [],
+      "entry": "demo-tool.exe"
+    }
+  },
+  {
+    "id": "good-icon-ico",
+    "expect": "pass",
+    "data": {
+      "name": "Demo",
+      "label": "Demo",
+      "version": "0.1.0",
+      "tier": 0,
+      "opens": [],
+      "needs": [],
+      "icon": "assets/app.ico"
+    }
+  },
+  {
+    "id": "good-icon-png",
+    "expect": "pass",
+    "data": {
+      "name": "Demo",
+      "label": "Demo",
+      "version": "0.1.0",
+      "tier": 0,
+      "opens": [],
+      "needs": [],
+      "icon": "icons/256/app.png"
+    }
+  },
+  {
+    "id": "good-icon-bmp",
+    "expect": "pass",
+    "data": {
+      "name": "Demo",
+      "label": "Demo",
+      "version": "0.1.0",
+      "tier": 0,
+      "opens": [],
+      "needs": [],
+      "icon": "app.bmp"
+    }
+  },
+  {
+    "id": "good-publisher",
+    "expect": "pass",
+    "data": {
+      "name": "Demo",
+      "label": "Demo",
+      "version": "0.1.0",
+      "tier": 0,
+      "opens": [],
+      "needs": [],
+      "publisher": "Impossible Software"
+    }
+  },
+  {
+    "id": "good-opens-strings",
+    "expect": "pass",
+    "data": {
+      "name": "Demo",
+      "label": "Demo",
+      "version": "0.1.0",
+      "tier": 0,
+      "opens": [
+        ".txt",
+        ".md",
+        ".tar.gz"
+      ],
+      "needs": []
+    }
+  },
+  {
+    "id": "good-opens-object",
+    "expect": "pass",
+    "data": {
+      "name": "Demo",
+      "label": "Demo",
+      "version": "0.1.0",
+      "tier": 0,
+      "opens": [
+        {
+          "ext": ".pdf",
+          "label": "PDF Document",
+          "icon": "assets/pdf.ico"
+        }
+      ],
+      "needs": []
+    }
+  },
+  {
+    "id": "good-opens-mixed",
+    "expect": "pass",
+    "data": {
+      "name": "Demo",
+      "label": "Demo",
+      "version": "0.1.0",
+      "tier": 0,
+      "opens": [
+        ".png",
+        {
+          "ext": ".jpg",
+          "label": "JPEG"
+        }
+      ],
+      "needs": []
+    }
+  },
+  {
+    "id": "good-needs-basic",
+    "expect": "pass",
+    "data": {
+      "name": "Demo",
+      "label": "Demo",
+      "version": "0.1.0",
+      "tier": 0,
+      "opens": [],
+      "needs": [
+        {
+          "id": "demo-queue",
+          "what": "Need a system queue service for background jobs."
+        }
+      ]
+    }
+  },
+  {
+    "id": "good-needs-fallback",
+    "expect": "pass",
+    "data": {
+      "name": "Demo",
+      "label": "Demo",
+      "version": "0.1.0",
+      "tier": 0,
+      "opens": [],
+      "needs": [
+        {
+          "id": "demo-print",
+          "what": "Vector printing through OS spooler.",
+          "fallback": "Export PDF and print manually."
+        }
+      ]
+    }
+  },
+  {
+    "id": "good-heliograph-exact",
+    "expect": "pass",
+    "data": {
+      "name": "Heliograph",
+      "label": "Heliograph",
+      "version": "0.0.0",
+      "tier": 0,
+      "opens": [],
+      "needs": [
+        {
+          "id": "heliograph-queue",
+          "what": "The OS Neon driver takes its next job with helio take --kind request --lane neon-a --json, not a queue folder."
+        }
+      ]
+    }
+  },
+  {
+    "id": "good-multi-program",
+    "expect": "pass",
+    "data": {
+      "name": "Recto",
+      "label": "Recto",
+      "version": "1.0.0",
+      "needs": [],
+      "programs": [
+        {
+          "name": "Recto",
+          "entry": "Recto.exe",
+          "tier": 1,
+          "opens": [
+            {
+              "ext": ".pdf",
+              "label": "PDF"
+            }
+          ]
+        },
+        {
+          "name": "recto-cli",
+          "entry": "recto-cli.exe",
+          "tier": 0,
+          "opens": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "good-multi-empty-top-opens",
+    "expect": "pass",
+    "data": {
+      "name": "Office",
+      "label": "Office",
+      "version": "0.2.0",
+      "opens": [],
+      "needs": [],
+      "programs": [
+        {
+          "name": "Writer",
+          "entry": "Writer.exe",
+          "tier": 2,
+          "opens": [
+            ".odt"
+          ]
+        },
+        {
+          "name": "Calc",
+          "entry": "Calc.exe",
+          "tier": 2,
+          "opens": [
+            ".ods"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "bad-root-list",
+    "expect": "fail",
+    "expect_field": "$",
+    "data": []
+  },
+  {
+    "id": "bad-unknown-top-key",
+    "expect": "fail",
+    "expect_field": "extra",
+    "data": {
+      "name": "Demo",
+      "label": "Demo",
+      "version": "0.1.0",
+      "tier": 0,
+      "opens": [],
+      "needs": [],
+      "extra": 1
+    }
+  },
+  {
+    "id": "bad-missing-name",
+    "expect": "fail",
+    "expect_field": "name",
+    "data": {
+      "label": "Demo",
+      "version": "0.1.0",
+      "tier": 0,
+      "opens": [],
+      "needs": []
+    }
+  },
+  {
+    "id": "bad-name-lowercase",
+    "expect": "fail",
+    "expect_field": "name",
+    "data": {
+      "name": "demo",
+      "label": "Demo",
+      "version": "0.1.0",
+      "tier": 0,
+      "opens": [],
+      "needs": []
+    }
+  },
+  {
+    "id": "bad-name-too-short",
+    "expect": "fail",
+    "expect_field": "name",
+    "data": {
+      "name": "D",
+      "label": "Demo",
+      "version": "0.1.0",
+      "tier": 0,
+      "opens": [],
+      "needs": []
+    }
+  },
+  {
+    "id": "bad-name-dash",
+    "expect": "fail",
+    "expect_field": "name",
+    "data": {
+      "name": "My-App",
+      "label": "Demo",
+      "version": "0.1.0",
+      "tier": 0,
+      "opens": [],
+      "needs": []
+    }
+  },
+  {
+    "id": "bad-name-reserved-con",
+    "expect": "fail",
+    "expect_field": "name",
+    "data": {
+      "name": "CON",
+      "label": "Demo",
+      "version": "0.1.0",
+      "tier": 0,
+      "opens": [],
+      "needs": []
+    }
+  },
+  {
+    "id": "bad-name-reserved-nul",
+    "expect": "fail",
+    "expect_field": "name",
+    "data": {
+      "name": "Nul",
+      "label": "Demo",
+      "version": "0.1.0",
+      "tier": 0,
+      "opens": [],
+      "needs": []
+    }
+  },
+  {
+    "id": "bad-missing-label",
+    "expect": "fail",
+    "expect_field": "label",
+    "data": {
+      "name": "Demo",
+      "version": "0.1.0",
+      "tier": 0,
+      "opens": [],
+      "needs": []
+    }
+  },
+  {
+    "id": "bad-label-empty",
+    "expect": "fail",
+    "expect_field": "label",
+    "data": {
+      "name": "Demo",
+      "label": "",
+      "version": "0.1.0",
+      "tier": 0,
+      "opens": [],
+      "needs": []
+    }
+  },
+  {
+    "id": "bad-label-whitespace",
+    "expect": "fail",
+    "expect_field": "label",
+    "data": {
+      "name": "Demo",
+      "label": " Demo ",
+      "version": "0.1.0",
+      "tier": 0,
+      "opens": [],
+      "needs": []
+    }
+  },
+  {
+    "id": "bad-label-newline",
+    "expect": "fail",
+    "expect_field": "label",
+    "data": {
+      "name": "Demo",
+      "label": "Demo\nApp",
+      "version": "0.1.0",
+      "tier": 0,
+      "opens": [],
+      "needs": []
+    }
+  },
+  {
+    "id": "bad-missing-version",
+    "expect": "fail",
+    "expect_field": "version",
+    "data": {
+      "name": "Demo",
+      "label": "Demo",
+      "tier": 0,
+      "opens": [],
+      "needs": []
+    }
+  },
+  {
+    "id": "bad-version-two-part",
+    "expect": "fail",
+    "expect_field": "version",
+    "data": {
+      "name": "Demo",
+      "label": "Demo",
+      "version": "1.0",
+      "tier": 0,
+      "opens": [],
+      "needs": []
+    }
+  },
+  {
+    "id": "bad-version-leading-zero",
+    "expect": "fail",
+    "expect_field": "version",
+    "data": {
+      "name": "Demo",
+      "label": "Demo",
+      "version": "01.0.0",
+      "tier": 0,
+      "opens": [],
+      "needs": []
+    }
+  },
+  {
+    "id": "bad-version-prerelease",
+    "expect": "fail",
+    "expect_field": "version",
+    "data": {
+      "name": "Demo",
+      "label": "Demo",
+      "version": "1.0.0-rc1",
+      "tier": 0,
+      "opens": [],
+      "needs": []
+    }
+  },
+  {
+    "id": "bad-missing-tier",
+    "expect": "fail",
+    "expect_field": "tier",
+    "data": {
+      "name": "Demo",
+      "label": "Demo",
+      "version": "0.1.0",
+      "opens": [],
+      "needs": []
+    }
+  },
+  {
+    "id": "bad-tier-bool",
+    "expect": "fail",
+    "expect_field": "tier",
+    "data": {
+      "name": "Demo",
+      "label": "Demo",
+      "version": "0.1.0",
+      "tier": true,
+      "opens": [],
+      "needs": []
+    }
+  },
+  {
+    "id": "bad-tier-string",
+    "expect": "fail",
+    "expect_field": "tier",
+    "data": {
+      "name": "Demo",
+      "label": "Demo",
+      "version": "0.1.0",
+      "tier": "1",
+      "opens": [],
+      "needs": []
+    }
+  },
+  {
+    "id": "bad-tier-unknown",
+    "expect": "fail",
+    "expect_field": "tier",
+    "data": {
+      "name": "Demo",
+      "label": "Demo",
+      "version": "0.1.0",
+      "tier": 99,
+      "opens": [],
+      "needs": []
+    }
+  },
+  {
+    "id": "bad-entry-not-exe",
+    "expect": "fail",
+    "expect_field": "entry",
+    "data": {
+      "name": "Demo",
+      "label": "Demo",
+      "version": "0.1.0",
+      "tier": 0,
+      "opens": [],
+      "needs": [],
+      "entry": "demo.bin"
+    }
+  },
+  {
+    "id": "bad-entry-slash",
+    "expect": "fail",
+    "expect_field": "entry",
+    "data": {
+      "name": "Demo",
+      "label": "Demo",
+      "version": "0.1.0",
+      "tier": 0,
+      "opens": [],
+      "needs": [],
+      "entry": "bin/demo.exe"
+    }
+  },
+  {
+    "id": "bad-entry-backslash",
+    "expect": "fail",
+    "expect_field": "entry",
+    "data": {
+      "name": "Demo",
+      "label": "Demo",
+      "version": "0.1.0",
+      "tier": 0,
+      "opens": [],
+      "needs": [],
+      "entry": "bin\\demo.exe"
+    }
+  },
+  {
+    "id": "bad-entry-ads",
+    "expect": "fail",
+    "expect_field": "entry",
+    "data": {
+      "name": "Demo",
+      "label": "Demo",
+      "version": "0.1.0",
+      "tier": 0,
+      "opens": [],
+      "needs": [],
+      "entry": "demo.exe:stream"
+    }
+  },
+  {
+    "id": "bad-entry-reserved",
+    "expect": "fail",
+    "expect_field": "entry",
+    "data": {
+      "name": "Demo",
+      "label": "Demo",
+      "version": "0.1.0",
+      "tier": 0,
+      "opens": [],
+      "needs": [],
+      "entry": "COM1.exe"
+    }
+  },
+  {
+    "id": "bad-icon-traversal",
+    "expect": "fail",
+    "expect_field": "icon",
+    "data": {
+      "name": "Demo",
+      "label": "Demo",
+      "version": "0.1.0",
+      "tier": 0,
+      "opens": [],
+      "needs": [],
+      "icon": "../secret.ico"
+    }
+  },
+  {
+    "id": "bad-icon-backslash",
+    "expect": "fail",
+    "expect_field": "icon",
+    "data": {
+      "name": "Demo",
+      "label": "Demo",
+      "version": "0.1.0",
+      "tier": 0,
+      "opens": [],
+      "needs": [],
+      "icon": "assets\\app.ico"
+    }
+  },
+  {
+    "id": "bad-icon-drive",
+    "expect": "fail",
+    "expect_field": "icon",
+    "data": {
+      "name": "Demo",
+      "label": "Demo",
+      "version": "0.1.0",
+      "tier": 0,
+      "opens": [],
+      "needs": [],
+      "icon": "C:app.ico"
+    }
+  },
+  {
+    "id": "bad-icon-ext",
+    "expect": "fail",
+    "expect_field": "icon",
+    "data": {
+      "name": "Demo",
+      "label": "Demo",
+      "version": "0.1.0",
+      "tier": 0,
+      "opens": [],
+      "needs": [],
+      "icon": "assets/app.exe"
+    }
+  },
+  {
+    "id": "bad-icon-trailing-dot",
+    "expect": "fail",
+    "expect_field": "icon",
+    "data": {
+      "name": "Demo",
+      "label": "Demo",
+      "version": "0.1.0",
+      "tier": 0,
+      "opens": [],
+      "needs": [],
+      "icon": "assets./app.ico"
+    }
+  },
+  {
+    "id": "bad-publisher-empty",
+    "expect": "fail",
+    "expect_field": "publisher",
+    "data": {
+      "name": "Demo",
+      "label": "Demo",
+      "version": "0.1.0",
+      "tier": 0,
+      "opens": [],
+      "needs": [],
+      "publisher": ""
+    }
+  },
+  {
+    "id": "bad-opens-no-dot",
+    "expect": "fail",
+    "expect_field": "opens[0]",
+    "data": {
+      "name": "Demo",
+      "label": "Demo",
+      "version": "0.1.0",
+      "tier": 0,
+      "opens": [
+        "png"
+      ],
+      "needs": []
+    }
+  },
+  {
+    "id": "bad-opens-uppercase",
+    "expect": "fail",
+    "expect_field": "opens[0]",
+    "data": {
+      "name": "Demo",
+      "label": "Demo",
+      "version": "0.1.0",
+      "tier": 0,
+      "opens": [
+        ".PNG"
+      ],
+      "needs": []
+    }
+  },
+  {
+    "id": "bad-opens-backslash",
+    "expect": "fail",
+    "expect_field": "opens[0]",
+    "data": {
+      "name": "Demo",
+      "label": "Demo",
+      "version": "0.1.0",
+      "tier": 0,
+      "opens": [
+        ".a\\b"
+      ],
+      "needs": []
+    }
+  },
+  {
+    "id": "bad-opens-dup-mixed",
+    "expect": "fail",
+    "expect_field": "opens[1]",
+    "data": {
+      "name": "Demo",
+      "label": "Demo",
+      "version": "0.1.0",
+      "tier": 0,
+      "opens": [
+        ".pdf",
+        {
+          "ext": ".pdf",
+          "label": "PDF"
+        }
+      ],
+      "needs": []
+    }
+  },
+  {
+    "id": "bad-opens-obj-unknown",
+    "expect": "fail",
+    "expect_field": "opens[0]",
+    "data": {
+      "name": "Demo",
+      "label": "Demo",
+      "version": "0.1.0",
+      "tier": 0,
+      "opens": [
+        {
+          "ext": ".pdf",
+          "extra": "x"
+        }
+      ],
+      "needs": []
+    }
+  },
+  {
+    "id": "bad-needs-id-no-dash",
+    "expect": "fail",
+    "expect_field": "needs[0].id",
+    "data": {
+      "name": "Demo",
+      "label": "Demo",
+      "version": "0.1.0",
+      "tier": 0,
+      "opens": [],
+      "needs": [
+        {
+          "id": "demoqueue",
+          "what": "Valid description text."
+        }
+      ]
+    }
+  },
+  {
+    "id": "bad-needs-id-upper",
+    "expect": "fail",
+    "expect_field": "needs[0].id",
+    "data": {
+      "name": "Demo",
+      "label": "Demo",
+      "version": "0.1.0",
+      "tier": 0,
+      "opens": [],
+      "needs": [
+        {
+          "id": "Demo-queue",
+          "what": "Valid description text."
+        }
+      ]
+    }
+  },
+  {
+    "id": "bad-needs-id-dup",
+    "expect": "fail",
+    "expect_field": "needs[1].id",
+    "data": {
+      "name": "Demo",
+      "label": "Demo",
+      "version": "0.1.0",
+      "tier": 0,
+      "opens": [],
+      "needs": [
+        {
+          "id": "demo-one",
+          "what": "First need item."
+        },
+        {
+          "id": "demo-one",
+          "what": "Second need item."
+        }
+      ]
+    }
+  },
+  {
+    "id": "bad-needs-what-pipe",
+    "expect": "fail",
+    "expect_field": "needs[0].what",
+    "data": {
+      "name": "Demo",
+      "label": "Demo",
+      "version": "0.1.0",
+      "tier": 0,
+      "opens": [],
+      "needs": [
+        {
+          "id": "demo-pipe",
+          "what": "Contains | pipe char"
+        }
+      ]
+    }
+  },
+  {
+    "id": "bad-needs-what-backtick",
+    "expect": "fail",
+    "expect_field": "needs[0].what",
+    "data": {
+      "name": "Demo",
+      "label": "Demo",
+      "version": "0.1.0",
+      "tier": 0,
+      "opens": [],
+      "needs": [
+        {
+          "id": "demo-tick",
+          "what": "Contains `backtick`"
+        }
+      ]
+    }
+  },
+  {
+    "id": "bad-needs-what-short",
+    "expect": "fail",
+    "expect_field": "needs[0].what",
+    "data": {
+      "name": "Demo",
+      "label": "Demo",
+      "version": "0.1.0",
+      "tier": 0,
+      "opens": [],
+      "needs": [
+        {
+          "id": "demo-short",
+          "what": "abc"
+        }
+      ]
+    }
+  },
+  {
+    "id": "bad-needs-fallback-pipe",
+    "expect": "fail",
+    "expect_field": "needs[0].fallback",
+    "data": {
+      "name": "Demo",
+      "label": "Demo",
+      "version": "0.1.0",
+      "tier": 0,
+      "opens": [],
+      "needs": [
+        {
+          "id": "demo-fb",
+          "what": "Valid need text.",
+          "fallback": "Bad | fallback"
+        }
+      ]
+    }
+  },
+  {
+    "id": "bad-multi-cross-opens-dup",
+    "expect": "fail",
+    "expect_field": "programs[1].opens[0]",
+    "data": {
+      "name": "Recto",
+      "label": "Recto",
+      "version": "1.0.0",
+      "needs": [],
+      "programs": [
+        {
+          "name": "Recto",
+          "entry": "Recto.exe",
+          "tier": 1,
+          "opens": [
+            ".pdf"
+          ]
+        },
+        {
+          "name": "recto-cli",
+          "entry": "recto-cli.exe",
+          "tier": 0,
+          "opens": [
+            {
+              "ext": ".pdf"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "bad-entry-space",
+    "expect": "fail",
+    "expect_field": "entry",
+    "data": {
+      "name": "Demo",
+      "label": "Demo",
+      "version": "0.1.0",
+      "tier": 0,
+      "opens": [],
+      "needs": [],
+      "entry": "My App.exe"
+    }
+  },
+  {
+    "id": "bad-icon-superscript-com",
+    "expect": "fail",
+    "expect_field": "icon",
+    "data": {
+      "name": "Demo",
+      "label": "Demo",
+      "version": "0.1.0",
+      "tier": 0,
+      "opens": [],
+      "needs": [],
+      "icon": "COM¹.png"
+    }
+  },
+  {
+    "id": "bad-label-c1-control",
+    "expect": "fail",
+    "expect_field": "label",
+    "data": {
+      "name": "Demo",
+      "label": "AB",
+      "version": "0.1.0",
+      "tier": 0,
+      "opens": [],
+      "needs": []
+    }
+  },
+  {
+    "id": "bad-needs-foreign-prefix",
+    "expect": "fail",
+    "expect_field": "needs[0].id",
+    "data": {
+      "name": "Demo",
+      "label": "Demo",
+      "version": "0.1.0",
+      "tier": 0,
+      "opens": [],
+      "needs": [
+        {
+          "id": "other-queue",
+          "what": "Borrowed need from another package."
+        }
+      ]
+    }
+  },
+  {
+    "id": "bad-label-line-sep",
+    "expect": "fail",
+    "expect_field": "label",
+    "data": {
+      "name": "Demo",
+      "label": "A B",
+      "version": "0.1.0",
+      "tier": 0,
+      "opens": [],
+      "needs": []
+    }
+  }
+]

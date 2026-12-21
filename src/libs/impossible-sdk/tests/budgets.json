@@ -1,0 +1,16 @@
+{
+  "unit": "cycles_per_pixel",
+  "scenes": {
+    "fill": 25.0,
+    "rounded": 40.0,
+    "shadow": 250.0,
+    "layers": 900.0,
+    "buttons_100": 1200.0
+  },
+  "glyph_cache_scroll": {
+    "fixture": "tests/fixtures/scroll.txt",
+    "cache_bytes": 4194304,
+    "scroll_lines": 1000,
+    "max_miss_ratio": 0.01
+  }
+}

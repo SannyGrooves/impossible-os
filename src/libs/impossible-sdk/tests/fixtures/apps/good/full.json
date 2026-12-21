@@ -1,0 +1,24 @@
+{
+  "name": "Photos",
+  "label": "Photos",
+  "version": "1.2.3",
+  "tier": 2,
+  "entry": "Photos.exe",
+  "icon": "assets/photos.ico",
+  "publisher": "Impossible Software",
+  "opens": [
+    ".png",
+    {
+      "ext": ".jpg",
+      "label": "JPEG Image",
+      "icon": "assets/jpg.ico"
+    }
+  ],
+  "needs": [
+    {
+      "id": "photos-thumbnails",
+      "what": "Provide shell thumbnail handler registration for image types.",
+      "fallback": "Render thumbnails inside the app browser only."
+    }
+  ]
+}

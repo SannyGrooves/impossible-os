@@ -1,0 +1,14 @@
+Add              gates: OK
+Cancel           gates: OK
+Settings         gates: OK
+Folder           gates: OK
+Copy             gates: OK
+Add              Astra: FIX
+    - Regular, 16 px and 20 px: the junction sits half a pixel above and left of centre. The right and bottom arms each extend one pixel farther than their opposites. Trim one pixel from the right and bottom tips at each size to give the plus four equal arms while keeping the strokes crisp.
+    - Regular, 16 px and 20 px: all four tips rasterize as solid square ends, losing the vector’s round caps. Preserve the cap curvature with coverage at the terminal pixels while keeping the straight sides pixel-aligned.
+Cancel           Astra: PASS
+Settings         Astra: FIX
+    - At 16 and 20 px, the filled gear has a solid centre dot inside a thin white ring. The dot closes the gear’s bore and makes the selected state read like a target, especially at 16 px. Knock out the entire centre disc up to the inner edge of the regular hub ring, preserving the outer silhouette.
+Folder           Astra: PASS
+Copy             Astra: PASS
+done

@@ -1,0 +1,301 @@
+Add              gates: OK
+Cancel           gates: OK
+ChevronDown      gates: OK
+Back             gates: OK
+Search           gates: OK
+Settings         gates: OK
+Folder           gates: OK
+Copy             gates: OK
+ChevronUp        gates: OK
+ChevronLeft      gates: OK
+ChevronRight     gates: OK
+ChevronDownMed   gates: OK
+ChevronUpMed     gates: OK
+ChevronLeftMed   gates: OK
+ChevronRightMed  gates: OK
+ChevronDownSmall gates: OK
+ChevronUpSmall   gates: OK
+ChevronLeftSmall gates: OK
+ChevronRightSmall gates: OK
+CaretLeftSolid8  gates: OK
+CaretRightSolid8 gates: OK
+CaretUpSolid8    gates: OK
+CaretDownSolid8  gates: OK
+Forward          gates: OK
+Up               gates: OK
+Down             gates: OK
+GlobalNavButton  gates: OK
+More             gates: OK
+CheckMark        gates: OK
+Accept           gates: OK
+CheckboxIndeterminate gates: OK
+RadioBullet      gates: OK
+CircleFill       gates: OK
+DashKey          gates: OK
+Asterisk         gates: OK
+Clear            gates: OK
+Contact          gates: OK
+People           gates: OK
+FavoriteStar     gates: OK
+FavoriteStarFill gates: OK
+Calendar         gates: OK
+AspectRatio      gates: OK
+Previous         gates: OK
+Next             gates: OK
+Picture          gates: OK
+Characters       gates: OK
+Info             gates: OK
+Unknown          gates: OK
+FastForward      gates: OK
+Rewind           gates: OK
+MiracastLogoSmall gates: OK
+PlaybackRate1x   gates: OK
+ScrollUpDown     gates: OK
+Subtitles        gates: OK
+SubtitlesAudio   gates: OK
+SkipBack10       gates: OK
+SkipForward30    gates: OK
+StatusCircleOuter gates: OK
+StatusCircleExclamation gates: OK
+StatusCircleErrorX gates: OK
+StatusCircleCheckmark gates: OK
+StatusCircleInfo gates: OK
+PlaySolid        gates: OK
+PauseBold        gates: OK
+BackSolidBold    gates: OK
+ForwardSolidBold gates: OK
+RevealPasswordMedium gates: OK
+ChromeClose      gates: OK
+ChromeMinimize   gates: OK
+ChromeMaximize   gates: OK
+ChromeRestore    gates: OK
+ChromeBack       gates: OK
+FullScreen       gates: OK
+BackToWindow     gates: OK
+Pin              gates: OK
+Unpin            gates: OK
+NewWindow        gates: OK
+OpenInNewWindow  gates: OK
+TaskView         gates: OK
+Remove           gates: OK
+Delete           gates: OK
+Edit             gates: OK
+Save             gates: OK
+SaveAs           gates: OK
+Cut              gates: OK
+Paste            gates: OK
+Undo             gates: OK
+Redo             gates: OK
+Rename           gates: OK
+Share            gates: OK
+Sync             gates: OK
+Refresh          gates: OK
+Download         gates: OK
+Upload           gates: OK
+Filter           gates: OK
+Sort             gates: OK
+ZoomIn           gates: OK
+ZoomOut          gates: OK
+Print            gates: OK
+Send             gates: OK
+Link             gates: OK
+Attach           gates: OK
+Tag              gates: OK
+Flag             gates: OK
+Heart            gates: OK
+HeartFill        gates: OK
+Like             gates: OK
+View             gates: OK
+Hide             gates: OK
+SelectAll        gates: OK
+ClearSelection   gates: OK
+Lock             gates: OK
+Unlock           gates: OK
+Shield           gates: OK
+Permissions      gates: OK
+Help             gates: OK
+Warning          gates: OK
+Error            gates: OK
+Completed        gates: OK
+Important        gates: OK
+Clock            gates: OK
+History          gates: OK
+Add              Astra: PASS
+Cancel           Astra: PASS
+ChevronDown      Astra: FIX
+    - Regular, 16 px and 20 px: the left tip has a 1 px margin and the right tip has a 2 px margin, leaving the V narrow and its vertex half a pixel left of centre. Extend the right tip to the live-area edge and mirror the diagonals about the true centreline, with a two-pixel-wide bottom row.
+    - Regular, 16 px and 20 px: the V sits 1 px high, with 4 px above and 6 px below at 16 px, and 5 px above and 7 px below at 20 px. Move it down 1 px at both sizes.
+Back             Astra: PASS
+Search           Astra: PASS
+Settings         Astra: PASS
+Folder           Astra: PASS
+Copy             Astra: PASS
+ChevronUp        Astra: FIX
+    - Regular, 16 px and 20 px: the chevron leaves 1 px on the left and 2 px on the right. Its apex is half a pixel left of centre. Centre the apex at x=8 and x=10 respectively, and extend both arms equally to fill the 1..15 and 1..19 live areas while preserving the 45° slopes.
+ChevronLeft      Astra: FIX
+    - The regular chevron is one pixel short vertically at both sizes. Its top cap reaches y=1, but its bottom cap ends at y=14 at 16 px and y=18 at 20 px. Redraw the arms symmetrically about the horizontal midpoint so the lower cap reaches y=15 and y=19 respectively, preserving the 45° diagonals and 1-unit weight.
+ChevronRight     Astra: FIX
+    - Regular at 16 px and 20 px: the lower terminal stops at grid line 14 and 18 respectively, leaving twice as much space below the chevron as above it. Extend the silhouette to line 15 and 19 respectively, and recenter the tip vertically so the two arms remain equal at 45°.
+ChevronDownMed   Astra: PASS
+ChevronUpMed     Astra: PASS
+ChevronLeftMed   Astra: PASS
+ChevronRightMed  Astra: PASS
+ChevronDownSmall Astra: PASS
+ChevronUpSmall   Astra: PASS
+ChevronLeftSmall Astra: PASS
+ChevronRightSmall Astra: PASS
+CaretLeftSolid8  Astra: PASS
+CaretRightSolid8 Astra: PASS
+CaretUpSolid8    Astra: PASS
+CaretDownSolid8  Astra: PASS
+Forward          Astra: PASS
+Up               Astra: PASS
+Down             Astra: PASS
+GlobalNavButton  Astra: PASS
+More             Astra: PASS
+CheckMark        Astra: PASS
+Accept           Astra: PASS
+CheckboxIndeterminate Astra: PASS
+RadioBullet      Astra: PASS
+CircleFill       Astra: PASS
+DashKey          Astra: PASS
+Asterisk         Astra: PASS
+Clear            Astra: PASS
+Contact          Astra: PASS
+People           Astra: PASS
+FavoriteStar     Astra: FIX
+    - On the 16-unit grid, the left and right points extend slightly past the 1 and 15 live-area guides in both Regular and Filled. Pull the two outer tips inward equally until their rounded extents meet the guides, preserving the shared silhouette.
+FavoriteStarFill Astra: FIX
+    - In the regular style at 16 px, the left and right star tips stop about 0.35 px short of the x=1 and x=15 live-area guides, leaving both tips faint. Extend them symmetrically to the guides and retain their rounding. The 20 px tips already reach the intended width.
+Calendar         Astra: FIX
+    - In Filled at 16 px and 20 px, the horizontal header knockout is only 1 px high. Increase it to 2 px at both sizes, keeping its rounded ends and at least 1 px of solid fill above the date squares.
+AspectRatio      Astra: FIX
+    - At 20 px in all three styles, both inner corner marks are 4 px wide and 3 px tall. The extra horizontal pixel makes them look stretched beside the equal-arm marks at 16 px. Shorten each horizontal arm by 1 px at its free end, preserving the opposing corners and their alignment.
+Previous         Astra: PASS
+Next             Astra: PASS
+Picture          Astra: FIX
+    - At 16 px in Regular and Accent, the sun ring touches the inside of the right frame. Move the sun 1 px left so a full clear column separates the two shapes. Align the Filled sun knockout to the same centre.
+Characters       Astra: PASS
+Info             Astra: PASS
+Unknown          Astra: PASS
+FastForward      Astra: FIX
+    - At 16 px and 20 px in both Regular and Filled, the left stem has a 1 px outer margin while the right tip has 2 px. Widen the pair by 1 px to reach the right live-area guide. Keep the triangles equal and preserve at least 1 clear pixel between them.
+    - At both sizes in both styles, the pair has 1 px more space below than above. Centre the triangles vertically so the top and bottom margins match, keeping the diagonals at 45 degrees.
+Rewind           Astra: FIX
+    - At 16 px and 20 px, in both Regular and Filled, the left triangle starts at x=2 while the right triangle reaches the live-area edge. Move the left triangle 1 px left at each size. This centres the pair horizontally, fills the intended width and preserves both triangle shapes.
+MiracastLogoSmall Astra: FIX
+    - At 16 px in both Regular and Accent, the source dot crowds the inner wave. Their antialiased pixels touch along the diagonal, so the dot loses its distinct shape at true size. Move the dot half a grid unit down and left, toward the waves’ common centre, to leave a full pixel of clearance while preserving the wave spacing.
+PlaybackRate1x   Astra: FIX
+    - At 20 px in both Regular and Filled, the × stays 5 px tall, the same as at 16 px. It looks undersized beside the taller 1. Redraw it as a 6 × 6 px mark with 1 px diagonals, keeping its baseline aligned with the 1 and at least 1 px clear between them.
+    - At 20 px in both styles, the 1x label has one more clear row above it than below it. Extend the top of the 1 upward by 1 px and carry its angled flag with it. This centres the label vertically while preserving the baseline.
+ScrollUpDown     Astra: FIX
+    - Regular, 16 px and 20 px: the arrow is one pixel short vertically. The lower tip ends at grid line 14 at 16 px and 18 at 20 px. Move the lower arrowhead down 1 px and extend the shaft to meet it, preserving the head shape and the current centre column.
+Subtitles        Astra: PASS
+SubtitlesAudio   Astra: PASS
+SkipBack10       Astra: FIX
+    - At 16 px and 20 px, the Accent style colours both the curved back arrow and the “10”. Apply the accent colour only to the arrow and keep the numeral in the regular foreground colour on both light and dark backgrounds.
+SkipForward30    Astra: FIX
+    - At 16 px in Regular and Accent, the lower bowl of the 3 comes within half a pixel of the 0. Pull the bowl’s rightmost curve left by half a unit so the digits retain a full pixel of clearance.
+    - At 16 and 20 px in Accent, the 0 is blue while the 3 is neutral, splitting the number into two visual parts. Keep both digits neutral and apply the accent only to the clockwise arrow.
+StatusCircleOuter Astra: PASS
+StatusCircleExclamation Astra: PASS
+StatusCircleErrorX Astra: PASS
+StatusCircleCheckmark Astra: PASS
+StatusCircleInfo Astra: PASS
+PlaySolid        Astra: PASS
+PauseBold        Astra: PASS
+BackSolidBold    Astra: PASS
+ForwardSolidBold Astra: PASS
+RevealPasswordMedium Astra: PASS
+ChromeClose      Astra: PASS
+ChromeMinimize   Astra: PASS
+ChromeMaximize   Astra: PASS
+ChromeRestore    Astra: PASS
+ChromeBack       Astra: PASS
+FullScreen       Astra: PASS
+BackToWindow     Astra: PASS
+Pin              Astra: FIX
+    - At 16 px and 20 px, the accent style colours the entire pin. Apply the accent only to the needle that pierces the surface, and keep the head and flared base in the regular foreground colour.
+Unpin            Astra: PASS
+NewWindow        Astra: FIX
+    - At 16 px and 20 px in Regular, Filled and Accent, a blank row separates each end of the plus’s vertical stroke from its crossbar. At true size the action reads as a minus with stray dots. Join both stems to the crossbar to form one continuous plus, and keep the 1 px gap between the plus and the window.
+OpenInNewWindow  Astra: FIX
+    - In Regular and Accent, the window frame’s upper-left and two lower corners have stepped shoulders in the vector outline. Join each pair of straight runs with a tangent 1-unit-radius bend, preserving the crisp edges at 16 and 20 px.
+TaskView         Astra: FIX
+    - At 16 and 20 px in both styles, the two identical upright rectangles read as a split-view control. Use two staggered landscape window frames so the glyph reads as an overview of open windows. Leave a 1 px clear gap where the front window overlaps the rear, and preserve that silhouette in Filled.
+Remove           Astra: PASS
+Delete           Astra: FIX
+    - At 16 px in both styles, the handle opening is only 1 px tall. Raise the handle top by 1 px to give the opening 2 clear rows while keeping the lid in place.
+    - At 16 and 20 px in Filled, each vertical slot is an enclosed counter only 1 px wide. Widen both knockouts to 2 px, keeping them symmetric and preserving the outer silhouette.
+    - In the vector for both styles, each lower bin corner turns in two steps, leaving a visible shoulder where the side meets the base. Redraw each turn as one tangent 1-unit quarter-round and use that contour at both sizes.
+Edit             Astra: FIX
+    - At 16 and 20 px in all three styles, the lower-left writing end has a broad, square corner that makes the pencil read as a chisel tip. Taper the barrel into a distinct pencil point, keeping the same outer silhouette across styles.
+    - At 16 and 20 px in Accent, the blue stripe marks the rear cap seam. Move the accent to the writing tip and keep the cap seam in the foreground colour.
+Save             Astra: FIX
+    - At 16 and 20 px, the Filled upper-slot knockout cuts through the top edge, and the lower-label knockout cuts through the bottom edge. Both leave floating black rectangles and break the Regular silhouette. Stop the knockouts 1 px inside the body so the outer rim stays continuous.
+    - At 16 and 20 px, both blue feet of the Accent label overlap the black bottom rim. Cut the rim back by 1 px on either side of each foot so the accent part reads separately.
+SaveAs           Astra: FIX
+    - At 16 and 20 px in all three styles, the lower-left end of the pencil is square, with no visible nib. It reads as a diagonal bar. Taper that end to a distinct writing point and preserve the 1 px gap from the disk.
+    - At 16 and 20 px in Accent, the disk’s lower label outline is blue, including a small fragment on the bottom edge. Return the entire label outline to the disk colour so only the pencil carries the accent.
+Cut              Astra: FIX
+    - At 16 and 20 px in Regular and Accent, the blades merge into a solid knot at the pivot. Keep one blade continuous and cut back the other to leave 1 px of clearance on each side of the crossing.
+    - At 20 px in Regular and Accent, the blade tips have a 1 px top margin but the finger loops have a 2 px bottom margin. Lower the loops by 1 px and extend their joins so the scissors fill the 1..19 live area.
+Paste            Astra: FIX
+    - In Regular and Accent, the two clipboard shoulders have flat inner ends on the 16-unit vector. Round each end to a 0.5-unit radius while preserving the 1 px gap to the clip at both 16 and 20 px. The raster tips may still look square.
+Undo             Astra: PASS
+Redo             Astra: PASS
+Rename           Astra: FIX
+    - In Regular and Accent, both left corners of the 16-unit field outline have a visible step where the horizontal strokes meet the upright. Draw the field as one continuous 1-unit stroke with tangent, 1-unit-radius bends at both corners. Preserve the round ends on the open right side.
+Share            Astra: FIX
+    - In Regular and Accent at 16 and 20 px, the tray’s lower corners have a small shoulder where each upright meets the base. Draw the tray as one continuous 1-unit U-shaped stroke with tangent 1-unit-radius bends. Keep the round caps at the two open ends.
+Sync             Astra: FIX
+    - In Regular and Accent at 16 px and 20 px, the arrow pair is centred but undersized. Even its longer dimension leaves about half a pixel unused at each end at 16 px and a full pixel at 20 px. Expand the arrow paths evenly about the centre until the outer ink reaches the live-area bounds on the longer axis. Preserve the 1 px stroke and the arrowhead proportions.
+Refresh          Astra: FIX
+    - In Regular and Accent, the arrowhead reaches the top live-area guide, but the loop bottoms out at 14 instead of 15 at 16 px and at 18 instead of 19 at 20 px. Increase the loop’s diameter by 1 px at each size, keeping it circular and its top tangent joined to the arrowhead.
+Download         Astra: PASS
+Upload           Astra: PASS
+Filter           Astra: FIX
+    - In both Regular and Filled, the funnel mouth spans about 13 px at 16 px and 16.5 px at 20 px, short of the required 14 px and 18 px. Widen the mouth symmetrically to x=1..15 and x=1..19 respectively, and redraw the shoulders into the existing neck.
+Sort             Astra: PASS
+ZoomIn           Astra: PASS
+ZoomOut          Astra: PASS
+Print            Astra: FIX
+    - At 16 px and 20 px in all three styles, the housing’s lower corners run directly into the front output sheet. In Filled the sheet fuses with the housing, and in Accent the black stroke touches the blue outline. Keep the sheet and outer silhouette in place, and shorten each lower housing return to leave 1 clear pixel before the sheet.
+Send             Astra: FIX
+    - At 16 px in all three styles, the plane falls short of both horizontal live-area guides, especially at the nose. Extend the rear corners to x=1 and the nose to x=15, preserving the 1-unit outline and the fold on row 7.5. The 20 px drawing already reaches its guides.
+Link             Astra: PASS
+Attach           Astra: PASS
+Tag              Astra: FIX
+    - At 16 px and 20 px, the eyelet in Regular and Accent reads as a grey or blue dot. Its centre retains ink coverage. Adjust the eyelet at each size so its 1 px ring surrounds a fully clear 2 × 2 px counter, with antialiasing confined to the curved edges.
+Flag             Astra: PASS
+Heart            Astra: PASS
+HeartFill        Astra: FIX
+    - At 16 px in Regular, the heart spans x=1.5 to x=14.5, leaving the outermost pixels of both lobes faint. Scale the silhouette proportionally about its centre so the lobe extrema reach x=1 and x=15. The 20 px width already meets the live area.
+Like             Astra: FIX
+    - At 16 px in Regular, the cuff has only a 1 px interior width. Widen its counter to 2 px while retaining 1 px walls and the 1 px gap to the palm. Match the revised cuff silhouette in Filled.
+View             Astra: PASS
+Hide             Astra: FIX
+    - In Accent at 16 px and 20 px, both the slash and the iris are blue. Colour only the slash, which denotes the hide action, and return both iris arcs to the same foreground colour as the eye outline.
+SelectAll        Astra: PASS
+ClearSelection   Astra: PASS
+Lock             Astra: FIX
+    - At 20 px in all three styles, the keyhole stretches from a 2 × 2 square to a 2 × 3 vertical slot and sits half a pixel high in the lock body. Remove its top pixel row to give the regular mark, filled knockout and accent mark the same centred 2 × 2 shape.
+Unlock           Astra: FIX
+    - Accent, 16 and 20 px: The keyhole carries the accent, but it is the open shackle that signals “unlocked.” Colour the shackle and return the keyhole to the body outline colour.
+    - Regular, Filled and Accent, 20 px: The square keyhole at 16 px becomes a narrow 2 × 3 px slot. Use a centred 2 × 2 px detail at 20 px, including the knockout in Filled, to preserve its proportions.
+Shield           Astra: PASS
+Permissions      Astra: PASS
+Help             Astra: FIX
+    - At 16 px in Regular, Filled and Accent, the lower end of the question-mark hook straddles two columns and fades above the much stronger dot. Fit the short terminal to one pixel column and ease the bend into it, keeping the dot and circle centred.
+Warning          Astra: FIX
+    - At 16 px and 20 px in Regular, the exclamation stem is 2 px wide beside a 1 px triangle outline. Reduce the stem to one crisp pixel column, centre the dot on that column, and retain at least 1 px of clear space between them.
+Error            Astra: PASS
+Completed        Astra: PASS
+Important        Astra: FIX
+    - Regular, 16 px and 20 px. The stem is 2 px wide at both sizes. Reduce it to a 1 px stroke with round ends, centred on x=7.5 and x=9.5 respectively. Keep the dot on the same axis.
+    - Regular, 16 px and 20 px. The mark leaves 1 px above the stem and 2 px below the dot, placing it half a pixel high. Keep the top edge at y=1 and lower the dot by 1 px so its bottom edge reaches y=15 and y=19 respectively.
+Clock            Astra: PASS
+History          Astra: FIX
+    - At 16 and 20 px in Regular and Accent, the arrowhead’s outer wing crosses the left live-area guide. Shorten that wing so its rounded cap stays inside the guide while preserving the arrow tip and circular arc.
+    - At 16 and 20 px in Accent, the blue clock hands emphasize time. Move the accent to the counterclockwise arrowhead to identify the backward action, and return the hands to the foreground colour.
+done

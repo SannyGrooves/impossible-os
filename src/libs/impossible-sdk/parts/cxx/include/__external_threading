@@ -1,0 +1,3 @@
+// Forwarding header for libc++ external threading interface (canonical file in parts/cxx/__external_threading).
+#pragma once
+#include "../__external_threading"
