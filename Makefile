@@ -2254,3 +2254,9 @@ $(BUILD_DIR)/%.o: $(SRC_DIR)/%.asm
 # ============================================================================
 DEP_FILES := $(shell find $(BUILD_DIR) -name '*.d' 2>/dev/null)
 -include $(DEP_FILES)
+
+# Impossible SDK's portable parts, built with this OS's clang-19 and its kernel and user flags
+# (11-apps/TODO-15 section 2). Not part of the image yet: it proves they compile and stay self-contained.
+.PHONY: sdk-parts
+sdk-parts:
+	python3 scripts/sdk_parts.py

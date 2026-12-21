@@ -83,6 +83,7 @@ Impossible SDK is developed in its own repository and proved on Windows. This se
 Impossible SDK is developed in its own repository and proved on Windows. They arrive with §1. This section builds and tests here its formats, network and web readers, each a part without system calls where it can be. Programs use these parts; the OS's own vendored cJSON and miniz stay for the OS's own code, and TLS has one pin for both, Mbed TLS 3.6.2 (`todo/answers.md` Q182).
 
 - [ ] Build each part with the flags of this kernel and of user programs, and run its tests
+  - 2026-12-21: `scripts/sdk_parts.py` (`make sdk-parts`) compiles each of the 11 portable parts of the imported copy with clang-19 and the SDK's, the kernel's and user programs' flags; all build, and none calls anything outside its closure but `memcpy`, `memmove`, `memset` and `memcmp`. Their tests do not run here yet, so the item stays open
 - [ ] Show that no import of a built program is outside `abi/tiers.json`, and that this OS provides each function of the tiers its programs use
 - [ ] Propose what had to change here with `python3 scripts/imports.py --propose impossible-sdk`
 - [ ] Commit: `"libs: Impossible SDK's parts imported"`
