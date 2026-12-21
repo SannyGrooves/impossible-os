@@ -14,4 +14,4 @@ No version has been released. What `main` has so far:
 - The identity.
 - The documentation at sdk.impossibleos.co, made from the code.
 - `im_version()` and `IMPOSSIBLE_SDK_VERSION`.
-- `im_write` keeps its temporary file open until it is published and renames it through that handle, so no other program can replace, delete or write it by name first; a temporary file a stopped writer left behind no longer blocks the name. Tier 0 gains `SetFileInformationByHandle` for it.
+- `im_write` keeps its temporary file open until it is published and renames it through that handle, so no other program can replace, delete or write it by name first, or hold it so that its cleanup fails. Tier 0 gains `SetFileInformationByHandle` for it.

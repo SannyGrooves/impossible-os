@@ -514,11 +514,11 @@ static void delete_through(HANDLE file) {
 /* Shared atomic staged-write core used by both im_write and im_file_lock_write.
    Returns IM_EXISTS (with *stage_existed=true when non-NULL) if CREATE_NEW collided with an existing staging path.
    The staging file stays open from its creation to its publication, and is renamed, or deleted on failure, through
-   that handle: shared for reading only, so no other program can replace, delete or write it by name in between.
-   With reclaim, a staging file found at the name is deleted once and the name taken again: a live writer's file
-   refuses deletion, so one that can be deleted was left by a writer that stopped. */
+   that handle: shared for reading only, so no other program can replace, delete or write it by name in between,
+   and none can hold it so that its cleanup is refused. A file already at the staging name is never deleted: it may
+   be a stopped writer's, but it may as well be a file of someone else's that happens to have that name. */
 static im_result write_staged_file(const char *path, const char *stage_path, const void *data, size_t length,
-                                   bool replace, bool reclaim, bool *stage_existed) {
+                                   bool replace, bool *stage_existed) {
     if (stage_existed) *stage_existed = false;
     wchar_t *from = im_wide(stage_path);
     wchar_t *to = im_wide(path);
@@ -545,14 +545,8 @@ static im_result write_staged_file(const char *path, const char *stage_path, con
 #endif
 
     HANDLE file = CreateFileW(from, GENERIC_WRITE | DELETE, FILE_SHARE_READ, NULL, CREATE_NEW, 0, NULL);
-    DWORD open_error = file == INVALID_HANDLE_VALUE ? GetLastError() : 0;
-    if (file == INVALID_HANDLE_VALUE && reclaim && (open_error == ERROR_FILE_EXISTS || open_error == ERROR_ALREADY_EXISTS) &&
-        DeleteFileW(from)) {
-        file = CreateFileW(from, GENERIC_WRITE | DELETE, FILE_SHARE_READ, NULL, CREATE_NEW, 0, NULL);
-        open_error = file == INVALID_HANDLE_VALUE ? GetLastError() : 0;
-    }
     if (file == INVALID_HANDLE_VALUE) {
-        DWORD err = open_error;
+        DWORD err = GetLastError();
         if (err == ERROR_FILE_EXISTS || err == ERROR_ALREADY_EXISTS) {
             if (stage_existed) *stage_existed = true;
             result = IM_EXISTS;
@@ -637,7 +631,10 @@ static im_result write_staged_file(const char *path, const char *stage_path, con
             }
 #endif
             if (SetFileInformationByHandle(file, FileRenameInfo, rename_info, (DWORD)rename_size)) {
-                FlushFileBuffers(file); /* the rename's metadata, as MOVEFILE_WRITE_THROUGH did; the bytes are already flushed */
+                /* MOVEFILE_WRITE_THROUGH on one volume amounts to this: rename, then flush the handle, which commits
+                   the file's own record with its new name. The bytes were flushed before; the rename is visible either
+                   way, so a failed flush is not reported as a failed write. */
+                FlushFileBuffers(file);
                 result = IM_OK;
 #ifdef IM_FILE_TEST_HOOKS
                 ft_notify(IM_FILE_TX_AFTER_PUBLISH_BEFORE_RETURN, path, stage_path);
@@ -686,7 +683,7 @@ im_result im_write(const char *path, const void *data, size_t length, bool repla
         return IM_INVALID;
     }
     bool stage_existed = false;
-    im_result result = write_staged_file(path, temp.data, data, length, replace, true, &stage_existed);
+    im_result result = write_staged_file(path, temp.data, data, length, replace, &stage_existed);
     im_text_free(&temp);
     if (stage_existed && result == IM_EXISTS) return IM_FAILED; /* preserve legacy im_write CREATE_NEW collision -> IM_FAILED */
     return result;
@@ -1108,7 +1105,7 @@ im_result im_file_lock_write(im_file_lock *lock, const void *data, size_t length
             return IM_NO_MEMORY;
         }
         bool stage_existed = false;
-        r = write_staged_file(lock->path, stage.data, data, length, replace, false, &stage_existed);
+        r = write_staged_file(lock->path, stage.data, data, length, replace, &stage_existed);
         im_text_free(&stage);
         if (stage_existed && r == IM_EXISTS) continue;
         return r;

@@ -383,7 +383,7 @@ class FileStorageWindows(unittest.TestCase):
 
     def test_a_staging_file_is_held_until_it_is_published(self):
         """CD-1: no other program can replace, delete or write im_write's staging file by name before it is
-        published; a stopped writer's leftover is reclaimed and a live writer's staging file is left alone."""
+        published; a file already at the staging name is never deleted, and a live writer's is not taken."""
         with tempfile.TemporaryDirectory(prefix="fst_hold_") as td:
             rc, out, err = run_with_watchdog([str(self.exe), "stage-hold", td])
             self.assertEqual(rc, 0, f"stage-hold failed:\n{out}\n{err}")

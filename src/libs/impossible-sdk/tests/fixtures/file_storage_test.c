@@ -1335,8 +1335,8 @@ static int cmd_read_input_oom(void) {
 }
 
 /* CD-1 of the fork's report (todo/findings.md, im_write): between flushing its staging file and publishing it, a
-   writer must not let another program replace, delete or write that file by name; a leftover from a writer that
-   stopped must not block the name, and a live writer's staging file must not be taken. */
+   writer must not let another program replace, delete or write that file by name; a file already at the staging
+   name, a stopped writer's or anyone's, is never deleted, and a live writer's staging file is not taken. */
 typedef struct {
     int attack; /* 1 replace by name, 2 delete by name, 3 write by name */
     bool attack_succeeded;
@@ -1392,11 +1392,14 @@ static void test_stage_is_held_until_published(const char *root) {
     wchar_t *wstage = im_wide(stage);
     HANDLE left = CreateFileW(wstage, GENERIC_WRITE, 0, NULL, CREATE_NEW, 0, NULL);
     DWORD wrote = 0;
-    check(left != INVALID_HANDLE_VALUE && WriteFile(left, "old", 3, &wrote, NULL), "plant a stopped writer's leftover");
+    check(left != INVALID_HANDLE_VALUE && WriteFile(left, "old", 3, &wrote, NULL), "plant a file at the staging name");
     if (left != INVALID_HANDLE_VALUE) CloseHandle(left);
-    check(im_write(target, "after", 5u, true, "h") == IM_OK, "a stopped writer's leftover does not block the name");
-    check(bytes_eq(target, "after", 5u), "the write after a leftover is published");
-    check(!im_exists(stage), "no staging file remains after the reclaimed write");
+    check(im_write(target, "after", 5u, true, "h") == IM_FAILED, "a file at the staging name refuses the write");
+    check(bytes_eq(stage, "old", 3u), "a file at the staging name is never deleted or changed");
+    check(bytes_eq(target, "good-bytes", 10u), "the refused write leaves the target as it was");
+    check(DeleteFileW(wstage), "remove the planted file");
+    check(im_write(target, "after", 5u, true, "h") == IM_OK && bytes_eq(target, "after", 5u), "the name is free again");
+    check(!im_exists(stage), "no staging file remains after a write");
 
     HANDLE live = CreateFileW(wstage, GENERIC_WRITE | DELETE, FILE_SHARE_READ, NULL, CREATE_NEW, 0, NULL);
     check(live != INVALID_HANDLE_VALUE, "hold a live writer's staging file");
