@@ -8,6 +8,7 @@ from __future__ import annotations
 import json
 import os
 import shutil
+import struct
 import sys
 import tempfile
 import unittest
@@ -26,11 +27,48 @@ def write(path: str, data: bytes) -> str:
     return path
 
 
+def elf(vaddr: int = 0x800000, machine: int = 62, ptype: int = 1) -> bytes:
+    """A one-segment ELF64 executable header."""
+    return (b"\x7fELF\x02\x01\x01" + b"\0" * 9 + struct.pack("<HHIQQQIHHHHHH", 2, machine, 1, vaddr, 64, 0, 0, 64, 56, 1, 0, 0, 0)
+            + struct.pack("<IIQQQQQQ", ptype, 5, 0, vaddr, vaddr, 120, 0x1000, 0x1000))
+
+
+def pe(imports: dict | None = None, machine: int = 0x8664, chars: int = 0x22, subsystem: int = 3,
+       tail: bytes = b"") -> bytes:
+    """A PE32+ file with one section at RVA 0x1000 holding its import table."""
+    imports = imports or {}
+    base, body = 0x1000, bytearray(20 * (len(imports) + 1))
+    for i, (dll, names) in enumerate(imports.items()):
+        hints = []
+        for n in names:
+            hints.append(base + len(body))
+            body += b"\0\0" + n.encode() + b"\0"
+        nm = base + len(body)
+        body += dll.encode() + b"\0"
+        ilt = base + len(body)
+        body += struct.pack(f"<{len(hints) + 1}Q", *hints, 0)
+        struct.pack_into("<IIIII", body, 20 * i, ilt, 0, 0, nm, ilt)
+    opt = bytearray(112 + 16 * 8)
+    struct.pack_into("<H", opt, 0, 0x20B)
+    struct.pack_into("<H", opt, 68, subsystem)
+    if imports:
+        struct.pack_into("<II", opt, 120, base, len(body))
+    head = b"MZ" + b"\0" * 58 + struct.pack("<I", 64) + b"PE\0\0" \
+        + struct.pack("<HHIIIHH", machine, 1, 0, 0, 0, len(opt), chars) + bytes(opt) \
+        + b".rdata\0\0" + struct.pack("<IIII", len(body), base, len(body), 512) + b"\0" * 16
+    return head.ljust(512, b"\0") + bytes(body) + tail
+
+
+PNG = b"\x89PNG\r\n\x1a\n"
+
+
 class ProfileCase(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.mkdtemp(prefix="isoprof-")
         self.dir = os.path.join(self.tmp, "profile")
         self.out = os.path.join(self.tmp, "overlay")
+        self.sysroot = os.path.join(self.tmp, "sysroot")
+        self.info = os.path.join(self.tmp, "disk.info")
         os.makedirs(os.path.join(self.dir, "payload"))
 
     def tearDown(self):
@@ -42,7 +80,7 @@ class ProfileCase(unittest.TestCase):
 
     def compile(self, profile: dict) -> tuple[dict, list[str]]:
         self.save(profile)
-        report = prof.compile_profile(self.dir, self.out, REPO)
+        report = prof.compile_profile(self.dir, self.out, REPO, self.sysroot, self.info)
         with open(os.path.join(self.out, "Impossible", "Setup", "setup.ini"), encoding="ascii") as f:
             return report, f.read().splitlines()
 
@@ -56,30 +94,66 @@ class SniffTests(ProfileCase):
         return prof.sniff_installer(write(os.path.join(self.tmp, name), data))
 
     def test_silent_switches(self):
-        self.assertEqual(self.sniff("a.exe", b"MZ" + b"\0" * 64 + b"Nullsoft")["silent_args"], "/S")
-        inno = self.sniff("b.exe", b"MZ" + b"Inno Setup")
+        self.assertEqual(self.sniff("a.exe", pe(tail=b"Nullsoft"))["silent_args"], "/S")
+        inno = self.sniff("b.exe", pe(tail=b"Inno Setup"))
         self.assertEqual(inno["silent_args"], "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART")
-        self.assertEqual(self.sniff("c.exe", b"MZ InstallShield")["silent_args"], "/s")
-        self.assertEqual(self.sniff("d.exe", b"MZ WixBundle")["silent_args"], "/quiet /norestart")
-        plain = self.sniff("e.exe", b"MZ plain")
-        self.assertEqual((plain["action"], plain["silent_args"]), ("run", ""))
+        self.assertEqual(self.sniff("c.exe", pe(tail=b"InstallShield"))["silent_args"], "/s")
+        self.assertEqual(self.sniff("d.exe", pe(tail=b"WixBundle"))["silent_args"], "/quiet /norestart")
+        plain = self.sniff("e.exe", pe())
+        self.assertEqual((plain["action"], plain["silent_args"], plain["warning"]), ("run", "", ""))
 
     def test_native_and_deferred_formats(self):
-        self.assertEqual(self.sniff("x", b"\x7fELF....")["action"], "run")
+        self.assertEqual(self.sniff("x", elf())["action"], "run")
         self.assertEqual(self.sniff("y", b"EIF!....")["action"], "run")
         self.assertEqual(self.sniff("s.reg", b"REGEDIT4")["action"], "import")
         for name in ("b.bat", "c.CMD"):
             info = self.sniff(name, b"echo x")
-            self.assertEqual((info["action"], info["kind"]), ("run", "batch script"), name)
+            self.assertEqual((info["action"], info["kind"], info["warning"]), ("run", "batch script", ""), name)
         for name in ("p.ps1", "m.msi", "a.msix", "l.deb", "i.AppImage", "z.zip", "q.xyz"):
             info = self.sniff(name, b"text")
             self.assertEqual(info["action"], "defer", name)
             self.assertTrue(info["reason"], name)
 
+    def test_programs_the_loader_refuses_are_deferred(self):
+        for what, data, words in (
+                ("32-bit", pe(machine=0x14C), "32-bit"), ("arm", pe(machine=0xAA64), "ARM64"),
+                ("dll", pe(chars=0x2022), "DLL"), ("driver", pe(subsystem=11), "driver"),
+                ("web page", b"<!DOCTYPE html>", "not a program"), ("dos", b"MZ" + b"\0" * 200, "no PE header"),
+                ("cut short", b"MZ", "truncated"), ("linux", elf(vaddr=0x400000), "another system"),
+                ("dynamic", elf(ptype=3), "Linux runtime"), ("arm elf", elf(machine=183), "64-bit x86")):
+            with self.subTest(what):
+                info = self.sniff("t.exe", data)
+                self.assertEqual(info["action"], "defer")
+                self.assertIn(words, info["reason"])
+
+    def test_missing_windows_functions_are_a_warning(self):
+        ok = self.sniff("ok.exe", pe({"KERNEL32.dll": ["CloseHandle", "WriteFile"], "ntdll.dll": ["NtClose"]}))
+        self.assertEqual((ok["action"], ok["warning"]), ("run", ""))
+        bad = self.sniff("gui.exe", pe({"kernel32.dll": ["CloseHandle", "HeapAlloc"], "USER32.dll": ["MessageBoxW"]}))
+        self.assertEqual(bad["action"], "run")
+        self.assertIn("2 Windows functions", bad["warning"])
+        self.assertIn("user32.dll", bad["warning"])
+
+    def test_batch_commands_cmd_cannot_run_are_a_warning(self):
+        self.assertIn("line 2 uses 'if'", self.sniff("i.bat", b"@echo off\r\nif exist x echo y\r\n")["warning"])
+        self.assertEqual(self.sniff("k.bat", b":: note\r\nrem if\r\nformat\r\n")["warning"], "")
+
     def test_too_large_for_loader_is_deferred(self):
-        info = self.sniff("big.exe", b"MZ" + b"\0" * prof.EXEC_STAGE_MAX)
+        info = self.sniff("big.exe", pe(tail=b"\0" * prof.EXEC_STAGE_MAX))
         self.assertEqual(info["action"], "defer")
         self.assertIn("KiB", info["reason"])
+
+    def test_constants_match_the_sources(self):
+        def text(*p):
+            with open(os.path.join(REPO, *p), encoding="utf-8") as f:
+                return f.read()
+        self.assertIn("EXEC_KMALLOC_STAGE_MAX  (512u * 1024u)", text("include", "kernel", "exec.h"))
+        setup = text("user", "setup.c")
+        for name, value in (("PLAN_MAX", prof.PLAN_MAX), ("PATH_MAX_LEN", prof.SETUP_PATH_MAX),
+                            ("ARGV_MAX", prof.ARGS_MAX + 2)):
+            self.assertRegex(setup, rf"#define {name}\s+{value}\b")
+        self.assertIn("CloseHandle", prof._kernel_exports()["kernel32.dll"])
+        self.assertIn("NtClose", prof._kernel_exports()["ntdll.dll"])
 
 
 class RegTests(unittest.TestCase):
@@ -145,8 +219,8 @@ class CompileTests(ProfileCase):
     def test_full_profile(self):
         p = prof.empty_profile()
         p["apps"] = [
-            {"file": self.payload("payload/apps/tool.exe", b"\x7fELF" + b"\0" * 60), "label": "Tool", "args": "/q x"},
-            {"file": self.payload("payload/apps/setup.exe", b"MZ Nullsoft"), "label": "NSIS", "args": None},
+            {"file": self.payload("payload/apps/tool.exe", elf()), "label": "Tool", "args": "/q x"},
+            {"file": self.payload("payload/apps/setup.exe", pe(tail=b"Nullsoft")), "label": "NSIS", "args": None},
             {"file": self.payload("payload/apps/s.ps1", b"Write-Host"), "label": "Script", "args": None},
             {"file": self.payload("payload/apps/i.bat", b"@echo off\r\nver\r\n"), "label": "Batch", "args": None},
             {"file": self.payload("payload/apps/v.reg", b'REGEDIT4\n[HKEY_LOCAL_MACHINE\\SOFTWARE\\V]\n"A"="1"\n'),
@@ -198,7 +272,7 @@ class CompileTests(ProfileCase):
         p["apps"] = [{"file": "payload/apps/missing.exe", "label": "x", "args": None}]
         cases.append(("missing", p))
         p = prof.empty_profile()
-        p["apps"] = [{"file": self.payload("payload/apps/q.exe", b"\x7fELF"), "label": "x", "args": '"a b"'}]
+        p["apps"] = [{"file": self.payload("payload/apps/q.exe", elf()), "label": "x", "args": '/D="a b'}]
         cases.append(("quotes", p))
         p = prof.empty_profile()
         p["theme"]["accent"] = "red"
@@ -206,6 +280,18 @@ class CompileTests(ProfileCase):
         p = prof.empty_profile()
         p["theme"]["wallpaper"] = self.payload("payload/theme/w.gif", b"GIF89a")
         cases.append(("wallpaper type", p))
+        p = prof.empty_profile()
+        p["theme"]["wallpaper"] = self.payload("payload/theme/w.png", b"RIFF....WEBP")
+        cases.append(("wallpaper content", p))
+        p = prof.empty_profile()
+        p["apps"] = [{"file": self.payload("payload/apps/q.exe", elf()), "label": "x", "args": "a " * 30}]
+        cases.append(("too many arguments", p))
+        p = prof.empty_profile()
+        p["power"]["sleep_minutes"] = None
+        cases.append(("not a number", p))
+        p = prof.empty_profile()
+        p["apps"] = {}
+        cases.append(("wrong shape", p))
         p = prof.empty_profile()
         p["environment"] = [{"name": "Caf\u00e9", "value": "1", "scope": "system"}]
         cases.append(("non-ascii", p))
@@ -218,11 +304,76 @@ class CompileTests(ProfileCase):
                 with self.assertRaises(prof.ProfileError):
                     prof.compile_profile(self.dir, self.out, REPO)
 
+    def test_apps_switched_off_quotes_and_duplicates(self):
+        p = prof.empty_profile()
+        exe = self.payload("payload/apps/a.exe", elf())
+        p["name"] = "Sander\u2019s OS"
+        p["apps"] = [{"file": exe, "label": "Caf\u00e9", "args": '/D="C:\\My Apps" /q'},
+                     {"file": exe, "label": "Again", "args": None},
+                     {"file": "payload/apps/gone.exe", "label": "Off", "args": None, "enabled": False}]
+        report, lines = self.compile(p)
+        self.assertIn('run C:\\Impossible\\Setup\\Apps\\a.exe|/D="C:\\My Apps" /q|Cafe', lines)
+        self.assertEqual((len(report["apps"]), report["skipped"]), (2, 1))
+        self.assertTrue(any("installed twice" in w for w in report["warnings"]))
+        self.assertEqual(prof.split_args('/D="C:\\My Apps" /q', "x"), ["/D=C:\\My Apps", "/q"])
+
+    def test_long_names_keep_their_extension(self):
+        for name in ("n" * 100 + ".exe", "C:\\dir\\" + "x" * 80 + ".bat"):
+            got = prof.win_name(name)
+            self.assertLessEqual(len(got), prof.NAME_MAX)
+            self.assertEqual(got[-4:], name[-4:])
+        self.assertEqual(prof.win_name(".."), "file")
+
+    def test_reg_value_that_cannot_be_carried_is_left_out(self):
+        p = prof.empty_profile()
+        p["apps"] = [{"file": self.payload("payload/apps/v.reg", 'REGEDIT4\n[HKEY_LOCAL_MACHINE\\V]\n"A"="a|b"\n"B"="\u00e9"\n"C"="ok"\n'
+                                           .encode()), "label": "V", "args": None}]
+        report, lines = self.compile(p)
+        self.assertIn("reg HKLM|V|C|sz|ok", lines)
+        self.assertEqual(sum("left out" in w for w in report["warnings"]), 2)
+
+    def test_extra_files(self):
+        os.makedirs(os.path.join(self.sysroot, "Users", "Default"))
+        write(os.path.join(self.sysroot, "cmd.exe"), elf())
+        src = self.payload("payload/files/a.txt", b"hi")
+        p = prof.empty_profile()
+        p["files"] = [{"file": src, "dest": "c:/users/default/"}, {"file": src, "dest": "C:\\New\\b.txt"}]
+        report, _ = self.compile(p)
+        self.assertEqual([x["path"] for x in report["files"]], ["C:\\users\\default\\a.txt", "C:\\New\\b.txt"])
+        # Laid over the sysroot, so it takes the case the image already uses.
+        self.assertTrue(os.path.isfile(os.path.join(self.out, "Users", "Default", "a.txt")))
+        for dest in ("C:\\cmd.exe", "C:\\CMD.EXE\\x\\", "C:\\..\\x", "D:\\", "C:\\Impossible\\System32\\", "C:\\a|b", "C:\\a.\\"):
+            with self.subTest(dest), self.assertRaises(prof.ProfileError):
+                shutil.rmtree(self.out)
+                p["files"] = [{"file": src, "dest": dest}]
+                self.compile(p)
+
+    def test_open_command_program_is_checked(self):
+        write(os.path.join(self.sysroot, "cmd.exe"), elf())
+        p = prof.empty_profile()
+        p["defaults"]["file_types"] = [{"ext": ".txt", "command": "CMD /c echo %1"},
+                                       {"ext": ".log", "command": "C:\\notepad.exe %1"}]
+        report, _ = self.compile(p)
+        hits = [w for w in report["warnings"] if "is not in the image" in w]
+        self.assertEqual(len(hits), 1, hits)
+        self.assertIn(".log: C:\\notepad.exe", hits[0])
+
+    def test_space_is_checked(self):
+        os.makedirs(self.sysroot)
+        write(self.info, b"IXFS_SIZE=1048576\nIXFS_B_SIZE=2097152\n")
+        p = prof.empty_profile()
+        p["apps"] = [{"file": self.payload("payload/apps/a.zip", b"\0" * 900_000), "label": "x", "args": None}]
+        report, _ = self.compile(p)
+        self.assertLess(report["added_bytes"], report["free_bytes"])
+        self.payload("payload/apps/a.zip", b"\0" * 1_200_000)
+        with self.assertRaisesRegex(prof.ProfileError, "MiB free"):
+            self.compile(p)
+
     def test_name_collisions_are_renamed(self):
         p = prof.empty_profile()
         p["apps"] = [
-            {"file": self.payload("payload/apps/a/tool.exe", b"\x7fELF"), "label": "One", "args": None},
-            {"file": self.payload("payload/apps/b/TOOL.exe", b"\x7fELF"), "label": "Two", "args": None},
+            {"file": self.payload("payload/apps/a/tool.exe", elf()), "label": "One", "args": None},
+            {"file": self.payload("payload/apps/b/TOOL.exe", elf()), "label": "Two", "args": None},
         ]
         report, _ = self.compile(p)
         paths = [a["path"].lower() for a in report["apps"]]
