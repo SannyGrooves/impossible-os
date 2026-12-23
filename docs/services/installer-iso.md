@@ -1,4 +1,4 @@
-<!-- docs: covers=todo/10-platform-services/TODO-11-installer-iso.md sources=scripts/make-iso.sh,scripts/iso-studio.sh,scripts/test-iso-profile.sh,tools/iso-studio/iso_profile.py,tools/iso-studio/studio.py,tools/iso-studio/static/index.html,user/setup.c,scripts/test-iso-boot.sh,tools/hybrid-iso/hybrid_iso.py,scripts/release/build-image.sh,scripts/release/build-iso.sh,scripts/release/boot-test-iso.sh,scripts/release/verify-esp.sh,include/kernel/fs/gpt.h,src/kernel/fs/gpt.c,include/kernel/fs/fat32.h,include/kernel/fs/ixfs.h,include/kernel/drivers/blkdev.h,include/kernel/uefi_runtime.h,src/installer reviewed=2026-12-21 order=11 -->
+<!-- docs: covers=todo/10-platform-services/TODO-11-installer-iso.md sources=scripts/make-iso.sh,scripts/iso-studio.sh,scripts/test-iso-profile.sh,tools/iso-studio/iso_profile.py,tools/iso-studio/studio.py,tools/iso-studio/static/index.html,user/setup.c,user/include/ureg.h,scripts/test-iso-boot.sh,tools/hybrid-iso/hybrid_iso.py,scripts/release/build-image.sh,scripts/release/build-iso.sh,scripts/release/boot-test-iso.sh,scripts/release/verify-esp.sh,include/kernel/fs/gpt.h,src/kernel/fs/gpt.c,include/kernel/fs/fat32.h,include/kernel/fs/ixfs.h,include/kernel/drivers/blkdev.h,include/kernel/uefi_runtime.h,src/installer reviewed=2026-12-23 order=11 -->
 # Installer and ISO Build
 
 ## What is it?
@@ -73,23 +73,32 @@ The disk image carries the whole system in its populated IXFS partition. The ISO
 
 ## ISO Studio: apps and settings baked into the ISO
 
-`bash scripts/iso-studio.sh` starts a local web page at http://127.0.0.1:8642/ (`--port`, `--profile DIR`; the default profile is `iso-profiles/default/`, which git ignores). It edits a profile, a `profile.json` plus a `payload/` folder, and its Build tab runs `make-iso.sh --profile` to write `build/impossible-os-custom.iso`. From a shell: `bash scripts/make-iso.sh --profile iso-profiles/default [--boot-test]`.
+`bash scripts/iso-studio.sh` starts a local web page at http://127.0.0.1:8642/, or the next free port, and opens it in your browser (`--port`, `--no-open`, `--profile DIR`; the default profile is `iso-profiles/default/`, which git ignores). It edits a profile, a `profile.json` plus a `payload/` folder, and its Build tab runs `make-iso.sh --profile` to write `build/impossible-os-custom.iso`. The Build tab shows progress, has a Stop button, and ends with a download link, the path and the SHA-256. From a shell: `bash scripts/make-iso.sh --profile iso-profiles/default [--boot-test]`; `--check` in place of building only checks the profile and prints what it would do.
 
 | Tab | What it sets |
 | --- | --- |
-| Apps to install | Imported installers. `.exe` files are checked for NSIS, Inno Setup, InstallShield and WiX and given their silent switches (editable); ELF and EIF programs run; `.reg` files are imported as registry values; `.bat`/`.cmd` files run through `cmd.exe /c`; `.msi`, `.ps1`, MSIX and Linux packages are copied and recorded as deferred |
-| GitHub apps | A search bar over GitHub repositories (`GITHUB_TOKEN` raises the rate limit), a repository's releases and their assets; "Add to ISO" downloads the asset into the profile |
+| Apps to install | Installers dropped on the page, picked from a folder on this computer, or downloaded from a pasted `https://` link. Each can be switched off, renamed and moved up or down (they install top to bottom). Every file is checked as described below. NSIS, Inno Setup, InstallShield and WiX installers get their silent switches (editable, and `"..."` keeps spaces in one argument); ELF and EIF programs run; `.reg` files are imported as registry values; `.bat`/`.cmd` files run through `cmd.exe /c`; `.msi`, `.ps1`, MSIX and Linux packages are copied and recorded as deferred |
+| Extra files | Any file, with the folder or full path on `C:` it is copied to. System folders and files already in the image cannot be replaced |
+| GitHub apps | A search bar over GitHub repositories (best match, stars or recently updated; `GITHUB_TOKEN` raises the rate limit), a repository's releases and their files. The file that suits this OS best is marked, and the ones for other systems are folded away. "Add to ISO" downloads the file into the profile and checks its size and the SHA-256 GitHub publishes |
 | Theme editor | Dark or light, accent colour, transparency, wallpaper and fit, with a preview |
 | System icons | Replace any system icon with a PNG; it is scaled to every size and packed into `C:\Impossible\Icons\icons.ires` |
 | Default apps | Default browser and the program for each file extension |
 | Power, Audio, Package manager | Power and sleep buttons, power plan and timeouts; volume, mute, output and audio driver; default package manager and sources |
 | Registry & variables | System and user environment variables and any registry value |
 
-How it gets there: `tools/iso-studio/iso_profile.py` compiles the profile into an overlay (`C:\Impossible\Setup\setup.ini`, the installers under `Setup\Apps`, the wallpaper and icon pack), `make-iso.sh` lays it over a copy of the sysroot and refills both A/B system slots of a copy of the disk image, and the hybrid ISO is made from that. On the installed system's first boot `cmd.exe` starts `setup.exe /firstboot`, which writes every setting to the registry, runs each installer silently and waits for it, records the result of every item under `HKLM\SOFTWARE\Impossible\Setup`, and restarts once so settings read at boot take effect. It never runs twice.
+**Will it run?** The page and the build check each app the way the kernel's loaders do, so a program that cannot start is known before the ISO is built:
+
+- *installs silently*: a 64-bit program of at most 512 KiB, or a batch file.
+- *may not work*: a Windows program that calls functions the PE loader does not export yet (read from `src/kernel/pe.c`), or a batch file with a command `cmd.exe` does not have.
+- *kept, not run*: a 32-bit or ARM program, a DLL, a Linux program, a web page saved as `.exe`, a file over 512 KiB, or a format with no host yet.
+
+The check also refuses a profile that does not fit the free space of the system partition, and warns about duplicate apps and about an open command whose program is not in the image. The Apps tab offers to delete imported files nothing uses any more.
+
+How it gets there: `tools/iso-studio/iso_profile.py` compiles the profile into an overlay (`C:\Impossible\Setup\setup.ini`, the installers under `Setup\Apps`, the wallpaper and icon pack), `make-iso.sh` lays it over a copy of the sysroot and refills both A/B system slots of a copy of the disk image, and the hybrid ISO is made from that. On the installed system's first boot `cmd.exe` starts `setup.exe /firstboot`, which writes every setting to the registry, runs each installer silently and waits for it, records the result of every item under `HKLM\SOFTWARE\Impossible\Setup`, and restarts once so settings read at boot take effect. It never runs twice on a disk. Started as a CD, `C:` is read-only and the "already applied" mark cannot be kept, so setup applies the plan for that session, says so, and does not restart (before 2026-12-23 it restarted for ever). Exit codes 3010 and 1641 count as installed. `setup /status` lists what happened to each app.
 
 What takes effect today: apps that the OS can run (batch files included), the theme, wallpaper, icons, system environment variables, the power and sleep buttons, the default browser and file associations. `cmd.exe` opens a URL with the program its scheme's `UrlAssociations\<scheme>\UserChoice` ProgID names and any other file with `HKCR\<.ext>` -> ProgID -> `shell\open\command`, when the name is typed or given to `start`. Audio settings, the audio driver choice, the package manager and the power plan are stored in the registry where Windows keeps them, and take effect when the audio service, package manager and power manager read them; the page marks each one "stored". A Windows installer runs only if the PE loader accepts it, up to 512 KiB today.
 
-`bash scripts/test-iso-profile.sh` builds a fixture profile, boots the ISO twice in QEMU and checks that setup ran the program, deferred the script, restarted, and that the second boot has the profile's theme and does not run setup again.
+`bash scripts/test-iso-profile.sh` builds a fixture profile, boots the ISO twice in QEMU and checks that setup ran the program, deferred the script, restarted, and that the second boot has the profile's theme and does not run setup again; then it boots the ISO as a CD and checks that setup does not restart it. `python3 -m unittest discover -s tools/iso-studio` runs the host tests of the compiler and of the page's server.
 
 ## What is not implemented yet?
 

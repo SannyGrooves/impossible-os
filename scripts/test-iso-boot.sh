@@ -20,6 +20,8 @@
 #             FIRSTBOOT_EXPECT (newline separated) must appear in boot 1's
 #             log (a "[setup]" line, or any line written "1:<text>") or
 #             boot 2's log (anything else: what is read at boot).
+#             FIRSTBOOT_RESTART=0: the plan has no restart, so boot 1 must
+#             reach C:\> after setup instead.
 #
 # The disk leg boots a snapshot, so the ISO is never written.
 #
@@ -42,7 +44,7 @@ LEGS="both"
 while [ "$#" -gt 0 ]; do
     case "$1" in
         --leg) LEGS="${2:?--leg needs cd|disk|both}"; shift 2 ;;
-        -h|--help) sed -n '2,29p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+        -h|--help) sed -n '2,32p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
         -*) err "unknown arg: $1"; exit 2 ;;
         *) ISO="$1"; shift ;;
     esac
@@ -88,6 +90,14 @@ fi
 
 FAIL_PAT=("KERNEL PANIC" "ASSERT FAILED" "triple fault" "Double Fault" "[BOOT HALT]"
           "[CRIT] ExitBootServices failed" "[FAIL] Kernel ELF corrupt")
+
+# missing_markers <log>: the $PASS markers the log does not hold.
+missing_markers() {
+    local p
+    for p in "${PASS[@]}"; do
+        grep -qaF -- "$p" "$1" || printf "'%s' " "$p"
+    done
+}
 
 # boot_leg <name> <media args...>: PASS markers come from $PASS, extra
 # fail markers from $XFAIL; with WAIT_EXIT=1 a passing leg must then end
@@ -150,21 +160,25 @@ boot_leg() {
             return 0
         fi
         if ! kill -0 "$QEMU_PID" 2>/dev/null; then
-            err "$name leg: QEMU exited at ${i}s"
+            err "$name leg: QEMU exited at ${i}s without: $(missing_markers "$stripped")"
             tail -20 "$stripped" >&2
             return 1
         fi
     done
-    err "$name leg: timeout, did not see: ${PASS[*]}"
+    err "$name leg: timeout, did not see: $(missing_markers "$stripped")"
     tail -20 "$stripped" >&2
     return 1
 }
 
 rc=0
 if [ "$LEGS" = cd ] || [ "$LEGS" = both ]; then
+    # A restart here is a failure: setup on a read-only C: must not restart,
+    # or a profile ISO started as a CD restarts for ever.
     PASS=("Boot complete in" "A/B: mounted slot" 'C:\>')
+    XFAIL=("[setup] restarting")
     boot_leg cd -drive "id=cd0,file=$ISO,format=raw,if=none,media=cdrom,readonly=on" \
         -device ide-cd,drive=cd0,bus=ahci0.0 || rc=1
+    XFAIL=()
 fi
 if [ "$LEGS" = disk ] || [ "$LEGS" = both ]; then
     PASS=("Boot complete in" "A/B: mounted slot" 'C:\>')
@@ -185,6 +199,10 @@ if [ "$LEGS" = firstboot ]; then
     done <<< "${FIRSTBOOT_EXPECT:-}"
     PASS=("[setup] first-boot setup: applying" "[setup] done:" "${EXPECT1[@]}")
     WAIT_EXIT=1
+    if [ "${FIRSTBOOT_RESTART:-1}" = 0 ]; then
+        PASS+=('C:\>')
+        WAIT_EXIT=0
+    fi
     boot_leg firstboot1 -drive "id=d0,file=$disk,format=raw,if=none" \
         -device ide-hd,drive=d0,bus=ahci0.0 || rc=1
     if [ "$rc" = 0 ]; then

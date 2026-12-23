@@ -8929,6 +8929,12 @@ assert_exit_zero "boot-reliability self-test (classify/aggregate/schema)" \
 
 
 # ============================================================================
+# ISO Studio (profile compiler and the local page's server)
+# ============================================================================
+assert_exit_zero "ISO Studio host tests pass" \
+    python3 -m unittest discover -s "$REPO_ROOT/tools/iso-studio"
+
+# ============================================================================
 # Boot-timeline offline renderer (boot diagnostics: timeline export formats)
 # ============================================================================
 # tools/boot-timeline/ converts a captured boot-timeline.json into an SVG

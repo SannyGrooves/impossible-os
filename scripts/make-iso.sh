@@ -13,12 +13,14 @@
 # partition (tools/hybrid-iso/hybrid_iso.py), so the disk and the disc are
 # the same bytes and cannot drift. UEFI only; no legacy BIOS entry.
 #
-# Usage: bash scripts/make-iso.sh [--in IMG] [--out ISO] [--profile DIR] [--no-build] [--boot-test]
+# Usage: bash scripts/make-iso.sh [--in IMG] [--out ISO] [--profile DIR] [--check] [--no-build] [--boot-test]
 #   --in IMG      source GPT disk     (default build/system-disk.img)
 #   --out ISO     hybrid ISO to write (default build/impossible-os.iso)
 #   --profile DIR an ISO Studio profile (profile.json + payload/): its apps,
 #                 theme, icons and settings are baked into both IXFS slots and
 #                 applied by setup.exe on the first boot (tools/iso-studio)
+#   --check       only check the profile (with --profile) and print what it
+#                 would do; nothing is built or written
 #   --no-build    do not run scripts/build.sh first; the image must exist
 #   --boot-test   boot the result as a CD and as a disk (scripts/test-iso-boot.sh;
 #                 with --profile the disk check is the two-boot firstboot leg)
@@ -39,15 +41,17 @@ OUT_ISO="build/impossible-os.iso"
 DO_BUILD=1
 BOOT_TEST=0
 PROFILE=""
+CHECK=0
 
 while [ "$#" -gt 0 ]; do
     case "$1" in
         --in)        IN_IMG="${2:?--in needs a path}"; shift 2 ;;
         --out)       OUT_ISO="${2:?--out needs a path}"; shift 2 ;;
         --profile)   PROFILE="${2:?--profile needs a directory}"; shift 2 ;;
+        --check)     CHECK=1; shift ;;
         --no-build)  DO_BUILD=0; shift ;;
         --boot-test) BOOT_TEST=1; shift ;;
-        -h|--help)   sed -n '2,26p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+        -h|--help)   sed -n '2,28p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
         *) err "unknown arg: $1"; exit 2 ;;
     esac
 done
@@ -55,10 +59,36 @@ done
 command -v python3 >/dev/null || { err "missing tool: python3"; exit 2; }
 command -v sha256sum >/dev/null || { err "missing tool: sha256sum"; exit 2; }
 
+# compile_profile <overlay dir>: the profile's overlay, or its error.
+compile_profile() {
+    python3 -I tools/iso-studio/iso_profile.py "$PROFILE" --overlay "$1" --repo "$REPO_ROOT" \
+        --sysroot "$(dirname "$IN_IMG")/sysroot" --disk-info "$IN_IMG.info"
+}
+if [ -n "$PROFILE" ]; then
+    [ -f "$PROFILE/profile.json" ] || { err "no profile.json in $PROFILE"; exit 2; }
+    # Check it before the build, so a mistake costs a second and not a build.
+    # The icon pack needs a tool the build makes, so a first build skips this.
+    if [ "$CHECK" = 1 ] || [ -x build/tools/irespack ]; then
+        PRECHECK="$(mktemp -d)"
+        if ! compile_profile "$PRECHECK/overlay"; then rm -rf "$PRECHECK"; exit 1; fi
+        rm -rf "$PRECHECK"
+    fi
+fi
+if [ "$CHECK" = 1 ]; then
+    [ -n "$PROFILE" ] || { err "--check needs --profile DIR"; exit 2; }
+    exit 0
+fi
+
 if [ "$DO_BUILD" = 1 ] && [ "$IN_IMG" = "build/system-disk.img" ]; then
-    note "building the system disk (scripts/build.sh)"
-    if ! bash scripts/build.sh >/dev/null 2>&1 || ! tail -1 build/build.log | grep -q '=== BUILD OK ==='; then
-        err "build failed; see build/build.log"
+    note "building the system disk (scripts/build.sh; a first build takes several minutes)"
+    # One progress line per 10%, from the build's own [n/total] bar.
+    if ! bash scripts/build.sh 2>&1 | tr '\r' '\n' | awk '
+            match($0, /[0-9]+\/[0-9]+ +[0-9]+%/) { split(substr($0, RSTART, RLENGTH), p, "/")
+                p[2] += 0; if (p[2] > 20) { d = int(p[1] * 10 / p[2])
+                    if (d > last) { last = d; printf "[make-iso] build %d%%\n", d * 10; fflush() } } }' >&2 \
+        || ! tail -1 build/build.log | grep -q '=== BUILD OK ==='; then
+        err "build failed; the end of build/build.log:"
+        tail -15 build/build.log >&2 || true
         exit 1
     fi
 fi
@@ -79,7 +109,6 @@ export SOURCE_DATE_EPOCH
 
 SRC_IMG="$IN_IMG"
 if [ -n "$PROFILE" ]; then
-    [ -f "$PROFILE/profile.json" ] || { err "no profile.json in $PROFILE"; exit 2; }
     [ -f "$IN_IMG.info" ] || { err "missing $IN_IMG.info (partition offsets from make-system-disk)"; exit 1; }
     SYSROOT_DIR="$(dirname "$IN_IMG")/sysroot"
     MKFS_IXFS="$(dirname "$IN_IMG")/tools/mkfs-ixfs"
@@ -87,7 +116,7 @@ if [ -n "$PROFILE" ]; then
     WORK="$(mktemp -d "$(dirname "$OUT_ISO")/make-iso-profile.XXXXXX")"
     trap 'rm -rf "$WORK"' EXIT
     note "compiling profile $PROFILE"
-    python3 -I tools/iso-studio/iso_profile.py "$PROFILE" --overlay "$WORK/overlay" --repo "$REPO_ROOT" || exit 1
+    compile_profile "$WORK/overlay" || exit 1
     cp -a "$SYSROOT_DIR" "$WORK/sysroot"
     cp -a "$WORK/overlay/." "$WORK/sysroot/"
     cp --sparse=always "$IN_IMG" "$WORK/disk.img"
@@ -118,7 +147,11 @@ fi
 if [ "$BOOT_TEST" = 1 ]; then
     if [ -n "$PROFILE" ]; then
         # A profile ISO runs setup.exe (and may restart) before C:\> on
-        # its first disk boot, so its disk check is the two-boot leg.
+        # its first disk boot, so its disk check is the two-boot leg. A
+        # plan without `reboot` goes on to the prompt instead of restarting.
+        FIRSTBOOT_RESTART=0
+        grep -qx reboot "$WORK/overlay/Impossible/Setup/setup.ini" && FIRSTBOOT_RESTART=1
+        export FIRSTBOOT_RESTART
         bash scripts/test-iso-boot.sh "$OUT_ISO" --leg cd || exit 1
         bash scripts/test-iso-boot.sh "$OUT_ISO" --leg firstboot || exit 1
     else

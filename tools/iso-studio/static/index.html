@@ -88,7 +88,17 @@
             max-height: 420px; overflow: auto; font: 12px/1.45 Consolas, "Cascadia Mono", monospace; white-space: pre-wrap; }
   .savebar { position: fixed; right: 24px; bottom: 20px; display: flex; gap: 10px; align-items: center;
              background: var(--pane); border: 1px solid var(--line); border-radius: var(--radius);
-             padding: 10px 14px; box-shadow: 0 8px 24px #0006; }
+             padding: 10px 14px; box-shadow: 0 8px 24px #0006; max-width: min(640px, calc(100vw - 48px)); }
+  .bad { color: var(--bad); } .warn { color: var(--warn); }
+  .tag.missing { color: var(--bad); }
+  tr.off td:not(:first-child):not(:last-child) { opacity: .45; }
+  button:disabled { opacity: .5; cursor: default; }
+  a { color: var(--accent); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .drop.busy { cursor: progress; }
+  progress { width: 100%; height: 6px; accent-color: var(--accent); }
+  .list { max-height: 320px; overflow: auto; }
+  .nowrap { white-space: nowrap; }
   .hidden { display: none !important; }
   .switch { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
 </style>
@@ -100,16 +110,24 @@
 </nav>
 <main id="main"></main>
 <div class="savebar"><span id="status" class="muted">Loading...</span>
-  <button class="b p" onclick="save()">Save</button></div>
+  <button class="b p" title="Ctrl+S" onclick="save()">Save</button></div>
+<datalist id="programs"></datalist>
+<datalist id="switches"><option value="/S">NSIS</option>
+  <option value="/VERYSILENT /SUPPRESSMSGBOXES /NORESTART">Inno Setup</option>
+  <option value="/s">InstallShield</option><option value="/quiet /norestart">WiX, MSI</option>
+  <option value="--silent">Squirrel, Electron</option></datalist>
 
 <script>
 "use strict";
 const TABS = [
-  ["apps", "Apps to install"], ["github", "GitHub apps"], ["theme", "Theme editor"],
+  ["apps", "Apps to install"], ["files", "Extra files"], ["github", "GitHub apps"], ["theme", "Theme editor"],
   ["icons", "System icons"], ["defaults", "Default apps"], ["power", "Power"],
   ["audio", "Audio"], ["packages", "Package manager"], ["registry", "Registry & variables"],
   ["build", "Build ISO"]];
-let P = null, INFO = [], COVERAGE = [], ICONS = [], tab = "apps", dirty = false;
+let P = null, INFO = [], COVERAGE = [], ICONS = [], PROGRAMS = [], UNUSED = [], tab = "apps", dirty = false;
+const mib = n => n >= 1048576 ? (n / 1048576).toFixed(1) + " MiB" : Math.ceil(n / 1024) + " KiB";
+const js = s => esc(JSON.stringify(s));   // a string argument inside an onclick="..."
+const baseName = f => String(f || "").split("/").pop();
 
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -120,26 +138,41 @@ async function api(path, opt = {}) {
   return j;
 }
 function setStatus(t, cls = "muted") { const s = $("#status"); s.textContent = t; s.className = cls; }
-function touch() { dirty = true; setStatus("Unsaved changes"); }
+function touch() { dirty = true; edits++; setStatus("Unsaved changes"); }
 
+function take(j) {                     // everything but the profile, which the page owns
+  INFO = j.app_info; COVERAGE = j.coverage; ICONS = j.icons; PROGRAMS = j.programs; UNUSED = j.unused;
+  $("#programs").innerHTML = PROGRAMS.map(p => `<option value="${esc(p)} %1">`).join("");
+}
 async function load() {
   const j = await api("/api/profile");
-  P = j.profile; INFO = j.app_info; COVERAGE = j.coverage; ICONS = j.icons;
+  P = j.profile; take(j);
   $("#profname").textContent = j.dir;
   dirty = false; setStatus("Saved");
   render();
 }
-async function save() {
-  try {
-    const j = await api("/api/profile", {method: "PUT", headers: {"Content-Type": "application/json"},
-                                          body: JSON.stringify({profile: P})});
-    dirty = false;
-    if (j.ok) setStatus(`Saved - ${j.report.settings} settings, ${j.report.apps.length} apps`, "muted");
-    else setStatus("Saved, but: " + j.error, "muted");
-    const fresh = await api("/api/profile"); INFO = fresh.app_info;
-    if (tab === "apps") render();
-  } catch (e) { setStatus("Save failed: " + e.message); }
+let saving = Promise.resolve(true), edits = 0;
+function save() {                      // one at a time, so an older save never lands last
+  saving = saving.then(async () => {
+    try {
+      const at = edits;
+      const j = await api("/api/profile", {method: "PUT", headers: {"Content-Type": "application/json"},
+                                            body: JSON.stringify({profile: P})});
+      if (at === edits) dirty = false;
+      if (j.ok) setStatus(`Saved - ${j.report.settings} settings, ${j.report.apps.length} apps`);
+      else setStatus("Saved, but the ISO cannot be built yet: " + j.error, "warn");
+      take(await api("/api/profile"));
+      // Redraw for new app details, but never under someone's typing.
+      if (at === edits && tab === "apps" && !$("#main").contains(document.activeElement)) render();
+      return true;
+    } catch (e) { setStatus("Save failed: " + e.message, "bad"); return false; }
+  });
+  return saving;
 }
+window.addEventListener("keydown", e => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") { e.preventDefault(); save(); } });
+// A file dropped beside a drop zone must not replace the page.
+for (const ev of ["dragover", "drop"]) window.addEventListener(ev, e => e.preventDefault());
 window.addEventListener("beforeunload", e => { if (dirty) e.preventDefault(); });
 
 function render() {
@@ -167,63 +200,132 @@ function cov(name) {
   return `<div class="${cls}"><b>${c[1] === "stored" ? "Stored for later" : "Takes effect: " + c[1]}.</b> ${esc(c[2])}</div>`;
 }
 
-async function upload(kind, file) {
-  setStatus(`Uploading ${file.name}...`);
-  const j = await api(`/api/upload?kind=${kind}&name=${encodeURIComponent(file.name)}`,
-                      {method: "POST", body: file});
-  setStatus(`Uploaded ${file.name}`);
-  return j;
+function upload(kind, file, onpart) {
+  if (!file.size) return Promise.reject(new Error("the file is empty, or it is a folder"));
+  if (file.size > 2 ** 31) return Promise.reject(new Error("larger than 2 GiB"));
+  return new Promise((done, fail) => {
+    const x = new XMLHttpRequest();
+    x.open("POST", `/api/upload?kind=${kind}&name=${encodeURIComponent(file.name)}`);
+    x.upload.onprogress = e => onpart && e.lengthComputable && onpart(e.loaded / e.total);
+    x.onload = () => { let j = {}; try { j = JSON.parse(x.responseText); } catch { /* reported below */ }
+      x.status === 200 ? done(j) : fail(new Error(j.error || x.statusText || "upload failed")); };
+    x.onerror = () => fail(new Error("the studio did not answer; is it still running?"));
+    x.send(file);
+  });
 }
-function dropzone(id, kind, onfile, accept = "") {
-  return `<div class="drop" id="${id}">Drop files here or <u>browse</u>
+function dropzone(id, accept = "", hint = "") {
+  return `<div class="drop" id="${id}" role="button" tabindex="0">Drop files here or <u>browse</u>
+    ${hint ? `<div class="muted">${hint}</div>` : ""}
     <input type="file" multiple ${accept} class="hidden"></div>`;
+}
+/* Upload every file, one after the other. One that fails is reported and the
+   rest go on; `ondone` runs once at the end. */
+let uploading = false;
+async function uploadAll(kind, files, onfile, zone) {
+  files = [...files]; if (!files.length) return;
+  if (uploading) { setStatus("Wait for the running upload to finish", "warn"); return; }
+  uploading = true;
+  const failed = []; let ok = 0;
+  zone?.classList.add("busy");
+  for (const [i, f] of files.entries()) {
+    const at = files.length > 1 ? ` (${i + 1} of ${files.length})` : "";
+    setStatus(`Uploading ${f.name}${at}...`);
+    try {
+      const j = await upload(kind, f, p => setStatus(`Uploading ${f.name}${at}: ${Math.round(p * 100)}%`));
+      onfile(j, f); touch(); ok++;
+    } catch (e) { failed.push(`${f.name}: ${e.message}`); }
+  }
+  uploading = false; zone?.classList.remove("busy");
+  if (ok) { await save(); render(); }
+  if (failed.length) setStatus("Not added - " + failed.join("; "), "bad");
 }
 function wireDrop(id, kind, onfile) {
   const z = $("#" + id); if (!z) return;
   const fi = $("input", z);
-  z.onclick = () => fi.click();
-  fi.onchange = async () => { for (const f of fi.files) await onfile(await upload(kind, f), f); };
+  z.onclick = e => { if (e.target !== fi) fi.click(); };
+  z.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fi.click(); } };
+  fi.onchange = async () => { await uploadAll(kind, fi.files, onfile, z); fi.value = ""; };
   z.ondragover = e => { e.preventDefault(); z.classList.add("over"); };
   z.ondragleave = () => z.classList.remove("over");
-  z.ondrop = async e => { e.preventDefault(); z.classList.remove("over");
-    for (const f of e.dataTransfer.files) await onfile(await upload(kind, f), f); };
+  z.ondrop = e => { e.preventDefault(); z.classList.remove("over"); uploadAll(kind, e.dataTransfer.files, onfile, z); };
+}
+function addApp(j) { P.apps.push(j.app); INFO.push(j.info); touch(); }
+function verdict(a, inf) {
+  if (inf.missing) return ["missing", "file missing", "Remove it, or add the file again."];
+  if (a.enabled === false) return ["", "switched off", "Not put in the ISO."];
+  if (inf.action === "run") return inf.warning ? ["defer", "may not work", inf.warning] : ["run", "installs silently", ""];
+  if (inf.action === "import") return ["import", "imports settings", ""];
+  return ["defer", "kept, not run", inf.reason];
+}
+function moveApp(i, by) {
+  const to = i + by; if (to < 0 || to >= P.apps.length) return;
+  for (const l of [P.apps, INFO]) l.splice(to, 0, l.splice(i, 1)[0]);
+  touch(); render();
 }
 
 /* ---------------- views ---------------- */
 const VIEWS = {
 apps() {
+  const n = {run: 0, warn: 0, kept: 0};
   const rows = P.apps.map((a, i) => {
-    const inf = INFO[i] || {};
-    const act = inf.missing ? "missing" : inf.action;
-    return `<tr><td><input type="text" value="${esc(a.label)}" oninput="P.apps[${i}].label=this.value;touch()">
-        <div class="muted">${esc(a.file)}${a.repo ? " - from " + esc(a.repo) : ""}</div></td>
-      <td>${esc(inf.kind || "")}<div class="muted">${inf.size ? (inf.size / 1048576).toFixed(1) + " MiB" : ""}</div></td>
-      <td><span class="tag ${act}">${act === "run" ? "install silently" : act === "import" ? "import settings" : act}</span>
-        ${inf.reason ? `<div class="muted">${esc(inf.reason)}</div>` : ""}</td>
-      <td><input type="text" placeholder="${esc(inf.silent_args || "no arguments")}" value="${esc(a.args ?? "")}"
-        oninput="P.apps[${i}].args=this.value===''?null:this.value;touch()"></td>
-      <td><button class="x" title="Remove" onclick="P.apps.splice(${i},1);INFO.splice(${i},1);touch();render()">&#x2715;</button></td></tr>`;
+    const inf = INFO[i] || {}, [cls, text, why] = verdict(a, inf), off = a.enabled === false;
+    if (!off) n[inf.action === "import" || (inf.action === "run" && !inf.warning) ? "run" : inf.action === "run" ? "warn" : "kept"]++;
+    return `<tr class="${off ? "off" : ""}">
+      <td><input type="checkbox" aria-label="Install ${esc(a.label)}" ${off ? "" : "checked"}
+        onchange="P.apps[${i}].enabled=this.checked;touch();render()"></td>
+      <td><input type="text" aria-label="Name" value="${esc(a.label)}" oninput="P.apps[${i}].label=this.value;touch()">
+        <div class="muted">${esc(baseName(a.file))}${a.repo ? " - from " + esc(a.repo) : ""}</div></td>
+      <td>${esc(inf.kind || "")}<div class="muted">${inf.size ? mib(inf.size) : ""}</div></td>
+      <td><span class="tag ${cls}">${text}</span>${why ? `<div class="muted">${esc(why)}</div>` : ""}</td>
+      <td>${inf.action === "run" ? `<input type="text" list="switches" aria-label="Silent arguments"
+        placeholder="${esc(inf.silent_args || "none")}" value="${esc(a.args ?? "")}"
+        oninput="P.apps[${i}].args=this.value===''?null:this.value;touch()">` : `<span class="muted">not used</span>`}</td>
+      <td class="nowrap"><button class="x" title="Install earlier" ${i ? "" : "disabled"} onclick="moveApp(${i},-1)">&#x2191;</button>
+        <button class="x" title="Install later" ${i < P.apps.length - 1 ? "" : "disabled"} onclick="moveApp(${i},1)">&#x2193;</button>
+        <button class="x" title="Remove" onclick="P.apps.splice(${i},1);INFO.splice(${i},1);touch();render()">&#x2715;</button></td></tr>`;
   }).join("");
+  const spare = UNUSED.reduce((t, x) => t + x.size, 0);
   return `<h2>Apps to install</h2>
-  <p class="lead">Import installers. They are copied into the image and installed silently on the first boot
-    after the ISO is installed, before the desktop is used. Silent switches are detected (NSIS, Inno Setup,
-    InstallShield, WiX); type your own to override.</p>
-  ${dropzone("appdrop", "apps")}
-  <p class="muted">Accepted: .exe, .msi, .ps1, .bat/.cmd, .reg, .msix/.appx, ELF and EIF programs, .deb/.rpm/.AppImage, archives.</p>
-  <div class="card"><table><tr><th>App</th><th>Type</th><th>On first boot</th><th>Silent arguments</th><th></th></tr>
-  ${rows || `<tr><td colspan="5" class="muted">No apps yet.</td></tr>`}</table></div>
-  ${cov("Apps to install")}
-  <div class="note">What runs today: native programs (ELF, EIF and PE images the loader accepts, up to 512 KiB),
-    .reg files and batch files (.bat/.cmd, through cmd.exe /c: one command per line, no set/if/goto/for yet).
-    Windows installers are started and their result is recorded; an MSI, PowerShell script or Linux package is
-    kept on the disk and recorded as deferred under HKLM\\SOFTWARE\\Impossible\\Setup until its host exists.</div>`;
+  <p class="lead">Add installers. The ticked ones go into the ISO and install by themselves, top to bottom, on the
+    first boot. Each file is checked, so you see here whether this OS can start it.</p>
+  ${dropzone("appdrop", "", ".exe, .bat, .cmd, .reg, .msi, .ps1, .msix, ELF and EIF programs, Linux packages, archives")}
+  <div class="row" style="margin:12px 0"><button class="b" onclick="openLocal()">Pick from a folder...</button>
+    <input type="text" id="url" class="grow" style="width:auto" placeholder="or paste a download link (https://...)"
+      aria-label="Download link" onkeydown="if(event.key==='Enter')addUrl()">
+    <button class="b" id="urlb" onclick="addUrl()">Download</button></div>
+  <div class="card hidden" id="local"></div>
+  <div class="card">${P.apps.length ? `<p class="muted" style="margin-top:0">${n.run} ready, ${n.warn} may not work, ${n.kept} kept but not run</p>` : ""}
+  <table><tr><th></th><th>App</th><th>Type</th><th>On first boot</th><th>Silent arguments</th><th></th></tr>
+  ${rows || `<tr><td colspan="6" class="muted">No apps yet.</td></tr>`}</table></div>
+  ${UNUSED.length && !dirty ? `<div class="note">${UNUSED.length} imported file${UNUSED.length > 1 ? "s are" : " is"} no longer used (${mib(spare)}).
+    <button class="b" title="${esc(UNUSED.map(x => baseName(x.file)).join(", "))}" onclick="cleanUp()">Delete unused files</button></div>` : ""}
+  <div class="note">What can install today: 64-bit programs up to 512 KiB that only call functions this OS has, .reg files
+    and simple batch files. Most Windows installers are 32-bit or larger than that. They are kept on the disk and listed by
+    <code>setup /status</code> in the installed system.</div>`;
+},
+files() {
+  const rows = P.files.map((f, i) => `<tr><td>${esc(baseName(f.file))}</td>
+    <td><input type="text" aria-label="Folder or path on C:" value="${esc(f.dest)}" placeholder="C:\\"
+      oninput="P.files[${i}].dest=this.value;touch()"></td>
+    <td><button class="x" title="Remove" onclick="P.files.splice(${i},1);touch();render()">&#x2715;</button></td></tr>`).join("");
+  return `<h2>Extra files</h2>
+  <p class="lead">Files to put on drive C: of the installed system: documents, settings, programs that need no installer.</p>
+  <label class="f">Folder for the files you add next</label>
+  <input type="text" id="dest" value="${esc(lastDest)}" style="margin-bottom:12px" oninput="lastDest=this.value">
+  ${dropzone("filedrop")}
+  <div class="card" style="margin-top:12px"><table><tr><th>File</th><th>Goes to (end with \\ for a folder)</th><th></th></tr>
+  ${rows || `<tr><td colspan="3" class="muted">No files yet.</td></tr>`}</table></div>
+  ${cov("Extra files")}`;
 },
 github() {
   return `<h2>GitHub apps</h2>
   <p class="lead">Search GitHub repositories, pick a release and an asset. The asset is downloaded now and installed
     on first boot like an imported app.</p>
-  <div class="search"><input type="text" id="ghq" placeholder="Search repositories (e.g. notepad, language:c stars:>500)"
+  <div class="row"><div class="search grow"><input type="text" id="ghq" value="${esc(GH.q)}" aria-label="Search GitHub repositories" placeholder="Search repositories (e.g. notepad, language:c stars:>500)"
      onkeydown="if(event.key==='Enter')ghSearch()"></div>
+    <select id="ghsort" aria-label="Sort by" style="width:auto;height:40px" onchange="ghSearch()">${[["", "Best match"], ["stars", "Most stars"],
+      ["updated", "Recently updated"]].map(([v, t]) => `<option value="${v}" ${v === GH.sort ? "selected" : ""}>${t}</option>`).join("")}</select>
+    <button class="b p" onclick="ghSearch()">Search</button></div>
   <p class="muted">GitHub search syntax works: <code>topic:</code>, <code>language:</code>, <code>stars:&gt;100</code>, <code>user:</code>.
      Set GITHUB_TOKEN before starting the studio to raise the rate limit.</p>
   <div class="card" id="ghres"><span class="muted">Results appear here.</span></div>
@@ -249,7 +351,7 @@ theme() {
     <label class="f">Wallpaper</label>
     ${t.wallpaper ? `<div class="row"><span class="grow muted">${esc(t.wallpaper)}</span>
       <button class="b" onclick="bind('theme.wallpaper','');render()">Use default</button></div>` : ""}
-    ${dropzone("wpdrop", "theme", null, 'accept=".jpg,.jpeg,.png,.bmp"')}
+    ${dropzone("wpdrop", 'accept=".jpg,.jpeg,.png,.bmp"')}
     <label class="f">Fit</label>${sel("theme.wallpaper_mode", t.wallpaper_mode,
       [["fill", "Fill"], ["fit", "Fit"], ["stretch", "Stretch"], ["center", "Center"], ["tile", "Tile"]])}
   </div>
@@ -264,9 +366,11 @@ icons() {
   <p class="lead">Click an icon to replace it with your own PNG (square, 256 px or larger works best; it is
     scaled to every size). Replaced icons are packed into the system icon pack.</p>
   <div class="row" style="margin-bottom:12px"><span class="muted grow">${changed.size} of ${ICONS.length} replaced</span>
-    ${changed.size ? `<button class="b" onclick="P.icons=[];touch();render()">Restore all</button>` : ""}</div>
-  <div class="icons">${ICONS.map(n => `<div class="icon ${changed.has(n) ? "changed" : ""}" onclick="pickIcon('${n}')">
-      <img src="/api/icon?name=${n}&size=48&v=${changed.has(n) ? Date.now() : 0}" alt="">${esc(n)}
+    ${changed.size ? `<button class="b" onclick="P.icons=[];touch();render()">Restore all</button>` : ""}
+    <input type="text" style="width:220px" placeholder="Find an icon" aria-label="Find an icon"
+      oninput="for(const d of document.querySelectorAll('.icon'))d.classList.toggle('hidden',!d.dataset.n.includes(this.value.trim().toLowerCase()))"></div>
+  <div class="icons">${ICONS.map(n => `<div class="icon ${changed.has(n) ? "changed" : ""}" data-n="${n}" onclick="pickIcon('${n}')">
+      <img loading="lazy" src="/api/icon?name=${n}&size=48&v=${changed.has(n) ? Date.now() : 0}" alt="">${esc(n)}
       ${changed.has(n) ? `<br><a href="#" onclick="event.stopPropagation();P.icons=P.icons.filter(i=>i.name!=='${n}');touch();render();return false">restore</a>` : ""}</div>`).join("")}</div>
   <input type="file" id="iconfile" accept=".png" class="hidden">
   ${cov("System icons")}`;
@@ -276,22 +380,21 @@ defaults() {
   const rows = d.file_types.map((f, i) => `<tr>
     <td><input type="text" value="${esc(f.ext)}" placeholder=".txt" oninput="P.defaults.file_types[${i}].ext=this.value;touch()"></td>
     <td><input type="text" value="${esc(f.progid || "")}" placeholder="auto" oninput="P.defaults.file_types[${i}].progid=this.value;touch()"></td>
-    <td><input type="text" value="${esc(f.command || "")}" placeholder="C:\\Program\\app.exe %1" oninput="P.defaults.file_types[${i}].command=this.value;touch()"></td>
+    <td><input type="text" value="${esc(f.command || "")}" placeholder="pick or type a program" list="programs" oninput="P.defaults.file_types[${i}].command=this.value;touch()"></td>
     <td><button class="x" onclick="P.defaults.file_types.splice(${i},1);touch();render()">&#x2715;</button></td></tr>`).join("");
-  const presets = [[".txt", "C:\\notepad.exe %1"], [".log", "C:\\notepad.exe %1"], [".jpg", ""], [".png", ""],
-                   [".pdf", ""], [".mp3", ""], [".mp4", ""], [".zip", ""], [".html", ""], [".json", "C:\\notepad.exe %1"]];
+  const presets = [".txt", ".log", ".json", ".jpg", ".png", ".pdf", ".mp3", ".mp4", ".zip", ".html"];
   return `<h2>Default apps</h2>
   <p class="lead">The default browser and which program opens each file type.</p>
   <div class="card"><b>Default browser</b>
     <div class="row"><div class="grow"><label class="f">Name</label>${inp("defaults.browser.name", d.browser.name)}</div>
-    <div class="grow"><label class="f">Command (%1 is the address)</label>${inp("defaults.browser.command", d.browser.command, "text", 'placeholder="C:\\Apps\\Browser\\browser.exe %1"')}</div></div>
+    <div class="grow"><label class="f">Command (%1 is the address)</label>${inp("defaults.browser.command", d.browser.command, "text", 'placeholder="pick or type a program" list="programs"')}</div></div>
     <p class="muted">Sets http, https, .htm and .html. Pick a browser you added under Apps or GitHub apps.</p></div>
   <div class="card"><b>File associations</b>
     <table><tr><th>Extension</th><th>ProgID</th><th>Open command</th><th></th></tr>${rows ||
       `<tr><td colspan="4" class="muted">None yet.</td></tr>`}</table>
     <div class="row" style="margin-top:10px"><button class="b" onclick="P.defaults.file_types.push({ext:'',progid:'',command:''});touch();render()">Add extension</button>
-      <span class="muted">Quick add:</span>${presets.map(([e, c]) =>
-      `<button class="b" onclick="addExt('${e}','${c.replace(/\\/g, "\\\\")}')">${e}</button>`).join("")}</div></div>
+      <span class="muted">Quick add:</span>${presets.map(e =>
+      `<button class="b" onclick="addExt('${e}')">${e}</button>`).join("")}</div></div>
   ${cov("Default browser")}`;
 },
 power() {
@@ -363,8 +466,11 @@ build() {
   return `<h2>Build ISO</h2><p class="lead">Saves the profile, builds the OS if needed, bakes the profile into the
     image and writes <code>build/impossible-os-custom.iso</code>. Write it to USB (dd, or Rufus in DD mode) or attach it as a disc.</p>
   <div class="card" id="check"><span class="muted">Checking profile...</span></div>
-  <div class="card"><div class="row"><button class="b p" onclick="build(false)">Build ISO</button>
-    <button class="b" onclick="build(true)">Build and boot-test in QEMU</button><span id="bstate" class="muted"></span></div></div>
+  <div class="card"><div class="row"><button class="b p" id="bgo" onclick="build(false)">Build ISO</button>
+    <button class="b" id="btest" onclick="build(true)">Build and boot-test in QEMU</button>
+    <button class="b hidden" id="bstop" onclick="stopBuild()">Stop</button><span id="bstate" class="muted"></span></div>
+    <progress id="bprog" class="hidden" max="100"></progress></div>
+  <div id="bdone"></div>
   <pre class="log" id="blog"></pre>
   <div class="card"><b>What takes effect where</b><table>${COVERAGE.map(c =>
     `<tr><td>${esc(c[0])}</td><td><span class="tag ${c[1] === "stored" ? "defer" : "run"}">${esc(c[1])}</span></td><td class="muted">${esc(c[2])}</td></tr>`).join("")}</table></div>`;
@@ -372,23 +478,78 @@ build() {
 };
 
 const AFTER = {
-  apps() { wireDrop("appdrop", "apps", async j => {
-    P.apps.push({file: j.file, label: j.file.split("/").pop(), args: null, source: "import"});
-    INFO.push(j.info); touch(); render(); }); },
-  theme() { pv(); wireDrop("wpdrop", "theme", async j => { bind("theme.wallpaper", j.file); render(); }); },
-  icons() { const fi = $("#iconfile"); fi.onchange = async () => {
-    const f = fi.files[0]; if (!f) return;
-    const j = await upload("icons", f);
-    P.icons = P.icons.filter(i => i.name !== fi.dataset.name).concat([{name: fi.dataset.name, file: j.file}]);
-    touch(); await save(); render(); }; },
-  build() { save().then(async () => {
-    const c = await api("/api/check");
-    $("#check").innerHTML = c.ok
-      ? `<div class="note okn">Profile is valid: ${c.report.settings} settings, ${c.report.apps.length} apps, ${c.report.icons} icons.</div>` +
-        c.report.warnings.map(w => `<div class="note">${esc(w)}</div>`).join("")
-      : `<div class="note err">${esc(c.error)}</div>`;
-    poll(); }); },
+  apps() { wireDrop("appdrop", "apps", addApp); },
+  files() { wireDrop("filedrop", "files", j => P.files.push({file: j.file, dest: lastDest || "C:\\"})); },
+  github() { if (GH.items.length) ghShow(); },
+  theme() { pv(); wireDrop("wpdrop", "theme", j => { P.theme.wallpaper = j.file; }); },
+  icons() { const fi = $("#iconfile"); fi.onchange = () => uploadAll("icons", fi.files, j => {
+    P.icons = P.icons.filter(i => i.name !== fi.dataset.name).concat([{name: fi.dataset.name, file: j.file}]); }); },
+  build() { checkProfile(); LOG = {text: "", end: 0}; poll(); },
 };
+let lastDest = "C:\\Files\\";
+
+async function checkProfile() {
+  if (dirty) await save();
+  let c;
+  try { c = await api("/api/check"); } catch (e) { c = {ok: false, error: e.message}; }
+  const box = $("#check"); if (!box) return;
+  const r = c.report;
+  box.innerHTML = c.ok
+    ? `<div class="note okn">Ready to build: ${r.settings} settings, ${r.apps.length} apps${r.skipped ? ` (${r.skipped} switched off)` : ""},
+        ${r.files.length} extra files, ${r.icons} icons. ${mib(r.added_bytes)} added${r.free_bytes == null ? "" :
+        `, ${mib(r.free_bytes - r.added_bytes)} stays free on the system drive`}.</div>` +
+      r.warnings.map(w => `<div class="note">${esc(w)}</div>`).join("")
+    : `<div class="note err">${esc(c.error)}</div>`;
+}
+async function openLocal(dir = "") {
+  const box = $("#local"); if (!box) return;
+  box.classList.remove("hidden");
+  let j;
+  try { j = await api("/api/local?dir=" + encodeURIComponent(dir)); }
+  catch (e) { setStatus("Cannot open that folder: " + e.message, "bad"); if (dir) return; box.classList.add("hidden"); return; }
+  box.innerHTML = `<div class="row"><input type="text" class="grow" style="width:auto" id="ldir" value="${esc(j.dir)}" aria-label="Folder"
+      onkeydown="if(event.key==='Enter')openLocal(this.value)">
+      <button class="b" onclick="openLocal($('#ldir').value)">Open</button>
+      <button class="b" onclick="openLocal(${js(j.parent)})">Up</button>
+      <button class="x" title="Close" onclick="$('#local').classList.add('hidden')">&#x2715;</button></div>
+    <p class="muted">${j.places.map(p => `<a href="#" onclick="openLocal(${js(p)});return false">${esc(p)}</a>`).join(" &middot; ")}</p>
+    <div class="list"><table>${j.dirs.map(d => `<tr><td></td><td colspan="2"><a href="#"
+        onclick="openLocal(${js(j.dir.replace(/\/$/, "") + "/" + d)});return false">${esc(d)}/</a></td></tr>`).join("")}
+      ${j.files.map(f => `<tr><td><input type="checkbox" class="lpick" value="${esc(f.path)}" aria-label="${esc(f.name)}"></td>
+        <td>${esc(f.name)}</td><td class="muted nowrap">${mib(f.size)}</td></tr>`).join("")}</table></div>
+    ${j.files.length ? "" : `<p class="muted">No installers in this folder.</p>`}
+    ${j.more ? `<p class="muted">${j.more} older files are not shown.</p>` : ""}
+    <div class="row" style="margin-top:10px"><button class="b" onclick="for(const c of document.querySelectorAll('.lpick'))c.checked=true">Select all</button>
+      <button class="b p" onclick="addLocal(this)">Add selected</button></div>`;
+}
+async function addAll(items, call, btn) {   // the same rules as uploadAll, for files the studio fetches itself
+  const failed = []; let ok = 0;
+  btn.disabled = true;
+  for (const it of items) {
+    setStatus(`Adding ${it.name}...`);
+    try { addApp(await call(it)); ok++; } catch (e) { failed.push(`${it.name}: ${e.message}`); }
+  }
+  btn.disabled = false;
+  if (ok) { await save(); if (tab === "apps") render(); }
+  if (failed.length) setStatus("Not added - " + failed.join("; "), "bad");
+  return ok;
+}
+const post = (path, body) => api(path, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
+function addLocal(btn) {
+  const picked = [...document.querySelectorAll(".lpick:checked")].map(c => ({name: c.value.split("/").pop(), path: c.value}));
+  if (!picked.length) return setStatus("Tick the files to add first", "warn");
+  addAll(picked, it => post("/api/local/add", {path: it.path}), btn);
+}
+function addUrl() {
+  const url = $("#url").value.trim(); if (!url) return;
+  addAll([{name: url}], () => post("/api/url/add", {url}), $("#urlb"));
+}
+async function cleanUp() {
+  try {
+    const j = await post("/api/clean", {files: UNUSED.map(x => x.file)});
+    await save(); setStatus(`Deleted ${j.removed} files (${mib(j.bytes)})`); render();
+  } catch (e) { setStatus("Clean-up failed: " + e.message, "bad"); }
+}
 
 function pv() {
   const el = $("#pv"); if (!el) return;
@@ -399,64 +560,111 @@ function pv() {
   $(".bar", el).style.background = light ? "#f3f3f3cc" : "#202020cc";
 }
 function pickIcon(n) { const fi = $("#iconfile"); fi.dataset.name = n; fi.value = ""; fi.click(); }
-function addExt(e, c) {
-  if (!P.defaults.file_types.some(f => f.ext === e)) P.defaults.file_types.push({ext: e, progid: "", command: c});
+function addExt(e) {
+  if (!P.defaults.file_types.some(f => String(f.ext).trim().toLowerCase() === e))
+    P.defaults.file_types.push({ext: e, progid: "", command: ""});
   touch(); render();
 }
 
-async function ghSearch() {
-  const q = $("#ghq").value.trim(); if (!q) return;
-  const box = $("#ghres"); box.innerHTML = `<span class="muted">Searching...</span>`;
+let GH = {q: "", sort: "", page: 1, items: [], more: false, total: 0};
+async function ghSearch(more = false) {
+  if (!more) GH = {q: $("#ghq").value.trim(), sort: $("#ghsort").value, page: 1, items: [], more: false, total: 0};
+  if (!GH.q) return;
+  const mine = GH, box = $("#ghres");
+  if (more) mine.page++; else box.innerHTML = `<span class="muted">Searching...</span>`;
   try {
-    const j = await api("/api/github/search?q=" + encodeURIComponent(q));
-    box.innerHTML = j.items.length ? j.items.map(r => `<div class="repo"><div><b>${esc(r.full_name)}</b>
-        <div>${esc(r.description)}</div><div class="muted">&#9733; ${r.stars} - ${esc(r.language)} - ${esc(r.license)}
-        - updated ${esc((r.updated || "").slice(0, 10))}</div></div>
-        <div><button class="b" onclick="ghReleases('${esc(r.full_name)}')">Releases</button></div></div>`).join("")
-      : `<span class="muted">No repositories found.</span>`;
-  } catch (e) { box.innerHTML = `<div class="note err">${esc(e.message)}</div>`; }
+    const j = await api(`/api/github/search?q=${encodeURIComponent(mine.q)}&sort=${mine.sort}&page=${mine.page}`);
+    if (GH !== mine) return;            // a newer search is running
+    mine.items.push(...j.items); mine.more = j.more; mine.total = j.total; ghShow();
+  } catch (e) { if (more) { mine.page--; setStatus(e.message, "bad"); }
+    else if ($("#ghres")) $("#ghres").innerHTML = `<div class="note err">${esc(e.message)}</div>`; }
 }
+function ghShow() {
+  const box = $("#ghres"); if (!box) return;
+  box.innerHTML = GH.items.length ? `<p class="muted" style="margin:0">${GH.total.toLocaleString("en")} repositories</p>` +
+      GH.items.map(r => `<div class="repo"><div><b>${esc(r.full_name)}</b>
+      <div>${esc(r.description)}</div><div class="muted">&#9733; ${r.stars} - ${esc(r.language)} - ${esc(r.license)}
+      - updated ${esc((r.updated || "").slice(0, 10))}</div></div>
+      <div><button class="b" onclick="ghReleases(${js(r.full_name)})">Releases</button></div></div>`).join("") +
+      (GH.more ? `<button class="b" onclick="ghSearch(true)">Show more</button>` : "")
+    : `<span class="muted">No repositories found.</span>`;
+}
+let RELEASES = [];
 async function ghReleases(repo) {
   const box = $("#ghrel"); box.classList.remove("hidden");
   box.innerHTML = `<span class="muted">Loading releases of ${esc(repo)}...</span>`;
   box.scrollIntoView({behavior: "smooth"});
   try {
-    const j = await api("/api/github/releases?repo=" + encodeURIComponent(repo));
-    if (!j.releases.length) { box.innerHTML = `<b>${esc(repo)}</b><p class="muted">This repository has no releases to install.</p>`; return; }
-    box.innerHTML = `<b>${esc(repo)}</b>` + j.releases.map(r => `<div style="margin-top:12px"><b>${esc(r.name)}</b>
+    RELEASES = (await api("/api/github/releases?repo=" + encodeURIComponent(repo))).releases;
+    if (!RELEASES.length) { box.innerHTML = `<b>${esc(repo)}</b><p class="muted">This repository has no releases to install.</p>`; return; }
+    const row = (a, i, k) => `<tr><td>${esc(a.name)} ${a.best ? `<span class="tag run">best match</span>` : ""}
+        <div class="muted">${esc(a.note)}</div></td><td class="muted nowrap">${mib(a.size)}</td>
+        <td><button class="b ${a.best ? "p" : ""}" onclick="ghAdd(${js(repo)}, ${i}, ${k}, this)">Add to ISO</button></td></tr>`;
+    box.innerHTML = `<b>${esc(repo)}</b>` + RELEASES.map((r, i) => {
+      const all = r.assets.map((a, k) => [a, row(a, i, k)]);
+      const good = all.filter(([a]) => a.score > 0), rest = all.filter(([a]) => a.score <= 0);
+      return `<div style="margin-top:12px"><b>${esc(r.name)}</b>
       ${r.prerelease ? `<span class="tag defer">pre-release</span>` : ""} <span class="muted">${esc((r.published || "").slice(0, 10))}</span>
-      <table>${r.assets.map(a => `<tr><td>${esc(a.name)}</td><td class="muted">${(a.size / 1048576).toFixed(1)} MiB</td>
-        <td><button class="b" onclick='ghAdd(${JSON.stringify(repo)}, ${JSON.stringify(a.url)}, ${JSON.stringify(a.name)}, this)'>Add to ISO</button></td></tr>`).join("")
-        || `<tr><td class="muted">No assets.</td></tr>`}</table></div>`).join("");
+      ${good.length ? `<table>${good.map(x => x[1]).join("")}</table>` : `<p class="muted">Nothing here suits this OS.</p>`}
+      ${rest.length ? `<details><summary class="muted">${rest.length} other files</summary><table>${rest.map(x => x[1]).join("")}</table></details>` : ""}</div>`;
+    }).join("");
   } catch (e) { box.innerHTML = `<div class="note err">${esc(e.message)}</div>`; }
 }
-async function ghAdd(repo, url, name, btn) {
-  btn.disabled = true; btn.textContent = "Downloading...";
-  try {
-    if (dirty) await save();
-    const j = await api("/api/github/add", {method: "POST", headers: {"Content-Type": "application/json"},
-      body: JSON.stringify({repo, url, name, label: repo.split("/")[1]})});
-    P.apps.push(j.app); INFO.push(j.info);
-    btn.textContent = "Added"; setStatus(`Added ${name} (${j.info.kind}) to Apps to install`);
-  } catch (e) { btn.disabled = false; btn.textContent = "Add to ISO"; setStatus("Download failed: " + e.message); }
+async function ghAdd(repo, i, k, btn) {
+  const a = RELEASES[i].assets[k];
+  btn.textContent = "Downloading...";
+  const ok = await addAll([a], () => post("/api/github/add",
+    {repo, url: a.url, name: a.name, digest: a.digest, label: repo.split("/")[1]}), btn);
+  btn.textContent = ok ? "Added" : "Add to ISO"; btn.disabled = !!ok;
+  if (ok) setStatus(`Added ${a.name} to Apps to install`);
 }
 
 async function build(bootTest) {
-  if (dirty) await save();
-  try { await api("/api/build", {method: "POST", headers: {"Content-Type": "application/json"},
-                                 body: JSON.stringify({boot_test: bootTest})}); poll(); }
+  if (dirty && !await save()) return;
+  try { await post("/api/build", {boot_test: bootTest}); LOG = {text: "", end: 0}; poll(); }
   catch (e) { $("#bstate").textContent = e.message; }
 }
+async function stopBuild() {
+  $("#bstop").disabled = true; $("#bstate").textContent = "Stopping...";
+  try { await post("/api/build/stop", {}); } catch (e) { setStatus(e.message, "bad"); }
+}
+let LOG = {text: "", end: 0}, polling = 0;
 async function poll() {
-  if (tab !== "build") return;
-  const j = await api("/api/build");
-  const log = $("#blog"); if (log) { log.textContent = j.log || "No build yet."; log.scrollTop = log.scrollHeight; }
-  const st = $("#bstate");
-  if (st) st.textContent = j.running ? "Building..." : j.rc === null ? "" : j.rc === 0 ? `Done: ${j.iso}` : `Failed (exit ${j.rc})`;
-  if (j.running) setTimeout(poll, 1500);
+  const me = ++polling;                 // only the newest loop goes on
+  while (me === polling && tab === "build") {
+    let j;
+    try { j = await api("/api/build?seen=" + LOG.end); }
+    catch { if ($("#bstate")) $("#bstate").textContent = "The studio does not answer; trying again...";
+      await new Promise(r => setTimeout(r, 3000)); continue; }
+    if (me !== polling || tab !== "build") return;
+    LOG.text = (LOG.end && j.start === LOG.end ? LOG.text : "") + j.log; LOG.end = j.end;
+    showBuild(j);
+    if (!j.running) return;
+    await new Promise(r => setTimeout(r, 1500));
+  }
+}
+function showBuild(j) {
+  const log = $("#blog"), low = log.scrollHeight - log.scrollTop - log.clientHeight < 40;
+  log.textContent = LOG.text || "No build yet.";
+  if (low) log.scrollTop = log.scrollHeight;
+  const t = `${Math.floor(j.seconds / 60)}:${String(j.seconds % 60).padStart(2, "0")}`;
+  $("#bstate").textContent = j.running ? `Building... ${t}` : j.cancelled ? "Stopped" :
+    j.rc === null ? "" : j.rc === 0 ? `Done in ${t}` : `Failed after ${t}`;
+  $("#bgo").disabled = $("#btest").disabled = j.running;
+  const stop = $("#bstop"); stop.classList.toggle("hidden", !j.running); if (!j.running) stop.disabled = false;
+  const pct = [...LOG.text.matchAll(/^\[make-iso\] build (\d+)%$/gm)].pop(), bar = $("#bprog");
+  bar.classList.toggle("hidden", !j.running);
+  if (pct && +pct[1] < 100) bar.value = +pct[1]; else bar.removeAttribute("value");
+  const err = [...LOG.text.matchAll(/^(?:\[ERROR\]|\[profile\] invalid:) .*$/gm)].map(m => m[0]).pop();
+  $("#bdone").innerHTML = j.running || j.cancelled || j.rc === null ? "" : j.rc !== 0
+    ? `<div class="note err">${esc(err || `The build failed (exit ${j.rc}); the log says why.`)}</div>`
+    : `<div class="note okn"><b>Your ISO is ready</b> (${mib(j.iso.size)}) <a class="nowrap" href="/api/iso">Download</a>
+        <div>${esc(j.iso.windows_path || j.iso.path)}</div><div class="muted">SHA-256 ${esc(j.iso.sha256)}</div>
+        <div class="muted">USB stick: write it with Rufus (DD mode) or dd. Virtual machine: attach it as a disk to keep
+          changes; started as a CD, nothing is kept.</div></div>`;
 }
 
-load().catch(e => setStatus("Cannot reach the studio: " + e.message));
+load().catch(e => setStatus("Cannot open the profile: " + e.message, "bad"));
 </script>
 </body>
 </html>

@@ -17,14 +17,22 @@
  *
  * ROOT is HKLM, HKCU, HKU or HKCR. A `reg` line sets one value through
  * NtCreateKey + NtSetValueKey. A `run` line starts one installer and waits for
- * it; a .bat or .cmd file runs as `cmd.exe /c <file> <args>`. A `defer` line
+ * it; a .bat or .cmd file runs as `cmd.exe /c <file> <args>`. Arguments split
+ * at spaces, and "..." keeps spaces inside one argument. Exit code 0 is
+ * success, and so are 3010 and 1641 (installed, restart needed). A `defer` line
  * is an installer this system cannot run yet (a PowerShell script, an MSI
- * package): it is recorded, never dropped, so a later host can pick it up. `reboot` restarts once at the end, after anything was applied,
- * so settings read at boot (theme, environment, power buttons) take effect.
+ * package): it is recorded, never dropped, so a later host can pick it up.
+ * `reboot` restarts once at the end, after anything was applied, so settings
+ * read at boot (theme, environment, power buttons) take effect. It is skipped
+ * when C: is read-only (booted from a CD): nothing written there survives the
+ * restart, the Done key included, so the system would set up and restart
+ * forever.
+ *
+ * `setup /status` prints what the last run did with each app.
  *
  * Progress and results go to the console and to
  * HKLM\SOFTWARE\Impossible\Setup (State, Applied, Installed, Failed, Deferred,
- * and Items\<n> with Command, Status and Result). The key
+ * and Items\<n> with Label, Command, Status and Result). The key
  * HKLM\SOFTWARE\Impossible\Setup\Done marks the plan applied: it is created
  * only after every line ran, so a boot cut short runs the plan again.
  *
@@ -39,6 +47,7 @@
 #include "ctype.h"
 #include "syscall.h"
 #include "ntsys.h"
+#include "ureg.h"
 
 #define SETUP_PLAN      "C:\\Impossible\\Setup\\setup.ini"
 #define SETUP_KEY       "\\Registry\\Machine\\SOFTWARE\\Impossible\\Setup"
@@ -47,6 +56,12 @@
 #define LINE_FIELDS     6
 #define PATH_MAX_LEN    512
 #define ARGV_MAX        26      /* 24 for the installer, 2 for `cmd.exe /c` */
+
+/* Installer results. The two "installed, restart needed" codes are the ones
+ * Windows Installer defines and NSIS, Inno Setup and WiX bundles return. */
+#define SETUP_BAD_ARGS          (-2)
+#define EXIT_REBOOT_INITIATED   1641
+#define EXIT_REBOOT_REQUIRED    3010
 
 #define REG_SZ          1
 #define REG_EXPAND_SZ   2
@@ -230,19 +245,35 @@ static int apply_reg(char *args)
     return 0;
 }
 
-/* Split the argument text at spaces (no quoting: the studio refuses quotes). */
+/* Split the argument text at spaces, in place; a quoted run keeps its spaces
+ * and loses its quotes (/D="C:\\My Apps" is one argument). Returns the count,
+ * or -1 when a quote is not closed or there are more arguments than fit. */
 static int build_argv(char *image, char *args, char **argv, int max)
 {
     int n = 0;
     argv[n++] = image;
-    while (*args && n < max - 1) {
+    for (;;) {
+        char *out;
+        int quoted = 0;
+
         while (*args == ' ')
-            *args++ = '\0';
+            args++;
         if (!*args)
             break;
-        argv[n++] = args;
-        while (*args && *args != ' ')
+        if (n >= max - 1)
+            return -1;
+        argv[n++] = out = args;
+        for (; *args && (quoted || *args != ' '); args++) {
+            if (*args == '"')
+                quoted = !quoted;
+            else
+                *out++ = *args;
+        }
+        if (quoted)
+            return -1;
+        if (*args)
             args++;
+        *out = '\0';
     }
     argv[n] = (char *)0;
     return n;
@@ -273,12 +304,14 @@ static int run_installer(char *image, char *args)
 
     if (is_batch(image)) {
         /* A batch file runs as `cmd.exe /c <file> <args>`. */
-        build_argv(image, args, argv + 2, ARGV_MAX - 2);
+        if (build_argv(image, args, argv + 2, ARGV_MAX - 2) < 0)
+            return SETUP_BAD_ARGS;
         argv[0] = cmd_image;
         argv[1] = cmd_switch;
         image = cmd_image;
     } else {
-        build_argv(image, args, argv, ARGV_MAX);
+        if (build_argv(image, args, argv, ARGV_MAX) < 0)
+            return SETUP_BAD_ARGS;
     }
     pid = sys_fork();
     if (pid < 0)
@@ -290,7 +323,7 @@ static int run_installer(char *image, char *args)
     return (int)sys_waitpid((int)pid);
 }
 
-static void record_item(unsigned long long setup_key, int index, const char *command,
+static void record_item(int index, const char *label, const char *command,
                         const char *status, int result)
 {
     char path[PATH_MAX_LEN];
@@ -300,13 +333,52 @@ static void record_item(unsigned long long setup_key, int index, const char *com
     itoa(index, num, 10);
     strcpy(path, SETUP_KEY "\\Items\\");
     strcat(path, num);
-    (void)setup_key;
     if (key_open(path, 1, &key) != 0)
         return;
+    value_set_sz(key, "Label", label);
     value_set_sz(key, "Command", command);
     value_set_sz(key, "Status", status);
     value_set_dword(key, "Result", (unsigned int)result);
     key_close(key);
+}
+
+/* 1 when files on C: can be written. Writes the plan's own first byte back
+ * over itself, so a writable plan is unchanged. */
+static int system_drive_writable(void)
+{
+    HANDLE h = sys_openfile(SETUP_PLAN, 0x02);
+    long n;
+
+    if (h == INVALID_HANDLE_VALUE || h < 0)
+        return 0;
+    n = sys_writehandle(h, plan, 1);
+    sys_closehandle(h);
+    return n == 1;
+}
+
+/* setup /status: what the last run did, from the registry. */
+static int show_status(void)
+{
+    char path[64], num[16], label[128], status[256];
+    int i;
+
+    if (ureg_get_sz("HKLM", "SOFTWARE\\Impossible\\Setup", "State", status, sizeof(status)) < 0) {
+        printf("First-boot setup has not run on this system.\n");
+        return 0;
+    }
+    printf("First-boot setup: %s\n", status);
+    for (i = 1;; i++) {
+        itoa(i, num, 10);
+        strcpy(path, "SOFTWARE\\Impossible\\Setup\\Items\\");
+        strcat(path, num);
+        if (ureg_get_sz("HKLM", path, "Label", label, sizeof(label)) < 0 ||
+            ureg_get_sz("HKLM", path, "Status", status, sizeof(status)) < 0)
+            break;
+        printf("  %s: %s\n", label, status);
+    }
+    if (i == 1)
+        printf("  no apps\n");
+    return 0;
 }
 
 static long read_plan(void)
@@ -332,12 +404,15 @@ int main(int argc, char **argv)
 {
     unsigned long long key, setup_key;
     unsigned int applied = 0, installed = 0, failed = 0, deferred = 0;
-    int want_reboot = 0, index = 0, version = 0;
+    int want_reboot = 0, writable, index = 0, version = 0;
     char *line, *next;
 
+    if (argc == 2 && strcmp(argv[1], "/status") == 0)
+        return show_status();
     if (argc < 2 || strcmp(argv[1], "/firstboot") != 0) {
-        printf("usage: setup /firstboot\n"
-               "Applies C:\\Impossible\\Setup\\setup.ini once (written by the ISO Studio).\n");
+        printf("usage: setup /status | /firstboot\n"
+               "/status     shows which apps first-boot setup installed\n"
+               "/firstboot  applies C:\\Impossible\\Setup\\setup.ini once (written by the ISO Studio)\n");
         return 2;
     }
     if (read_plan() < 0)
@@ -351,6 +426,7 @@ int main(int argc, char **argv)
                (unsigned int)key_open(SETUP_KEY, 1, &setup_key));
         return 1;
     }
+    writable = system_drive_writable();
     value_set_sz(setup_key, "State", "running");
     (void)nt_syscall(SSDT_NtFlushKey, setup_key);
     printf("[setup] first-boot setup: applying %s\n", SETUP_PLAN);
@@ -406,14 +482,19 @@ int main(int argc, char **argv)
             command[sizeof(command) - 1] = '\0';
             printf("[setup] installing %s ...\n", f[2]);
             rc = run_installer(f[0], f[1]);
-            if (rc == 0) {
+            if (rc == 0 || rc == EXIT_REBOOT_REQUIRED || rc == EXIT_REBOOT_INITIATED) {
                 installed++;
-                printf("[setup] installed %s\n", f[2]);
-                record_item(setup_key, index, command, "installed", rc);
+                printf("[setup] installed %s%s\n", f[2], rc ? " (restart needed)" : "");
+                record_item(index, f[2], command,
+                            rc ? "installed, restart needed" : "installed", rc);
+            } else if (rc == SETUP_BAD_ARGS) {
+                failed++;
+                printf("[setup] %s failed (bad arguments)\n", f[2]);
+                record_item(index, f[2], command, "bad arguments", rc);
             } else {
                 failed++;
                 printf("[setup] %s failed (exit %d)\n", f[2], rc);
-                record_item(setup_key, index, command, rc == 127 ? "cannot start" : "failed", rc);
+                record_item(index, f[2], command, rc == 127 ? "cannot start" : "failed", rc);
             }
         } else if (strcmp(cmd, "defer") == 0) {
             if (split_fields(rest, f) != 3) {
@@ -424,7 +505,7 @@ int main(int argc, char **argv)
             index++;
             deferred++;
             printf("[setup] deferred %s: %s\n", f[2], f[1]);
-            record_item(setup_key, index, f[0], f[1], 0);
+            record_item(index, f[2], f[0], f[1], 0);
         } else if (strcmp(cmd, "reboot") == 0) {
             want_reboot = 1;
         } else {
@@ -445,7 +526,12 @@ int main(int argc, char **argv)
     printf("[setup] done: %u settings, %u apps installed, %u deferred, %u failed\n",
            applied, installed, deferred, failed);
 
-    if (want_reboot && (applied || installed)) {
+    if (failed || deferred)
+        printf("[setup] type `setup /status` for the list\n");
+    if (!writable) {
+        printf("[setup] C: is read-only (started from a CD): these changes last until you turn it off.\n"
+               "[setup] Write the ISO to a USB stick or disk to keep them.\n");
+    } else if (want_reboot && (applied || installed)) {
         printf("[setup] restarting so the new settings take effect\n");
         sys_reboot();
     }
